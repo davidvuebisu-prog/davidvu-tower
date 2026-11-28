@@ -385,7 +385,7 @@ sky();setInterval(sky,60000);
 let fly=null;
 function flyTo(pos,target,ms=900){fly={p0:cam.position.clone(),t0:ctr.target.clone(),p1:pos,t1:target,s:performance.now(),ms}}
 function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(3,y+2.7,16),new THREE.Vector3(0,y+1.3,-1));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
-const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[44,9,46],[20,1,18]],['Cổng chính',[0,7,92],[0,8,10]],['Trên cao',[6,110,40],[4,0,10]],['Cây cổ thụ',[-62,12,-8],[-20,6,-4]]];let shotI=0;
+const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[46,14,44],[20,0,16]],['Cổng chính',[0,7,92],[0,8,10]],['Trên cao',[6,110,40],[4,0,10]],['Cây cổ thụ',[-62,12,-8],[-20,6,-4]]];let shotI=0;
 function overview(){flyTo(new THREE.Vector3(58,30,72),new THREE.Vector3(2,7,10),1600);staff.forEach(st=>st.tag.element.hidden=true)}
 const spinBtn=document.getElementById('spin');
 spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
