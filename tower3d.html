@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DavidVu Tower 3D</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bàn làm việc của chủ — gọn, ấm, vui mắt, rõ việc
+   IDEA: mô hình tòa nhà kiến trúc 3D cắt mở mặt trước, xoay bằng ngón tay như mô hình sa bàn
+   PICTURE: tòa 5 tầng kính trên bãi cỏ, hồ cá koi, bãi xe, thang máy kính chở robot Mon
+   COLOUR and TYPE: trời theo giờ Việt Nam; mỗi tầng một màu dự án; Be Vietnam Pro
+   LAYOUT: cảnh 3D chiếm màn hình đầu, nút tầng ngay dưới, bảng chi tiết bên dưới */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#16171a);--ink:light-dark(#1d1d1f,#eeece8);--mute:light-dark(#6b6862,#a3a09a);--card:light-dark(#fff,#202226);--line:light-dark(#e4dfd6,#33363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:0;font-weight:800}
+h3{font-size:16px;margin:18px 0 6px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.sub{color:var(--mute);margin:4px 0 0}
+#clock{font-weight:600;color:var(--mute);white-space:nowrap}
+#stage{position:relative;height:min(68vh,620px);min-height:380px;margin-top:14px;border-radius:20px;overflow:hidden;background:#9fd0f0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;background:#0007;padding:4px 10px;border-radius:999px;pointer-events:none}
+.ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.ctl button{font:600 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fffe;color:#1d1d1f;cursor:pointer;box-shadow:0 2px 8px #0003}
+.lbl{font:600 11px/1.2 "Be Vietnam Pro",sans-serif;color:#fff;background:#000a;padding:3px 7px;border-radius:7px;white-space:nowrap;text-align:center;pointer-events:none}
+.lbl small{display:block;font-weight:400;opacity:.85;font-size:10px}
+.lbl.on{outline:2px solid #ffd45c}
+.sign3{font:800 13px "Be Vietnam Pro",sans-serif;color:#fff;padding:4px 10px;border-radius:8px;white-space:nowrap;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px #0004}
+.roof3{font:800 18px "Be Vietnam Pro",sans-serif;color:#fff;background:#1d1d1f;padding:5px 14px;border-radius:10px;letter-spacing:.02em;white-space:nowrap}
+.say{font:600 12px "Be Vietnam Pro",sans-serif;background:#fff;color:#1d1d1f;padding:5px 10px;border-radius:12px;box-shadow:0 2px 8px #0003;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tabs button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+.tabs button:focus-visible,.chip:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:14px;border-top:8px solid var(--c)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.state{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.todo li::marker{content:"☐  ";color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:600 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.tg{background:#229ed9;border-color:#229ed9;color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.fail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#1d1d1f}
+@media(max-width:600px){#stage{height:62vh}.hint{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top"><h1>DavidVu Tower</h1><span id="clock"></span></div>
+  <p class="sub">Mô hình 3D: kéo để xoay, chụm hai ngón (hoặc lăn chuột) để phóng to, bấm vào một tầng để bay vào. Số liệu cập nhật: <b id="upd">—</b>. <a href="2d.html">Xem bản 2D</a></p>
+  <div id="stage"><div class="ctl"><button type="button" id="home">Toàn tòa nhà</button><button type="button" id="spin">Tự xoay: bật</button></div><span class="hint" id="hint">Kéo để xoay · bấm vào tầng</span></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Chọn tầng"></div>
+  <div id="panel"></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+{
+const R=[
+ {id:"tn1",name:"TN1",full:"YouTube – 3 kênh",c:"#d6342c",state:"Đang chạy",
+  kpi:[["43","người đăng ký Trái Đất Kỳ Diệu"],["25","người đăng ký Military"],["29","người đăng ký Epochs"],["118,7 N","lượt xem 28 ngày, 3 kênh"]],
+  run:["Robot đăng Short mỗi ngày cho cả 3 kênh, mỗi video chờ anh bấm ✅.","28/11: AI soát giữ 3 video vì sai một chi tiết (Nimitz, Panama, voi con). Mon đã sửa và dựng lại."],
+  todo:["Bấm ✅ 3 video sửa lại trong Telegram: Nimitz, Panama, voi con."],
+  next:["Epochs chỉ còn 3 đề (hết khoảng 2/12): Mon tìm 6+ đề mới có cảnh thật đẹp.","Kết quả bản thử LCAC; đề kể chuyện Military mới từ khoảng 3/12.","Mon kiểm tra robot và hàng chờ"]},
+ {id:"tn2",name:"TN2",full:"Trang Sức Mạnh Quân Sự",c:"#2c62d6",state:"Đang chạy",
+  kpi:[["72","người theo dõi Trang"],["16 N","lượt xem 28 ngày"],["~48%","người xem ở lại quá 3 giây"],["7","Reel trong hàng chờ"]],
+  run:["2 Reel mỗi ngày (trưa và tối), mỗi Reel chờ anh bấm ✅.","Từ trưa 27/11 mỗi Reel có khung tiêu đề vàng cố định.","Kho phim mới: B-2, pháo Paladin, Super Hornet, F-15E.","Đã gác Reel tàu ngầm: cảnh phá băng đã chiếu rồi."],
+  todo:["Xem các Reel đang chờ trong Telegram trước khi bấm ✅."],
+  next:["Mon kiểm tra robot và hàng chờ","Vòng đi tương tác số 7 và bỏ theo dõi đợt 3."]},
+ {id:"tn3",name:"TN3",full:"TikTok – Phòng Nhỏ Sống Xinh",c:"#0f8f86",state:"Chờ khởi động",
+  kpi:[["0","đơn hàng affiliate"],["38","lượt bấm link (đến 14/11)"],["1.000","người theo dõi cần để mở TikTok Shop"]],
+  run:["Trang Facebook “Nhà Gọn Giá Hời” tạm dừng, vẫn giữ Trang.","Kế hoạch mới: kênh TikTok về sống gọn trong phòng trọ, căn hộ nhỏ."],
+  todo:["Khi anh rảnh, nói “TN3” để bắt đầu."],
+  next:["Mon soạn 10 đề đầu tiên kèm câu mở đầu cho anh duyệt.","Anh tự tạo tài khoản TikTok trên máy tính.","Dựng kho cảnh mới cho chủ đề phòng nhỏ."]},
+ {id:"ehome",name:"Ehome",full:"Hệ thống tài chính Ehomes",c:"#b5651d",state:"Chờ số liệu",
+  kpi:[["10","tòa nhà E1–E10"],["4","việc gấp cần làm rõ"],["5/12","hạn nộp cuối của các bộ phận"]],
+  run:["Hệ thống tài chính nội bộ, chỉ anh và Mon xem."],
+  todo:["Gửi Mon các biểu mẫu bộ phận đã nộp."],
+  next:["Nhập số liệu tháng mới và đối chiếu với các bộ phận."]}
+  ,{id:"ops",name:"Điều hành",full:"Tầng 5 – phòng điều hành của Mon",c:"#3b3d44",state:"Đang chạy",
+  kpi:[["3","việc chờ anh duyệt"],["4","dự án đang theo dõi"]],
+  run:["Mon trực, ghé từng tầng bằng thang máy.","Robot tự cập nhật số liệu lên tòa nhà mỗi giờ.","Theo dõi quỹ GitHub, Make, ElevenLabs."],
+  todo:["Bấm ✅ Military Nimitz.","Bấm ✅ Epochs Panama.","Bấm ✅ Trái Đất voi con."],
+  next:["Thêm đề Epochs trước 2/12.","Mon kiểm tra robot và hàng chờ","Cập nhật số liệu tòa nhà cuối mỗi phiên."]}
+];
+// HỘP DUYỆT (28/11/2026): Mon ghi việc chờ anh duyệt mỗi phiên. Việc nào có yt+m (kênh + chữ trong tiêu đề)
+// sẽ TỰ BIẾN MẤT khi video đó đã công khai trên YouTube (đọc từ status.json).
+let INBOX=[];
+const TG="https://t.me/c/4458073362";
+function syncInbox(){const o=R.find(r=>r.id==='ops');if(!o)return;o.todo=INBOX.length?INBOX.map(x=>x.t):['Không có việc nào chờ anh duyệt.'];o.kpi[0][0]=String(INBOX.length);
+  const t1=R.find(r=>r.id==='tn1');if(t1){const mine=INBOX.filter(x=>['military','epochs','traidat'].includes(x.yt)).map(x=>x.t);t1.todo=mine.length?mine:['Không có video nào chờ anh duyệt.']}}
+syncInbox();
+
+const S=[
+ {r:"tn1",at:[2.2,2.4],sit:1,name:"Biên kịch",nick:"An",role:"Viết kịch bản Short cho 3 kênh (bước Write trên GitHub).",today:"Sáng nay viết Short thùng container (Epochs) và chim cánh cụt (Trái Đất). Mai: Nimitz cho Military.",say:["Đang viết kịch bản Nimitz…","Tiêu đề phải là câu hỏi!","Không quá 105 chữ."]},
+ {r:"tn1",at:[5.2,2.4],sit:1,name:"Giọng đọc",nick:"Thu",role:"Đọc lời bằng ElevenLabs: Brian (Military), George (Epochs), Nguyen Khoai (Trái Đất).",today:"Đã đọc 3 Short hôm nay.",say:["Brian sẵn sàng.","Thu lại câu mở đầu…"]},
+ {r:"tn1",at:[8.2,2.4],sit:1,name:"Dựng phim",nick:"Khoa",role:"Ghép cảnh thật từ kho phim, chuyển cảnh mềm, tiếng gốc của clip (bước Render).",today:"Dựng bản thử U-2: 43,8 giây, 7 cảnh.",say:["Ghép cảnh U-2…","Chuyển cảnh 0,45 giây.","Kho mới: tàu Bernina!"]},
+ {r:"tn1",at:[3.4,5.4],sit:1,name:"Kiểm duyệt",nick:"Minh",role:"Soi lỗi: cảnh lặp, quá ít phim nguồn, chữ sai. Chặn video lỗi trước khi tới anh.",today:"Chặn bản LCAC (3 phim có cảnh trùng). Cho qua U-2, B-2, Paladin.",say:["LCAC: cảnh trùng, chặn!","U-2 sạch lỗi."]},
+ {r:"tn1",at:[7.2,5.4],sit:1,name:"Đăng bài",nick:"Hà",role:"Đưa video lên YouTube ở chế độ ẩn, gửi Telegram chờ anh bấm ✅ (Make).",today:"3 video hôm nay đang chờ anh duyệt.",say:["Chờ anh bấm ✅…","Gửi Telegram xong."]},
+ {r:"tn2",at:[15.2,2.4],sit:1,name:"Biên kịch Reel",nick:"Linh",role:"Viết lời Reel tiếng Việt cho Trang, kiểu kể chuyện, có câu hỏi tò mò.",today:"Đã viết Reel B-2 “Spirit of…” và Paladin.",say:["Mỗi chiếc B-2 mang tên một bang…","Câu hook 3 giây!"]},
+ {r:"tn2",at:[18.6,2.4],sit:1,name:"Dựng Reel",nick:"Quân",role:"Dựng Reel dọc, cắt 3,8–6 giây một cảnh, khung tiêu đề vàng.",today:"Khung tiêu đề vàng bắt đầu từ Reel trưa 27/11.",say:["Khung vàng đã gắn.","Thêm 1 cảnh B-2 lăn bánh."]},
+ {r:"tn2",at:[22,5.2],sit:0,name:"Đi tương tác",nick:"Mai",role:"Soạn bình luận có ích dưới bài của Trang lớn cùng chủ đề, chỉ đăng khi anh nói “ok đăng”.",today:"Chờ vòng 7.",say:["Soạn bình luận vòng 7…"]},
+ {r:"tn3",at:[18.6,12.6],sit:0,name:"Lên kế hoạch",nick:"Vy",role:"Chuẩn bị kênh TikTok “Phòng Nhỏ Sống Xinh”.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Chờ anh khởi động…","10 đề đầu tiên đã có ý."]},
+ {r:"ehome",at:[3,12.4],sit:1,name:"Kế toán",nick:"Hằng",role:"Nhập số liệu thu chi, số dư ngân hàng vào file tổng hợp.",today:"Chờ biểu mẫu tháng 11 từ các bộ phận (hạn cuối 5/12).",say:["Chờ biểu mẫu tháng 11…","Đối chiếu số liệu."]},
+ {r:"ops",at:[30.2,3.2],sit:0,robot:1,name:"Mon",role:"Trợ lý vận hành: kiểm robot, hàng chờ, chi phí và gom việc cần anh duyệt vào hộp duyệt.",today:"28/11: sửa 3 video bị AI soát giữ lại, cho tòa nhà tự cập nhật số liệu.",say:["Hộp duyệt tự cập nhật mỗi giờ.","Quỹ GitHub còn đủ đến hết tháng.","Đi kiểm tra tầng 2…"]},
+ {r:"ehome",at:[7.6,14],sit:0,name:"Quản lý tòa",nick:"Phúc",role:"Điện nước, danh sách phòng, công suất thuê E1–E10.",today:"Cần nộp danh sách phòng để đối chiếu tiền cọc.",say:["Danh sách phòng E1–E10…"]},
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const FLOORS=[{r:"ehome",n:1},{r:"tn1",n:2},{r:"tn2",n:3},{r:"tn3",n:4},{r:"ops",n:5}];
+const roomOf=id=>R.find(r=>r.id===id);
+const stage=document.getElementById('stage'),panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
+const small=matchMedia('(max-width:700px)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- cảnh ----------
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:!small,powerPreference:'high-performance'})}catch(e){stage.innerHTML='<div class="fail">Máy này chưa chạy được 3D. <a href="2d.html">Mở bản 2D</a></div>';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.prepend(renderer.domElement);
+const labels=new CSS2DRenderer();labels.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';stage.appendChild(labels.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,0.1,400);cam.position.set(34,26,38);
+const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,8,0);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*0.49;ctr.minDistance=8;ctr.maxDistance=90;ctr.autoRotate=!still;ctr.autoRotateSpeed=0.5;
+const hemi=new THREE.HemisphereLight(0xdff2ff,0x6d8f55,0.9);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:150});scene.add(sun);scene.add(sun.target);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+function box(w,h,d,mat,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
+function label(html,cls,pos,parent=scene){const d=document.createElement('div');d.className=cls;d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);parent.add(o);return o}
+// mặt đất, đường, bãi xe, hồ koi, cây
+const ground=new THREE.Mesh(new THREE.CircleGeometry(70,64),M(0x8fc46f));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+box(70,.05,6,M(0x55585e),0,.03,16,false);for(let i=-30;i<=30;i+=6)box(2.4,.06,.25,M(0xffffff),i,.06,16,false);
+box(14,.06,10,M(0x6b6e75),-20,.04,4,false);for(let i=0;i<4;i++)box(.15,.07,4.2,M(0xffffff),-25.5+i*3.6,.07,6.5,false);
+function suv(x,z,c){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.1,.9,4.6),M(c,{roughness:.35,metalness:.4}));b.position.y=.75;const t=new THREE.Mesh(new THREE.BoxGeometry(1.9,.7,2.8),M(0x22303d,{roughness:.1,metalness:.6}));t.position.set(0,1.5,-.2);g.add(b,t);[[-1,1.5],[1,1.5],[-1,-1.5],[1,-1.5]].forEach(([a,c2])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,16),M(0x1d1d1f));w.rotation.z=Math.PI/2;w.position.set(a,.42,c2);g.add(w)});g.position.set(x,0,z);g.traverse(o=>{o.castShadow=true});scene.add(g)}
+suv(-23.7,6.5,0x2b2d33);suv(-20.1,6.5,0xf1f1ee);
+const pond=new THREE.Mesh(new THREE.CircleGeometry(4.2,48),M(0x3d8fb8,{roughness:.1,metalness:.2}));pond.rotation.x=-Math.PI/2;pond.position.set(18,.06,5);scene.add(pond);
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;box(.9,.5,.7,M(0xb3ada3),18+Math.cos(a)*4.5,.25,5+Math.sin(a)*4.5)}
+const kois=[];for(let i=0;i<5;i++){const k=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.5,4,8),M(i%2?0xff7a1a:0xffffff,{emissive:i%2?0x552200:0x222222}));k.rotation.z=Math.PI/2;scene.add(k);kois.push({k,r:1.2+i*.55,s:.35+i*.07,p:i*1.3})}
+function tree(x,z,s=1){const t=box(.35*s,2*s,.35*s,M(0x7a5233),x,s,z);const c=new THREE.Mesh(new THREE.SphereGeometry(1.4*s,16,12),M(0x4f8f3a));c.position.set(x,2.6*s,z);c.castShadow=true;scene.add(c)}
+[[12,-12],[-12,-13],[26,-6],[-30,-4],[24,12],[-8,12],[8,12.5],[30,2]].forEach(([x,z],i)=>tree(x,z,.9+(i%3)*.2));
+const lamps=[];[[-6,11],[6,11],[14,10],[-14,10]].forEach(([x,z])=>{box(.15,3,.15,M(0x3b3d44),x,1.5,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8),M(0xfff3b0,{emissive:0x000000}));b.position.set(x,3.1,z);scene.add(b);lamps.push(b)});
+// ---------- tòa nhà ----------
+const W=16,D=10,FH=3.4;
+const glass=M(0xbfe3ff,{transparent:true,opacity:.22,roughness:.05,metalness:.1});
+const floors=[],pickables=[],desks=[];
+FLOORS.forEach((f,k)=>{const r=roomOf(f.r);const y=k*FH;const c=new THREE.Color(r.c);
+  const slab=box(W,.3,D,M(0xe9e5de),0,y+.15,0);slab.userData={floor:f.r};pickables.push(slab);
+  const stripe=box(W+.1,.32,.25,M(c,{emissive:c,emissiveIntensity:.25}),0,y+.16,D/2);stripe.userData={floor:f.r};pickables.push(stripe);
+  box(.2,FH-.3,D,glass,-W/2,y+FH/2+.15,0,false);box(.2,FH-.3,D,glass,W/2,y+FH/2+.15,0,false);
+  const backW=box(W,FH-.3,.2,M(0xf7f4ef),0,y+FH/2+.15,-D/2);backW.userData={floor:f.r};pickables.push(backW);
+  const scr=box(5,1.4,.08,M(0x1d1d1f,{emissive:c,emissiveIntensity:.6}),0,y+2.2,-D/2+.15,false);
+  [-W/2,W/2].forEach(x=>{for(let z=-D/2;z<=D/2;z+=2.5)box(.12,FH-.3,.12,M(0x9aa4ad,{metalness:.6,roughness:.3}),x,y+FH/2+.15,z)});
+  const plant=new THREE.Mesh(new THREE.SphereGeometry(.45,12,8),M(0x5c9e45));plant.position.set(W/2-.9,y+1,-D/2+.9);scene.add(plant);
+  const sign=label(`<span style="background:${r.c}">Tầng ${f.n} · ${esc(r.name)}</span>`,'sign3',new THREE.Vector3(W/2+.4,y+FH*.55,D/2+.3));
+  sign.element.addEventListener('click',()=>go(f.r));
+  const light=new THREE.PointLight(0xffe6b0,0,14);light.position.set(0,y+2.8,0);scene.add(light);
+  floors.push({f,r,y,light,scr,c});
+});
+box(W+.6,.4,D+.6,M(0xd8d2c8),0,FH*5+.2,0);
+const roofSign=label('DavidVu Tower','roof3',new THREE.Vector3(0,FH*5+1.6,D/2-1));
+box(.18,1.2,.18,M(0x3b3d44),-3,FH*5+.9,D/2-1);box(.18,1.2,.18,M(0x3b3d44),3,FH*5+.9,D/2-1);
+box(4,.35,3,M(0x9aa4ad,{metalness:.5}),-4,FH*5+.6,-2);
+// nhân viên
+function person(color,robot){const g=new THREE.Group();const body=new THREE.Mesh(robot?new THREE.BoxGeometry(.6,.8,.45):new THREE.CapsuleGeometry(.28,.5,4,10),M(robot?0x3b3d44:color));body.position.y=.75;const head=new THREE.Mesh(robot?new THREE.BoxGeometry(.6,.45,.5):new THREE.SphereGeometry(.24,16,12),M(robot?0x4a4d56:0xf0c9a0));head.position.y=1.45;g.add(body,head);if(robot){const e=new THREE.Mesh(new THREE.BoxGeometry(.4,.1,.02),M(0x5ee1ff,{emissive:0x5ee1ff}));e.position.set(0,1.48,.26);g.add(e)}else{const hair=new THREE.Mesh(new THREE.SphereGeometry(.25,16,8,0,Math.PI*2,0,Math.PI/2),M(0x2b211b));hair.position.y=1.5;g.add(hair)}g.traverse(o=>{o.castShadow=true});return g}
+const staff=[];
+FLOORS.forEach((f,k)=>{const y=k*FH+.3;const list=S.map((s,i)=>[s,i]).filter(([s])=>s.r===f.r);const n=list.length;
+  list.forEach(([s,i],j)=>{const x=n===1?0:-W/2+2.2+j*(W-4.4)/(n-1);const z=s.sit?-.6:1.4;
+    const fl=floors[k];
+    if(s.sit){const dk=box(2.2,.1,1.1,M(0xc9b79c),x,y+1.05,z-.9);box(.1,1,.1,M(0x8a7a62),x-1,y+.5,z-.9);box(.1,1,.1,M(0x8a7a62),x+1,y+.5,z-.9);
+      const mon=box(.9,.6,.06,M(0x1d1d1f,{emissive:fl.c,emissiveIntensity:.5}),x,y+1.45,z-1.3,false);desks.push(mon);
+      box(.7,.08,.7,M(0x3b3d44),x,y+.6,z+.05)}
+    const p=person(fl.c,s.robot);p.position.set(x,y,z);p.rotation.y=s.sit?Math.PI:0;
+    p.traverse(o=>{o.userData={staff:i}});scene.add(p);pickables.push(...p.children);
+    const tag=label(`${esc(s.nick||s.name)}<small>${esc(s.nick?s.name:'Trợ lý')}</small>`,'lbl',new THREE.Vector3(0,2.15,0),p);
+    staff.push({s,i,p,tag,base:z,x,y,k});
+  })});
+// thang máy kính + Mon
+const shaft=box(2.4,FH*5,2.4,M(0xbfe3ff,{transparent:true,opacity:.18,roughness:.05}),W/2+1.6,FH*2.5,-2,false);
+const cab=new THREE.Group();const cabBox=new THREE.Mesh(new THREE.BoxGeometry(2,2.6,2),M(0xffffff,{transparent:true,opacity:.35}));cabBox.position.y=1.3;cab.add(cabBox);
+const mon=person(0,true);cab.add(mon);cab.position.set(W/2+1.6,0,-2);scene.add(cab);
+const monSay=label('','say',new THREE.Vector3(0,3.2,0),cab);monSay.element.hidden=true;
+// ---------- ngày / đêm theo giờ Việt Nam ----------
+function hourVN(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60}
+function sky(){const h=hourVN(),day=h>=6&&h<18,dusk=(h>=17&&h<18.5)||(h>=5.5&&h<6.5);
+  const col=day?(dusk?0xf3b38a:0x9fd0f0):0x0e1a36;scene.background=new THREE.Color(col);scene.fog=new THREE.Fog(col,80,180);stage.style.background='#'+new THREE.Color(col).getHexString();
+  const a=((h-6)/12)*Math.PI;sun.position.set(Math.cos(a)*-50,Math.max(8,Math.sin(a)*60),30);sun.intensity=day?(dusk?1.2:2.2):.25;sun.color.set(day?0xffffff:0x9db4ff);hemi.intensity=day?.9:.35;
+  floors.forEach(fl=>{fl.light.intensity=day?0:18});lamps.forEach(l=>{l.material.emissive.set(day?0x000000:0xffd76a);l.material.emissiveIntensity=day?0:2});
+  glass.opacity=day?.22:.12;document.getElementById('clock').textContent=`${day?'☀':'☾'} Giờ Việt Nam ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}`}
+sky();setInterval(sky,60000);
+// ---------- camera bay ----------
+let fly=null;
+function flyTo(pos,target,ms=900){fly={p0:cam.position.clone(),t0:ctr.target.clone(),p1:pos,t1:target,s:performance.now(),ms}}
+function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH+1.6;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(6,y+5,18),new THREE.Vector3(0,y,0));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
+function overview(){flyTo(new THREE.Vector3(34,26,38),new THREE.Vector3(0,8,0));staff.forEach(st=>st.tag.element.hidden=true)}
+const spinBtn=document.getElementById('spin');
+spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
+document.getElementById('home').onclick=()=>go('toa');
+// ---------- bấm vào vật ----------
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];document.getElementById('hint').hidden=true});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(pickables,false)[0];if(!hit)return;const u=hit.object.userData;if(u.staff!=null)go('nv'+u.staff);else if(u.floor)go(u.floor)});
+// ---------- bảng chi tiết ----------
+function tabsHtml(){tabs.innerHTML=`<button type="button" data-id="toa" style="--c:#1d1d1f">Toàn tòa nhà</button>`+FLOORS.slice().reverse().map(f=>{const r=roomOf(f.r);return `<button type="button" data-id="${r.id}" style="--c:${r.c}">T${f.n} · ${esc(r.name)}</button>`}).join('')}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
+panel.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c)go(c.dataset.go)});
+function press(id){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
+function showTower(){press('toa');overview();const n=INBOX.length;
+  panel.innerHTML=`<div class="panel" style="--c:#1d1d1f"><div class="head"><h2>DavidVu Tower</h2><span class="state">5 tầng · ${n} việc chờ anh duyệt</span></div>
+  <div class="kpis">${FLOORS.slice().reverse().map(f=>{const r=roomOf(f.r);return `<button type="button" class="kpi" data-go="${r.id}" style="text-align:left;background:none;cursor:pointer;border-left:6px solid ${r.c};font:inherit;color:inherit"><b>Tầng ${f.n}</b><span>${esc(r.name)} · ${esc(r.state)}</span></button>`}).join('')}</div>
+  <p class="note">Nhân viên là hình mô phỏng các bước có thật của robot. Người nào đang có việc thật hôm nay sẽ gõ phím.</p></div>`}
+function showRoom(id){const r=roomOf(id);press(id);focusFloor(id);
+  panel.innerHTML=`<div class="panel" style="--c:${r.c}"><div class="head"><h2>${esc(r.name)} · ${esc(r.full)}</h2><span class="state">${esc(r.state)}</span></div>
+   <div class="kpis">${r.kpi.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+   <div class="cols"><div><h3>Đang chạy</h3><ul>${r.run.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+   <h3>Nhân viên trên tầng</h3><div class="chips">${S.map((s,i)=>s.r===id?`<button type="button" class="chip" data-go="nv${i}">${esc(s.nick?s.nick+' · '+s.name:s.name)}</button>`:'').join('')}</div></div>
+   <div><h3>${id==='ops'?'Hộp duyệt của anh':'Anh cần làm'}</h3><ul class="todo">${r.todo.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${['ops','tn1','tn2'].includes(id)?`<p><a class="chip tg" href="${TG}" target="_blank" rel="noopener">Mở Telegram để bấm ✅</a></p>`:''}
+   <h3>Phiên sau</h3><ul>${r.next.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>
+   <div class="chips"><button type="button" class="chip" data-go="toa">← Toàn tòa nhà</button></div></div>`}
+function showStaff(i){const s=S[i],r=roomOf(s.r);press(s.r);focusFloor(s.r);const st=staff.find(x=>x.i===i);if(st){const w=new THREE.Vector3();st.p.getWorldPosition(w);flyTo(new THREE.Vector3(w.x+2,w.y+3.2,w.z+6),new THREE.Vector3(w.x,w.y+1.2,w.z))}
+  staff.forEach(x=>x.tag.element.classList.toggle('on',x.i===i));
+  panel.innerHTML=`<div class="panel" style="--c:${r.c}"><div class="head"><h2>${esc(s.nick?s.nick+' · '+s.name:s.name)}</h2><span class="state">Tầng ${esc(r.name)}</span></div>
+   <div class="cols"><div><h3>Việc của nhân viên này</h3><p>${esc(s.role)}</p></div><div><h3>Hôm nay</h3><p>${esc(s.today)}</p></div></div>
+   <div class="chips"><button type="button" class="chip" data-go="${r.id}">← Về tầng ${esc(r.name)}</button></div></div>`}
+function route(){const h=location.hash.slice(1);const m=/^nv(\d+)$/.exec(h);if(m&&S[+m[1]])showStaff(+m[1]);else if(roomOf(h))showRoom(h);else showTower()}
+function go(h){if(location.hash!=='#'+h)location.hash=h;else route()}
+addEventListener('hashchange',route);
+// ---------- số liệu tự động ----------
+const ACTIVE=new Set();
+async function live(){let d;try{d=await (await fetch('status.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
+  const y=d.youtube||{},nm={traidat:'Trái Đất',military:'Military',epochs:'Epochs'};
+  const fmt=n=>n>=1e4?(n/1e3).toFixed(1).replace('.',',')+' N':Number(n).toLocaleString('vi-VN');
+  const hm=t=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
+  const t1=roomOf('tn1'),t2=roomOf('tn2');
+  if(y.traidat&&y.military&&y.epochs){t1.kpi=[[String(y.traidat.subs),'người đăng ký Trái Đất Kỳ Diệu'],[String(y.military.subs),'người đăng ký Military'],[String(y.epochs.subs),'người đăng ký Epochs'],[fmt(y.traidat.views+y.military.views+y.epochs.views),'tổng lượt xem từ trước đến nay, 3 kênh']];
+    const lat=Object.keys(nm).map(k=>{const v=(y[k].latest||[])[0];return v?`${nm[k]} – Short mới nhất “${v.title}”: ${fmt(v.views)} lượt xem.`:null}).filter(Boolean);t1.run=lat.concat(t1.run.filter(x=>!/Short mới nhất/.test(x)));
+    floors[1].scrText=`Đăng ký ${y.traidat.subs} · ${y.military.subs} · ${y.epochs.subs}`}
+  const rb=d.robot||{},w=rb.wrote||[];const wl=w.filter(x=>nm[x.ch]).map(x=>`${nm[x.ch]} ${hm(x.at)}`);
+  ACTIVE.clear();if(wl.length)ACTIVE.add(0);if(rb.renders_ok){ACTIVE.add(2);ACTIVE.add(1);ACTIVE.add(4)}if(rb.renders_blocked)ACTIVE.add(3);if(w.some(x=>x.ch==='phim')){ACTIVE.add(5);ACTIVE.add(6)}
+  if(S[0])S[0].today=wl.length?`Hôm nay đã viết: ${wl.join(', ')}.`:'Hôm nay chưa đến giờ viết kịch bản.';
+  if(S[2])S[2].today=`Hôm nay dựng ${rb.renders_ok||0} video qua kiểm duyệt.`;
+  if(S[3])S[3].today=rb.renders_blocked?`Hôm nay chặn ${rb.renders_blocked} bản dựng lỗi (robot tự làm lại).`:'Hôm nay chưa phải chặn bản nào.';
+  const q=d.queue||{};if(q.military!=null)t1.next=[`Hàng chờ đề: Military ${q.military}, Epochs ${q.epochs}, Trái Đất ${q.traidat}.`].concat(t1.next.filter(x=>!/^Hàng chờ đề/.test(x)));
+  if(q.phim!=null&&t2)t2.next=[`Hàng chờ Reel: ${q.phim} đề.`].concat(t2.next.filter(x=>!/^Hàng chờ Reel/.test(x)));
+  INBOX=INBOX.filter(x=>!(x.yt&&x.m&&y[x.yt]&&(y[x.yt].latest||[]).some(v=>v.title.includes(x.m))));
+  if(Array.isArray(d.inbox)){const auto=d.inbox.map(x=>({yt:x.ch,auto:1,t:x.state==='held'?`${nm[x.ch]}: “${x.title}” bị AI soát giữ lại, Mon đang xử lý.`:`Bấm ✅ ${nm[x.ch]}: “${x.title}”.`}));INBOX=auto.concat(INBOX.filter(x=>!x.auto))}
+  syncInbox();inboxBadge();
+  if(d.updated)document.getElementById('upd').textContent=d.updated+' (tự động)';route()}
+// hộp duyệt 3D ở sảnh tầng 5 + màn hình tầng TN1
+const inboxBox=box(1.2,1.1,1.2,M(0xe4002b,{emissive:0x550010}),W/2-2,FH*4+.85,2.6);inboxBox.userData={floor:'ops'};pickables.push(inboxBox);
+const inboxTag=label('','sign3',new THREE.Vector3(W/2-2,FH*4+2.2,2.6));inboxTag.element.style.background='#e4002b';inboxTag.element.addEventListener('click',()=>go('ops'));
+function inboxBadge(){inboxTag.element.textContent=`Hộp duyệt: ${INBOX.length} việc`}
+inboxBadge();
+const subTag=label('','lbl',new THREE.Vector3(0,FH+2.95,-D/2+.3));
+// ---------- vòng lặp ----------
+const SAYS=["Mon ghé tầng Ehome","Mon ghé TN1: robot đang chạy","Mon ghé TN2","Mon ghé TN3","Mon về phòng điều hành"];
+let lk=4,lz=FH*4,wait=2,last=performance.now();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);labels.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(fly){const k=Math.min(1,(t-fly.s)/fly.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(fly.p0,fly.p1,e);ctr.target.lerpVectors(fly.t0,fly.t1,e);if(k>=1)fly=null}
+  ctr.update();
+  if(!still){staff.forEach(st=>{const busy=ACTIVE.has(st.i)||(st.s.sit&&ACTIVE.size===0);st.p.children[1].position.y=1.45+(busy?Math.abs(Math.sin(t/180+st.i))*.05:0);if(!st.s.sit&&!st.s.robot)st.p.position.x=st.x+Math.sin(t/2600+st.i)*1.2});
+    kois.forEach(o=>{const a=t/1000*o.s+o.p;o.k.position.set(18+Math.cos(a)*o.r,.12,5+Math.sin(a)*o.r);o.k.rotation.y=-a});
+    if(wait>0){wait-=dt;if(wait<=0)monSay.element.hidden=true}else{const target=lk*FH,dir=Math.sign(target-lz);lz+=dir*Math.min(Math.abs(target-lz),dt*2.2);if(Math.abs(target-lz)<.01){wait=3;monSay.element.textContent=SAYS[lk];monSay.element.hidden=false;lk=(lk+1+Math.floor(Math.random()*3))%5}}
+    cab.position.y=lz+.3}
+  subTag.element.textContent=floors[1].scrText||'Đăng ký';
+  renderer.render(scene,cam);labels.render(scene,cam);requestAnimationFrame(loop)}
+tabsHtml();route();requestAnimationFrame(loop);live();setInterval(live,15*60*1000);
+}
+</script>
+</body>
+</html>
