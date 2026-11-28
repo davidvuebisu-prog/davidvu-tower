@@ -216,6 +216,27 @@ const fallTex=flowTex.clone();fallTex.repeat.set(1,2);fallTex.needsUpdate=true;
 [.05,.25,.4,.62,.75,.9].forEach((u,i)=>{const pt=SC.getPointAt(u),tg=SC.getTangentAt(u),sd=i%2?1:-1,x=pt.x-tg.z*sd*3.1,z=pt.z+tg.x*sd*3.1;const st=M(0x9a948a,{roughness:1});
   box(.55,.25,.55,st,x,.12,z);box(.18,.6,.18,st,x,.55,z);box(.6,.5,.6,glow(0xffb04d),x,1.05,z);const r=new THREE.Mesh(new THREE.ConeGeometry(.6,.4,4),st);r.position.set(x,1.5,z);r.rotation.y=Math.PI/4;scene.add(r);
   if(i%2===0&&!small)nl(0xffb04d,6,6,x,1.2,z)});
+// ===== 28/11 23:07 anh Đạt: thêm chó trong khuôn viên =====
+function dog(fur,patch,k=1){const g=new THREE.Group(),m=M(fur,{roughness:.85}),pm=M(patch,{roughness:.85}),dark=M(0x1b1b1b,{roughness:.4});
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32*k,.75*k,6,12),m);body.rotation.x=Math.PI/2;body.position.y=.72*k;g.add(body);
+  const chest=new THREE.Mesh(new THREE.SphereGeometry(.3*k,12,10),pm);chest.position.set(0,.66*k,.42*k);chest.scale.set(.9,1,.8);g.add(chest);
+  const head=new THREE.Group();head.position.set(0,1.08*k,.62*k);g.add(head);
+  const sk=new THREE.Mesh(new THREE.SphereGeometry(.26*k,14,12),m);head.add(sk);
+  const snout=new THREE.Mesh(new THREE.CapsuleGeometry(.11*k,.16*k,4,8),pm);snout.rotation.x=Math.PI/2;snout.position.set(0,-.06*k,.26*k);head.add(snout);
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(.05*k,8,6),dark);nose.position.set(0,-.03*k,.4*k);head.add(nose);
+  [-1,1].forEach(sd=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.04*k,8,6),dark);e.position.set(sd*.1*k,.06*k,.22*k);head.add(e);
+    const ear=new THREE.Mesh(new THREE.ConeGeometry(.09*k,.24*k,8),m);ear.position.set(sd*.15*k,.12*k,-.02*k);ear.rotation.z=sd*2.6;head.add(ear)});
+  const legs=[];[[-.17,.38],[.17,.38],[-.17,-.38],[.17,-.38]].forEach(([x,z])=>{const pv=new THREE.Group();pv.position.set(x*k,.6*k,z*k);const l=new THREE.Mesh(new THREE.CylinderGeometry(.07*k,.06*k,.58*k,8),m);l.position.y=-.29*k;pv.add(l);
+    const paw=new THREE.Mesh(new THREE.SphereGeometry(.075*k,8,6),pm);paw.position.y=-.58*k;pv.add(paw);g.add(pv);legs.push(pv)});
+  const tail=new THREE.Group();tail.position.set(0,.85*k,-.55*k);const tl=new THREE.Mesh(new THREE.CapsuleGeometry(.05*k,.38*k,4,8),m);tl.position.y=.2*k;tail.add(tl);tail.rotation.x=-.7;g.add(tail);
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true}});scene.add(g);return {g,legs,tail,head}}
+// đường chạy của chó: vòng quanh bãi cỏ trước tòa nhà và cạnh đài phun nước
+const DOGS=[Object.assign(dog(0xd9a35b,0xf1d6a4,1.05),{cx:-14,cz:30,r:5.5,sp:.32,ph:0,mode:'walk'}),
+  Object.assign(dog(0x2e2e33,0xf2f2f2,.95),{cx:-14,cz:30,r:5.5,sp:.32,ph:-.55,mode:'walk'}),
+  Object.assign(dog(0xc06a2b,0xffffff,.7),{cx:12,cz:30,r:3.2,sp:.55,ph:1.5,mode:'run'}),
+  Object.assign(dog(0xf0ece2,0xe2d3b8,.9),{x:-5.5,z:21,rot:.6,mode:'sit'})];
+DOGS.forEach(d=>{if(d.mode==='sit'){d.g.position.set(d.x,0,d.z);d.g.rotation.y=d.rot;d.legs[2].rotation.x=-1.2;d.legs[3].rotation.x=-1.2;d.g.children[0].rotation.x=Math.PI/2-.5;d.g.children[0].position.y-=.12}});
+const dogTag=label('🐕 Vàng · Mực · Cam · Bông','lbl',new THREE.Vector3(-14,2.4,30));dogTag.element.style.fontSize='11px';
 const lamps=[];[[-8,12],[8,12],[-16,10],[19,15]].forEach(([x,z])=>{box(.15,3,.15,M(0x3b3d44),x,1.5,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8),M(0xfff3b0,{emissive:0x000000}));b.position.set(x,3.1,z);scene.add(b);lamps.push(b)});
 // ---------- khuôn viên biệt phủ ----------
 const stoneM=M(0xe7dfd1,{roughness:.85}),capM=M(0xcfc5b3),darkM=M(0x2b2d33,{roughness:.4,metalness:.5});
@@ -460,6 +481,9 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   ctr.update();
   if(!still){staff.forEach(st=>{const busy=ACTIVE.has(st.i)||(st.s.sit&&ACTIVE.size===0);st.p.children[1].position.y=1.45+(busy?Math.abs(Math.sin(t/180+st.i))*.05:0);if(!st.s.sit&&!st.s.robot)st.p.position.x=st.x+Math.sin(t/2600+st.i)*1.2});
     kois.forEach((o,i)=>{const ph=(t/1000*o.sp+o.off)%2,u=Math.min(.999,Math.max(.001,ph<1?ph:2-ph)),dir=ph<1?1:-1;const pt=SC.getPointAt(u),tg=SC.getTangentAt(u);const wig=Math.sin(t/1300+i)*.4+o.lat;o.g.position.set(pt.x-tg.z*wig,o.dep+Math.sin(t/900+i)*.03,pt.z+tg.x*wig);o.g.rotation.y=Math.atan2(tg.x*dir,tg.z*dir);o.tailG.rotation.y=Math.sin(t/140+i)*.55;o.pecs.forEach((f,k)=>f.rotation.y=(k?1:-1)*(.6+Math.sin(t/220+i)*.25))});
+    DOGS.forEach((d,i)=>{const tt=t/1000;if(d.mode==='sit'){d.tail.rotation.z=Math.sin(tt*9)*.6;d.head.rotation.y=Math.sin(tt*.7)*.5;return}
+      const a=tt*d.sp+d.ph,px=d.cx+Math.cos(a)*d.r,pz=d.cz+Math.sin(a)*d.r;d.g.position.set(px,Math.abs(Math.sin(tt*(d.mode==='run'?14:8)))*(d.mode==='run'?.12:.04),pz);d.g.rotation.y=-a;
+      const f=d.mode==='run'?14:8;d.legs.forEach((l,k)=>l.rotation.x=Math.sin(tt*f+(k%2?Math.PI:0)+(k>1?Math.PI/2:0))*(d.mode==='run'?.8:.45));d.tail.rotation.z=Math.sin(tt*10+i)*.5;d.head.rotation.x=Math.sin(tt*f/2)*.08});
     splash.forEach(o=>{const k=(t/900+o.p)%1;o.d.position.set(fallX-.2+Math.cos(o.a)*k*1.1,.4+Math.sin(k*Math.PI)*.6,fallZ+1.4+Math.sin(o.a)*k*.8);o.d.material.opacity=.8*(1-k)});sheet.material.opacity=.55+Math.sin(t/120)*.12;flowTex.offset.y=-(t/1000)*.35;if(window._fallT)window._fallT.offset.y=(t/1000)*1.4;
     jets.forEach(j=>{const k=(t/1400+j.p)%1;const r=.2+k*2.6;j.d.position.set(Math.cos(j.a)*r,3.9+k*2.4-k*k*3.6,20+Math.sin(j.a)*r)});
     if(wait>0){wait-=dt;if(wait<=0)monSay.element.hidden=true}else{const target=lk*FH,dir=Math.sign(target-lz);lz+=dir*Math.min(Math.abs(target-lz),dt*2.2);if(Math.abs(target-lz)<.01){wait=3;monSay.element.textContent=SAYS[lk];monSay.element.hidden=false;lk=(lk+1+Math.floor(Math.random()*3))%5}}
