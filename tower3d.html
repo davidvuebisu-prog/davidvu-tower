@@ -210,7 +210,7 @@ sky();setInterval(sky,60000);
 // ---------- camera bay ----------
 let fly=null;
 function flyTo(pos,target,ms=900){fly={p0:cam.position.clone(),t0:ctr.target.clone(),p1:pos,t1:target,s:performance.now(),ms}}
-function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH+1.6;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(5,y+3.2,16.5),new THREE.Vector3(0,y-.3,-.5));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
+function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH+1.5;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(4,y+4.2,15),new THREE.Vector3(0,y,-.8));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
 function overview(){flyTo(new THREE.Vector3(34,26,38),new THREE.Vector3(0,8,0));staff.forEach(st=>st.tag.element.hidden=true)}
 const spinBtn=document.getElementById('spin');
 spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
@@ -270,7 +270,9 @@ const inboxBox=box(1.2,1.1,1.2,M(0xe4002b,{emissive:0x550010}),-W/2+2.5,FH*4+.85
 const inboxTag=label('','sign3',new THREE.Vector3(-W/2+2.5,FH*4+2.4,2.6));inboxTag.element.style.background='#e4002b';inboxTag.element.addEventListener('click',()=>go('ops'));
 function inboxBadge(){inboxTag.element.textContent=`Hộp duyệt: ${INBOX.length} việc`}
 inboxBadge();
-const subTag=label('','lbl',new THREE.Vector3(0,FH+2.2,-D/2+.3));
+const scv=document.createElement('canvas');scv.width=640;scv.height=180;const sctx=scv.getContext('2d');const stex=new THREE.CanvasTexture(scv);stex.colorSpace=THREE.SRGBColorSpace;
+floors[1].scr.material=new THREE.MeshBasicMaterial({map:stex});let lastScr='';
+function drawScr(t){if(t===lastScr)return;lastScr=t;sctx.fillStyle='#14151a';sctx.fillRect(0,0,640,180);sctx.fillStyle='#d6342c';sctx.fillRect(0,0,640,14);sctx.fillStyle='#fff';sctx.font='700 30px "Be Vietnam Pro",sans-serif';sctx.fillText('Người đăng ký YouTube',24,62);sctx.font='800 54px "Be Vietnam Pro",sans-serif';sctx.fillText(t,24,142);stex.needsUpdate=true}
 // ---------- vòng lặp ----------
 const SAYS=["Mon ghé tầng Ehome","Mon ghé TN1: robot đang chạy","Mon ghé TN2","Mon ghé TN3","Mon về phòng điều hành"];
 let lk=4,lz=FH*4,wait=2,last=performance.now();
@@ -283,7 +285,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     kois.forEach(o=>{const a=t/1000*o.s+o.p;o.k.position.set(18+Math.cos(a)*o.r,.12,5+Math.sin(a)*o.r);o.k.rotation.y=-a});
     if(wait>0){wait-=dt;if(wait<=0)monSay.element.hidden=true}else{const target=lk*FH,dir=Math.sign(target-lz);lz+=dir*Math.min(Math.abs(target-lz),dt*2.2);if(Math.abs(target-lz)<.01){wait=3;monSay.element.textContent=SAYS[lk];monSay.element.hidden=false;lk=(lk+1+Math.floor(Math.random()*3))%5}}
     cab.position.y=lz+.3}
-  subTag.element.textContent=floors[1].scrText||'Đăng ký';
+  drawScr((floors[1].scrText||'—').replace('Đăng ký ',''));
   renderer.render(scene,cam);labels.render(scene,cam);requestAnimationFrame(loop)}
 tabsHtml();route();requestAnimationFrame(loop);live();setInterval(live,15*60*1000);
 }
