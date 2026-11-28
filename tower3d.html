@@ -163,15 +163,20 @@ FLOORS.forEach((f,k)=>{const r=roomOf(f.r);const y=k*FH;const c=new THREE.Color(
   const stripe=box(W+.1,.32,.25,M(c,{emissive:c,emissiveIntensity:.25}),0,y+.16,D/2);stripe.userData={floor:f.r};pickables.push(stripe);
   box(.2,FH-.3,D,glass,-W/2,y+FH/2+.15,0,false);box(.2,FH-.3,D,glass,W/2,y+FH/2+.15,0,false);
   const backW=box(W,FH-.3,.2,M(0xf7f4ef),0,y+FH/2+.15,-D/2);backW.userData={floor:f.r};pickables.push(backW);
+  const carpet=box(W-.6,.02,D-.6,M(c.clone().lerp(new THREE.Color(0xffffff),.78)),0,y+.31,0,false);carpet.userData={floor:f.r};pickables.push(carpet);
+  backW.material=M(c.clone().lerp(new THREE.Color(0xffffff),.86));
+  for(let i=-1;i<=1;i++)box(2.2,.06,.35,M(0xffffff,{emissive:0xfff3d6,emissiveIntensity:.9}),i*5,y+FH-.05,0,false);
   const scr=box(5,1.4,.08,M(0x1d1d1f,{emissive:c,emissiveIntensity:.6}),0,y+2.2,-D/2+.15,false);
   [-W/2,W/2].forEach(x=>{for(let z=-D/2;z<=D/2;z+=2.5)box(.12,FH-.3,.12,M(0x9aa4ad,{metalness:.6,roughness:.3}),x,y+FH/2+.15,z)});
   const plant=new THREE.Mesh(new THREE.SphereGeometry(.45,12,8),M(0x5c9e45));plant.position.set(W/2-.9,y+1,-D/2+.9);scene.add(plant);
-  const sign=label(`<span style="background:${r.c}">Tầng ${f.n} · ${esc(r.name)}</span>`,'sign3',new THREE.Vector3(W/2+.4,y+FH*.55,D/2+.3));
+  const sign=label(`<span style="background:${r.c}">Tầng ${f.n} · ${esc(r.name)}</span>`,'sign3',new THREE.Vector3(W/2-1.6,y+FH*.5,D/2+.3));
   sign.element.addEventListener('click',()=>go(f.r));
   const light=new THREE.PointLight(0xffe6b0,0,14);light.position.set(0,y+2.8,0);scene.add(light);
   floors.push({f,r,y,light,scr,c});
 });
 box(W+.6,.4,D+.6,M(0xd8d2c8),0,FH*5+.2,0);
+box(W+8,.08,D+8,M(0xd9d2c6),0,.04,0,false);box(6,.2,2.2,M(0x3b3d44),0,FH-.2,D/2+1.1);box(.15,FH-.3,.15,M(0x3b3d44),-2.8,(FH-.3)/2,D/2+2.1);box(.15,FH-.3,.15,M(0x3b3d44),2.8,(FH-.3)/2,D/2+2.1);
+for(let i=-3;i<=3;i++)if(i)box(.9,.8,.9,M(0x7fb069),i*2.6,.4,D/2+3.6);
 const roofSign=label('DavidVu Tower','roof3',new THREE.Vector3(0,FH*5+1.6,D/2-1));
 box(.18,1.2,.18,M(0x3b3d44),-3,FH*5+.9,D/2-1);box(.18,1.2,.18,M(0x3b3d44),3,FH*5+.9,D/2-1);
 box(4,.35,3,M(0x9aa4ad,{metalness:.5}),-4,FH*5+.6,-2);
@@ -184,9 +189,9 @@ FLOORS.forEach((f,k)=>{const y=k*FH+.3;const list=S.map((s,i)=>[s,i]).filter(([s
     if(s.sit){const dk=box(2.2,.1,1.1,M(0xc9b79c),x,y+1.05,z-.9);box(.1,1,.1,M(0x8a7a62),x-1,y+.5,z-.9);box(.1,1,.1,M(0x8a7a62),x+1,y+.5,z-.9);
       const mon=box(.9,.6,.06,M(0x1d1d1f,{emissive:fl.c,emissiveIntensity:.5}),x,y+1.45,z-1.3,false);desks.push(mon);
       box(.7,.08,.7,M(0x3b3d44),x,y+.6,z+.05)}
-    const p=person(fl.c,s.robot);p.position.set(x,y,z);p.rotation.y=s.sit?Math.PI:0;
+    const p=person(fl.c,s.robot);p.scale.setScalar(1.25);p.position.set(x,y,z);p.rotation.y=s.sit?Math.PI:0;
     p.traverse(o=>{o.userData={staff:i}});scene.add(p);pickables.push(...p.children);
-    const tag=label(`${esc(s.nick||s.name)}<small>${esc(s.nick?s.name:'Trợ lý')}</small>`,'lbl',new THREE.Vector3(0,2.15,0),p);
+    const tag=label(`${esc(s.nick||s.name)}<small>${esc(s.nick?s.name:'Trợ lý')}</small>`,'lbl',new THREE.Vector3(0,2.05,0),p);
     staff.push({s,i,p,tag,base:z,x,y,k});
   })});
 // thang máy kính + Mon
@@ -261,11 +266,11 @@ async function live(){let d;try{d=await (await fetch('status.json?t='+Date.now()
   syncInbox();inboxBadge();
   if(d.updated)document.getElementById('upd').textContent=d.updated+' (tự động)';route()}
 // hộp duyệt 3D ở sảnh tầng 5 + màn hình tầng TN1
-const inboxBox=box(1.2,1.1,1.2,M(0xe4002b,{emissive:0x550010}),W/2-2,FH*4+.85,2.6);inboxBox.userData={floor:'ops'};pickables.push(inboxBox);
-const inboxTag=label('','sign3',new THREE.Vector3(W/2-2,FH*4+2.2,2.6));inboxTag.element.style.background='#e4002b';inboxTag.element.addEventListener('click',()=>go('ops'));
+const inboxBox=box(1.2,1.1,1.2,M(0xe4002b,{emissive:0x550010}),-W/2+2.5,FH*4+.85,2.6);inboxBox.userData={floor:'ops'};pickables.push(inboxBox);
+const inboxTag=label('','sign3',new THREE.Vector3(-W/2+2.5,FH*4+2.4,2.6));inboxTag.element.style.background='#e4002b';inboxTag.element.addEventListener('click',()=>go('ops'));
 function inboxBadge(){inboxTag.element.textContent=`Hộp duyệt: ${INBOX.length} việc`}
 inboxBadge();
-const subTag=label('','lbl',new THREE.Vector3(0,FH+2.95,-D/2+.3));
+const subTag=label('','lbl',new THREE.Vector3(0,FH+2.2,-D/2+.3));
 // ---------- vòng lặp ----------
 const SAYS=["Mon ghé tầng Ehome","Mon ghé TN1: robot đang chạy","Mon ghé TN2","Mon ghé TN3","Mon về phòng điều hành"];
 let lk=4,lz=FH*4,wait=2,last=performance.now();
