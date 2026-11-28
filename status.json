@@ -1,5 +1,5 @@
 {
- "updated": "28/11/2026 15:35",
+ "updated": "28/11/2026 15:37",
  "youtube": {
   "traidat": {
    "subs": 43,
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "How Does Panama Lift Giant Ships Without Pumps?",
-     "views": 75,
+     "views": 82,
      "at": "2026-11-28T07:51:39Z"
     },
     {
@@ -102,12 +102,5 @@
   "traidat": 5,
   "phim": 3
  },
- "inbox": [
-  {
-   "ch": "military",
-   "title": "KC-46: Why Isn’t the Boom Operator at the Tail?",
-   "state": "wait",
-   "at": "2026-11-26T22:13:17Z"
-  }
- ]
+ "inbox": []
 }
