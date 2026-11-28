@@ -177,7 +177,7 @@ function scene(){
   items.push([20.4,box(19.6,10.6,2.6,.5,4.2,'#fdfdfb')+(()=>{const[wx,wy]=P(19.9,10.6,3.6);return `<g transform="matrix(1,0.5,0,1,${wx.toFixed(1)},${wy.toFixed(1)})"><text font-size="10" fill="#0f8f86" font-weight="700"><tspan x="0">TikTok</tspan><tspan x="0" dy="12">10 đề đầu</tspan></text></g>`})()]);
   items.push([26,box(8.8,13.2,1.6,1.1,1.6,'#c9b79c')+box(9,13.4,.6,.6,2.6,'#eee')+box(9.7,13.4,.5,.6,2.2,'#f4e7c9')]);
   items.push([5.5,box(4.2,.5,.9,.9,1.4,'#7fb069')]);
-  items.push([31.6,box(27.6,3.6,2.6,1.2,2,'#3b3d44')+(()=>{const[bx,by]=P(28.9,4.2,2.4);return `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)})"><rect x="-10" y="-9" width="20" height="9" fill="#fff"/><rect x="-9" y="-13" width="20" height="5" fill="#f3f3f3"/><circle cx="16" cy="-20" r="11" fill="#e4002b"/><text x="16" y="-16" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">4</text></g>`})()]);
+  items.push([31.6,box(27.6,3.6,2.6,1.2,2,'#3b3d44')+(()=>{const[bx,by]=P(28.9,4.2,2.4);return `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)})"><rect x="-10" y="-9" width="20" height="9" fill="#fff"/><rect x="-9" y="-13" width="20" height="5" fill="#f3f3f3"/><circle cx="16" cy="-20" r="11" fill="#e4002b"/><text x="16" y="-16" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${esc(R.find(r=>r.id==="ops").kpi[0][0])}</text></g>`})()]);
   items.push([34,box(30.6,4.6,2.4,1,2,'#c9b79c')]);
   items.push([28,box(32.6,.6,.8,.8,1.6,'#7fb069')]);
   items.push([20,box(23,.6,.8,.8,1.6,'#7fb069')]);
@@ -185,7 +185,7 @@ function scene(){
   // hộp duyệt của anh ở hành lang
   h+=box(11.4,7.9,1.2,1.2,2,'#3b3d44');
   const [ax,ay]=P(12,8.5,2.4);
-  h+=`<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)})"><rect x="-9" y="-8" width="18" height="8" fill="#fff"/><rect x="-8" y="-12" width="18" height="5" fill="#f3f3f3"/><circle cx="14" cy="-18" r="10" fill="#e4002b"/><text x="14" y="-14" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">4</text></g>`;
+  h+=`<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)})"><rect x="-9" y="-8" width="18" height="8" fill="#fff"/><rect x="-8" y="-12" width="18" height="5" fill="#f3f3f3"/><circle cx="14" cy="-18" r="10" fill="#e4002b"/><text x="14" y="-14" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${esc(R.find(r=>r.id==="ops").kpi[0][0])}</text></g>`;
   const [lx,ly]=P(12,9.6,0);
   h+=`<text x="${lx.toFixed(1)}" y="${(ly+20).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Hộp duyệt của anh</text>`;
   // màn hình lớn phòng điều hành: 4 dự án
