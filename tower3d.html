@@ -175,7 +175,7 @@ FLOORS.forEach((f,k)=>{const r=roomOf(f.r);const y=k*FH;const c=new THREE.Color(
   floors.push({f,r,y,light,scr,c});
 });
 box(W+.6,.4,D+.6,M(0xd8d2c8),0,FH*5+.2,0);
-box(W+8,.08,D+8,M(0xd9d2c6),0,.04,0,false);box(6,.12,2.2,M(0xd8d2c8),0,FH-.35,D/2+1.1);box(.15,FH-.3,.15,M(0x3b3d44),-2.8,(FH-.3)/2,D/2+2.1);box(.15,FH-.3,.15,M(0x3b3d44),2.8,(FH-.3)/2,D/2+2.1);
+box(W+8,.08,D+8,M(0xd9d2c6),0,.04,0,false);
 for(let i=-3;i<=3;i++)if(i)box(.9,.8,.9,M(0x7fb069),i*2.6,.4,D/2+3.6);
 const roofSign=label('DavidVu Tower','roof3',new THREE.Vector3(0,FH*5+1.6,D/2-1));
 box(.18,1.2,.18,M(0x3b3d44),-3,FH*5+.9,D/2-1);box(.18,1.2,.18,M(0x3b3d44),3,FH*5+.9,D/2-1);
