@@ -128,133 +128,7 @@ const stage=document.getElementById('stage'),panel=document.getElementById('pane
 const small=matchMedia('(max-width:700px)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------- cảnh ----------
 let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:!small,powerPreference:'high-performance'})}catch(e){stage.innerHTML='<div class="fail">Máy này chưa chạy được 3D. <a href="2d.html">Mở bản 2D</a></div>';throw e}
-renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-stage.prepend(renderer.domElement);
-const labels=new CSS2DRenderer();labels.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';stage.appendChild(labels.domElement);
-const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(40,1,0.1,600);cam.position.set(52,34,66);
-const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,6,8);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*0.49;ctr.minDistance=8;ctr.maxDistance=150;ctr.autoRotate=!still;ctr.autoRotateSpeed=0.5;
-const hemi=new THREE.HemisphereLight(0xdff2ff,0x6d8f55,0.9);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
-Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:220});scene.add(sun);scene.add(sun.target);
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
-function box(w,h,d,mat,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
-function label(html,cls,pos,parent=scene){const d=document.createElement('div');d.className=cls;d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);parent.add(o);return o}
-// mặt đất, đường, bãi xe, hồ koi, cây
-const ground=new THREE.Mesh(new THREE.CircleGeometry(110,72),M(0x8fc46f));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-box(150,.05,7,M(0x55585e),0,.03,52,false);for(let i=-70;i<=70;i+=7)box(2.6,.06,.25,M(0xffffff),i,.06,52,false);
-box(14,.06,10,M(0x6b6e75),-22,.04,14,false);for(let i=0;i<4;i++)box(.15,.07,4.2,M(0xffffff),-27.5+i*3.6,.07,16.5,false);
-function suv(x,z,c){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.1,.9,4.6),M(c,{roughness:.35,metalness:.4}));b.position.y=.75;const t=new THREE.Mesh(new THREE.BoxGeometry(1.9,.7,2.8),M(0x22303d,{roughness:.1,metalness:.6}));t.position.set(0,1.5,-.2);g.add(b,t);[[-1,1.5],[1,1.5],[-1,-1.5],[1,-1.5]].forEach(([a,c2])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,16),M(0x1d1d1f));w.rotation.z=Math.PI/2;w.position.set(a,.42,c2);g.add(w)});g.position.set(x,0,z);g.traverse(o=>{o.castShadow=true});scene.add(g)}
-suv(-25.7,16.5,0x2b2d33);suv(-22.1,16.5,0xf1f1ee);
-// SUỐI CÁ (28/11 anh Đạt: to hơn, kiểu suối): thác đá → suối uốn lượn qua vườn → cầu gỗ → hồ rộng cuối suối
-const SC=new THREE.CatmullRomCurve3([[34,-8],[29,-3],[23,1],[17,5],[13,10],[12,16],[15,22],[20,27],[25,31]].map(([x,z])=>new THREE.Vector3(x,0,z)));
-const bedM=M(0x23485a,{roughness:.9}),waterM=new THREE.MeshStandardMaterial({color:0x4aa3c8,roughness:.05,metalness:.15,transparent:true,opacity:.5});
-const rockM=[0xb3ada3,0x9c958a,0xc8c1b5,0x8a847a].map(c=>M(c,{roughness:.95,flatShading:true}));
-for(let i=0;i<=90;i++){const u=i/90,pt=SC.getPointAt(u),wd=1.5+Math.sin(u*9)*.25+(u>.85?(u-.85)*6:0);
-  const bd=new THREE.Mesh(new THREE.CircleGeometry(wd+.15,20),bedM);bd.rotation.x=-Math.PI/2;bd.position.set(pt.x,.03,pt.z);scene.add(bd);
-  const wt=new THREE.Mesh(new THREE.CircleGeometry(wd,20),waterM);wt.rotation.x=-Math.PI/2;wt.position.set(pt.x,.33+i*.0001,pt.z);scene.add(wt);
-  if(i%3===0){const tg=SC.getTangentAt(u),nx=-tg.z,nz=tg.x;[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+((i+sd)%4)*.12,0),rockM[(i+sd+4)%4]);st.position.set(pt.x+nx*sd*(wd+.35),.22,pt.z+nz*sd*(wd+.35));st.scale.y=.55;st.rotation.set(i,i*1.7,0);st.castShadow=true;st.receiveShadow=true;scene.add(st)})}}
-// hồ cuối suối
-const endP=SC.getPointAt(1);const lagoon=new THREE.Mesh(new THREE.CircleGeometry(4.6,40),bedM);lagoon.rotation.x=-Math.PI/2;lagoon.position.set(endP.x+1.5,.03,endP.z+1);scene.add(lagoon);
-const lagW=new THREE.Mesh(new THREE.CircleGeometry(4.4,40),waterM);lagW.rotation.x=-Math.PI/2;lagW.position.set(endP.x+1.5,.335,endP.z+1);scene.add(lagW);
-for(let i=0;i<20;i++){const a=i/20*Math.PI*2;if(Math.cos(a)<-.6&&Math.sin(a)<0)continue;const st=new THREE.Mesh(new THREE.DodecahedronGeometry(.5+(i%3)*.15,0),rockM[i%4]);st.position.set(endP.x+1.5+Math.cos(a)*4.9,.25,endP.z+1+Math.sin(a)*4.9);st.scale.y=.55;st.rotation.set(i,i*2,0);st.castShadow=true;scene.add(st)}
-// thác đá ở đầu suối
-const head=SC.getPointAt(0);const fallX=head.x+1.6,fallZ=head.z-1.6;
-[[0,0,0,1.6],[1.2,0,.6,1.3],[-1.1,0,.4,1.4],[.2,1.5,-.3,1.3],[-.6,2.6,-.4,1],[.6,2.4,-.2,1.1],[0,3.4,-.5,.9]].forEach(([dx,dy,dz,r],i)=>{const st=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),rockM[i%4]);st.position.set(fallX+dx,dy+r*.5,fallZ+dz);st.rotation.set(i,i*.7,0);st.castShadow=true;scene.add(st)});
-const sheet=new THREE.Mesh(new THREE.PlaneGeometry(1.1,3.4),new THREE.MeshStandardMaterial({color:0xd9f4ff,transparent:true,opacity:.7,roughness:.1,side:THREE.DoubleSide}));sheet.position.set(fallX-.2,1.9,fallZ+1.15);sheet.rotation.y=-.6;scene.add(sheet);
-const splash=[];for(let i=0;i<24;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.08,6,4),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.8}));scene.add(d);splash.push({d,p:i/24,a:i*2.4})}
-// cầu gỗ cong bắc qua suối
-{const u=.52,pt=SC.getPointAt(u),tg=SC.getTangentAt(u);const br=new THREE.Group();const wood=M(0x8a5a35,{roughness:.8});
-  for(let i=0;i<13;i++){const t=(i-6)/6;const plank=new THREE.Mesh(new THREE.BoxGeometry(.38,.12,2),wood);plank.position.set(t*2.6,.5+(1-t*t)*.9,0);plank.rotation.z=-t*.6;plank.castShadow=true;br.add(plank)}
-  [-1,1].forEach(sd=>{for(let i=0;i<7;i++){const t=(i-3)/3;const post=new THREE.Mesh(new THREE.BoxGeometry(.1,.8,.1),wood);post.position.set(t*2.5,.9+(1-t*t)*.9,sd*.95);br.add(post)}
-    const rail=new THREE.Mesh(new THREE.TorusGeometry(2.9,.05,6,24,Math.PI*.5),M(0xb2432c));rail.position.set(0,-1.15,sd*.95);rail.rotation.z=Math.PI*.25;br.add(rail)});
-  br.position.set(pt.x,0,pt.z);br.rotation.y=Math.atan2(tg.x,tg.z);scene.add(br)}
-// lá sen + hoa sen dọc suối và hồ
-[.15,.33,.7,.8,.95].forEach((u,i)=>{const pt=SC.getPointAt(u);[[-.5,.3],[.6,-.4]].forEach(([dx,dz],k)=>{if((i+k)%2)return;const pad=new THREE.Mesh(new THREE.CircleGeometry(.5,18,.3,Math.PI*1.8),M(0x3f8f3a,{side:THREE.DoubleSide}));pad.rotation.x=-Math.PI/2;pad.rotation.z=i+k;pad.position.set(pt.x+dx,.36,pt.z+dz);scene.add(pad);
-  if(k===0){const fl=new THREE.Group();for(let q=0;q<6;q++){const pt2=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),M(0xf6a5c0,{emissive:0x331019}));pt2.scale.set(.6,.5,1.3);pt2.position.set(Math.cos(q)*.12,.1,Math.sin(q)*.12);pt2.rotation.y=-q;fl.add(pt2)}const c=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),M(0xffd45c));c.position.y=.14;fl.add(c);fl.position.set(pt.x+dx+.1,.38,pt.z+dz);scene.add(fl)}})});
-// cá koi: thân thon dài, đầu tròn, đuôi xòe vẫy, vây lưng, vây ngực, đốm màu
-const KOIC=[[0xffffff,[0xe8451e,0xe8451e]],[0xff7a1a,[0xffffff]],[0xffffff,[0xd62f1e,0x1d1d1f]],[0xf2b632,[0xffffff]],[0xffffff,[0x1d1d1f,0xe8451e]],[0xe8451e,[0x1d1d1f]],[0xfff3e0,[0xff8c2a]],[0xff7a1a,[0x1d1d1f,0xffffff]]];
-function koiFish(base,spots){const g=new THREE.Group();const skin=M(base,{roughness:.35,metalness:.05});
-  const body=new THREE.Mesh(new THREE.SphereGeometry(.5,20,14),skin);body.scale.set(.32,.26,1);g.add(body);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),skin);head.scale.set(1,.85,1.1);head.position.z=.42;g.add(head);
-  [-1,1].forEach(sx=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),M(0x111111));eye.position.set(sx*.11,.05,.5);g.add(eye)});
-  const tailG=new THREE.Group();tailG.position.z=-.5;const finM=M(base,{transparent:true,opacity:.8,side:THREE.DoubleSide,roughness:.4});
-  [-1,1].forEach(sy=>{const lobe=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,3,1,true),finM);lobe.scale.set(.12,1,1);lobe.rotation.x=Math.PI/2+sy*.35;lobe.position.set(0,sy*.07,-.18);tailG.add(lobe)});g.add(tailG);
-  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(.12,.45,3),finM);dorsal.scale.set(.15,1,1);dorsal.rotation.x=-Math.PI/2.4;dorsal.position.set(0,.14,-.02);g.add(dorsal);
-  const pecs=[-1,1].map(sx=>{const f=new THREE.Mesh(new THREE.CircleGeometry(.1,10,0,Math.PI),finM);f.position.set(sx*.15,-.06,.25);f.rotation.set(Math.PI/2,sx*.6,0);g.add(f);return f});
-  spots.forEach((c,i)=>{for(let k=0;k<2;k++){const sp=new THREE.Mesh(new THREE.SphereGeometry(.12+((i+k)%2)*.04,10,8),M(c,{roughness:.35}));sp.scale.set(.75,.4,1);sp.position.set((k-.5)*.08,.1,.25-i*.28-k*.12);g.add(sp)}});
-  g.scale.setScalar(1.15);return {g,tailG,pecs}}
-const kois=[];for(let i=0;i<12;i++){const [b,sp]=KOIC[i%8];const f=koiFish(b,sp);scene.add(f.g);kois.push(Object.assign(f,{sp:.012+(i%4)*.004,off:i/12*2,lat:((i%5)-2)*.35,dep:.16+(i%3)*.05}))}
-function tree(x,z,s=1){const t=box(.35*s,2*s,.35*s,M(0x7a5233),x,s,z);const c=new THREE.Mesh(new THREE.SphereGeometry(1.4*s,16,12),M(0x4f8f3a));c.position.set(x,2.6*s,z);c.castShadow=true;scene.add(c)}
-[[12,-12],[-12,-13],[38,-12],[-32,-6],[40,24],[-34,22],[-14,34],[16,36],[-36,-30],[36,-34],[-24,-28],[6,-32],[-6,-36],[38,36],[-30,34]].forEach(([x,z],i)=>tree(x,z,.9+(i%3)*.25));
-const lamps=[];[[-8,12],[8,12],[-16,10],[19,15]].forEach(([x,z])=>{box(.15,3,.15,M(0x3b3d44),x,1.5,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8),M(0xfff3b0,{emissive:0x000000}));b.position.set(x,3.1,z);scene.add(b);lamps.push(b)});
-// ---------- khuôn viên biệt phủ ----------
-const stoneM=M(0xe7dfd1,{roughness:.85}),capM=M(0xcfc5b3),darkM=M(0x2b2d33,{roughness:.4,metalness:.5});
-// bãi cỏ sọc
-for(let i=-40;i<40;i+=4)box(4,.02,80,M(i/4%2?0x8cc36b:0x96cc74,{roughness:1}),i+2,.015,0,false);
-// tường rào đá + cột đèn
-const L=42;
-function wall(x1,z1,x2,z2){const len=Math.hypot(x2-x1,z2-z1),cx=(x1+x2)/2,cz=(z1+z2)/2,ang=Math.atan2(z2-z1,x2-x1);const w=new THREE.Mesh(new THREE.BoxGeometry(len,1.4,.6),stoneM);w.position.set(cx,.7,cz);w.rotation.y=-ang;w.castShadow=true;w.receiveShadow=true;scene.add(w);const c=new THREE.Mesh(new THREE.BoxGeometry(len,.15,.8),capM);c.position.set(cx,1.47,cz);c.rotation.y=-ang;scene.add(c)}
-wall(-L,-L,L,-L);wall(-L,-L,-L,L);wall(L,-L,L,L);wall(-L,L,-5,L);wall(5,L,L,L);
-const gateLamps=[];
-for(let x=-L;x<=L;x+=12)for(const z of [-L,L])if(Math.abs(x)>6){box(1,2,1,stoneM,x,1,z);}
-for(let z=-L+12;z<L;z+=12)for(const x of [-L,L]){box(1,2,1,stoneM,x,1,z)}
-// cổng chính: 2 trụ lớn + cổng sắt + biển tên
-[-5,5].forEach(x=>{box(2,4.6,2,stoneM,x,2.3,L);box(2.4,.4,2.4,capM,x,4.8,L);const lb=new THREE.Mesh(new THREE.SphereGeometry(.45,14,10),M(0xfff3b0));lb.position.set(x,5.4,L);scene.add(lb);gateLamps.push(lb)});
-const gateG=new THREE.Group();for(let i=-11;i<=11;i++){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,3.2,6),darkM);bar.position.set(i*.36,1.8,0);gateG.add(bar);if(i%3===0){const tip=new THREE.Mesh(new THREE.ConeGeometry(.12,.35,6),M(0xd4af37,{metalness:.8,roughness:.3}));tip.position.set(i*.36,3.55,0);gateG.add(tip)}}
-[.4,3.1].forEach(y=>{const r=new THREE.Mesh(new THREE.BoxGeometry(8,.12,.12),darkM);r.position.y=y;gateG.add(r)});gateG.position.set(0,0,L);scene.add(gateG);
-label('DavidVu Tower','roof3',new THREE.Vector3(0,5.6,L+.6));
-// đường vào lát đá + vòng xoay đài phun nước
-box(7,.06,L-14,M(0xd9cbb0,{roughness:.9}),0,.05,(L+14)/2-1,false);
-for(let z=16;z<L;z+=2.2)box(7,.07,.08,M(0xc4b393),0,.07,z,false);
-const ring=new THREE.Mesh(new THREE.RingGeometry(3.8,7.4,48),M(0xd9cbb0,{roughness:.9}));ring.rotation.x=-Math.PI/2;ring.position.set(0,.06,20);ring.receiveShadow=true;scene.add(ring);
-const fBase=new THREE.Mesh(new THREE.CylinderGeometry(3.7,3.9,.8,40),stoneM);fBase.position.set(0,.4,20);fBase.castShadow=true;scene.add(fBase);
-const fWater=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,.1,40),M(0x5ab4d8,{roughness:.05,transparent:true,opacity:.8}));fWater.position.set(0,.78,20);scene.add(fWater);
-const tier1=new THREE.Mesh(new THREE.CylinderGeometry(.35,.6,2.2,16),stoneM);tier1.position.set(0,1.8,20);scene.add(tier1);
-const bowl=new THREE.Mesh(new THREE.CylinderGeometry(1.6,.5,.45,24),stoneM);bowl.position.set(0,3,20);scene.add(bowl);
-const tier2=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,1,12),stoneM);tier2.position.set(0,3.7,20);scene.add(tier2);
-const jets=[];const jetM=new THREE.MeshStandardMaterial({color:0xcff3ff,transparent:true,opacity:.75,emissive:0x0,roughness:.1});
-for(let i=0;i<40;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.09,6,4),jetM);scene.add(d);jets.push({d,a:i/40*Math.PI*2,p:i/40})}
-// hàng cọ hai bên đường + đèn lối đi
-function palm(x,z,h=5){const g=new THREE.Group();for(let i=0;i<7;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.2-i*.012,.24-i*.012,h/7,8),M(0x9b7a55,{roughness:1}));seg.position.set(Math.sin(i*.25)*.15*i/7,h/14+i*h/7,0);g.add(seg)}
-  for(let k=0;k<8;k++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.35,2.6,4,1),M(0x3f8a3a,{roughness:.8,side:THREE.DoubleSide}));leaf.scale.set(1,1,.15);leaf.position.set(0,h,0);leaf.rotation.set(0,k/8*Math.PI*2,1.15);leaf.translateY(1.1);g.add(leaf)}
-  g.position.set(x,0,z);g.traverse(o=>{o.castShadow=true});scene.add(g)}
-for(let z=26;z<L-2;z+=5){palm(-5.6,z);palm(5.6,z)}
-const pathLamps=[];for(let z=27.5;z<L-2;z+=10)for(const x of [-4.3,4.3]){box(.12,1.4,.12,darkM,x,.7,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),M(0xfff3b0));b.position.set(x,1.5,z);scene.add(b);pathLamps.push(b)}
-// bồn hoa + hàng rào cây xén
-const FLOWER=[0xf06a8f,0xffd45c,0xe8451e,0xb57ad8,0xffffff];
-function bed(x,z,w,d){box(w,.5,d,M(0x5c9e45,{roughness:1}),x,.25,z);for(let i=0;i<w*d*1.4;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.17,6,5),M(FLOWER[i%5]));f.position.set(x+(Math.random()-.5)*(w-.4),.58,z+(Math.random()-.5)*(d-.4));scene.add(f)}}
-bed(-9.5,30,3,10);bed(9,32,2.2,8);bed(-9.5,16,3,6);bed(9,15,2.2,5);
-for(let z=-30;z<=10;z+=4){box(1.2,1.2,3.6,M(0x4c8f3c,{roughness:1}),-L+3,.6,z);box(1.2,1.2,3.6,M(0x4c8f3c,{roughness:1}),L-3,.6,z)}
-// hồ bơi + ghế nằm + dù
-const POOLX=22,POOLZ=-20;
-box(14,.3,8,stoneM,POOLX,.15,POOLZ);
-const pool=new THREE.Mesh(new THREE.BoxGeometry(12,.1,6),M(0x2bb6e0,{roughness:.05,metalness:.1,emissive:0x000000}));pool.position.set(POOLX,.31,POOLZ);scene.add(pool);
-for(let i=0;i<4;i++){const ch=new THREE.Group();const s1=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,2),M(0xffffff));s1.position.y=.45;const s2=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,.9),M(0xffffff));s2.position.set(0,.75,-.9);s2.rotation.x=.8;ch.add(s1,s2);ch.position.set(POOLX-4.5+i*3,0,POOLZ+5.3);scene.add(ch)}
-[[POOLX-3,POOLZ+6.8],[POOLX+3,POOLZ+6.8]].forEach(([x,z])=>{box(.1,2.6,.1,darkM,x,1.3,z);const u=new THREE.Mesh(new THREE.ConeGeometry(1.6,.7,8),M(0xf3efe6));u.position.set(x,2.8,z);u.castShadow=true;scene.add(u)});
-// chòi nghỉ mái ngói đỏ cạnh hồ koi
-const gz=new THREE.Group();for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const c=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,2.6,8),M(0x7a3b1f));c.position.set(Math.cos(a)*1.9,1.3,Math.sin(a)*1.9);gz.add(c)}
-const roof=new THREE.Mesh(new THREE.ConeGeometry(3,1.6,6),M(0xb2432c,{roughness:.8}));roof.position.y=3.4;gz.add(roof);const fl2=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.25,6),stoneM);fl2.position.y=.12;gz.add(fl2);
-gz.position.set(31,0,16);gz.traverse(o=>{o.castShadow=true;o.receiveShadow=true});scene.add(gz);
-// phố cao tầng sang trọng bao quanh (thay cho núi)
-function winTex(base,lit){const cv=document.createElement('canvas');cv.width=128;cv.height=256;const x=cv.getContext('2d');x.fillStyle=base;x.fillRect(0,0,128,256);
-  for(let r=0;r<32;r++)for(let c=0;c<8;c++){const on=lit&&Math.random()<.55;x.fillStyle=on?(Math.random()<.7?'#ffd27a':'#fff1c9'):(lit?'#1b2333':'#9fb6c9');x.fillRect(4+c*16,4+r*8,11,5)}
-  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-const towersCity=[];const GLASS=[['#2c3e55','#1a2638'],['#40566e','#202c3d'],['#5b6f7e','#2a333d'],['#7a6a55','#3a2f24']];
-for(let i=0;i<30;i++){const a=i/30*Math.PI*2+(i%2)*.06,r=82+(i%4)*11+(i%3)*4;const x=Math.cos(a)*r,z=Math.sin(a)*r;let da=Math.abs(((a-0.904)+Math.PI*3)%(Math.PI*2)-Math.PI);if(da<0.75)continue;
-  const h=22+((i*37)%5)*9+(i%3)*6,w=8+(i%3)*3,d=8+((i+1)%3)*3;const g=GLASS[i%4];const dayT=winTex(g[0],false),nightT=winTex(g[1],true);[dayT,nightT].forEach(t=>t.repeat.set(Math.max(1,w/8),Math.max(1,h/24)));
-  const mat=new THREE.MeshStandardMaterial({map:dayT,roughness:.25,metalness:.55,emissive:0xffffff,emissiveMap:nightT,emissiveIntensity:0});
-  const t=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);t.position.set(x,h/2,z);t.rotation.y=-a;scene.add(t);towersCity.push(mat);
-  const crown=new THREE.Mesh(new THREE.BoxGeometry(w*.7,2,d*.7),M(i%3===0?0xd4af37:0xd8d2c8,{metalness:i%3===0?.8:.2,roughness:.3}));crown.position.set(x,h+1,z);crown.rotation.y=-a;scene.add(crown);
-  if(i%4===1){const sp=new THREE.Mesh(new THREE.ConeGeometry(.5,8,8),M(0xd4af37,{metalness:.9,roughness:.2}));sp.position.set(x,h+6,z);scene.add(sp)}
-  if(i%5===2){const pool=new THREE.Mesh(new THREE.BoxGeometry(w*.5,.3,d*.4),M(0x2bb6e0,{roughness:.05}));pool.position.set(x,h+2.15,z);pool.rotation.y=-a;scene.add(pool)}}
-// biệt thự liền kề ngoài tường (mái dốc, ban công kính)
-for(let i=0;i<10;i++){const x=-54+i*12,z=-56;if(Math.abs(x)<6)continue;box(8,5,7,M(0xf3efe6),x,2.5,z);const rf=new THREE.Mesh(new THREE.ConeGeometry(6.2,3,4),M(0x3b3d44,{roughness:.6}));rf.position.set(x,6.5,z);rf.rotation.y=Math.PI/4;scene.add(rf);box(6,.15,1.4,M(0xbfe3ff,{transparent:true,opacity:.5}),x,3.2,z+4)}
-// ---------- nội thất hiện đại từng tầng ----------
-function textTex(lines,bg,fg,w=1024,h=256){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;
-  lines.forEach(([t,size,yy,wt])=>{x.font=`${wt||800} ${size}px "Be Vietnam Pro",sans-serif`;x.fillText(t,40,yy)});const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx}
+try{renderer=new THREE.WebGLRenderer({antialias:!small,powerPreference:'high-performance'})}catch(e){stage.innerHTML='<div class="fail">Máy này chưa chạy được 3D. <a href="2d.html"Mon kiểm tra robot và hàng chờ"Be Vietnam Pro",sans-serif`;x.fillText(t,40,yy)});const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx}
 const THEME={tn1:['YouTube Studio','3 kênh · robot đăng mỗi ngày'],tn2:['Trang Facebook','Sức Mạnh Quân Sự · 2 Reel mỗi ngày'],tn3:['TikTok Lab','Phòng Nhỏ Sống Xinh'],ehome:['Ehome Office','Cho thuê phòng · E1–E10'],ops:['Phòng điều hành','Mon trực 24/7']};
 function chair(x,y,z,c){const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(.62,.1,.6),M(0x24262b));seat.position.y=.62;const back=new THREE.Mesh(new THREE.BoxGeometry(.6,.75,.08),M(c));back.position.set(0,1.05,-.3);back.rotation.x=-.12;
   const post=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.5,8),M(0x9aa4ad,{metalness:.8}));post.position.y=.35;g.add(seat,back,post);for(let i=0;i<5;i++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.05,.04,.36),M(0x9aa4ad,{metalness:.8}));const a=i/5*Math.PI*2;leg.position.set(Math.sin(a)*.17,.08,Math.cos(a)*.17);leg.rotation.y=a;g.add(leg)}
@@ -349,8 +223,8 @@ const monSay=label('','say',new THREE.Vector3(0,3.2,0),cab);monSay.element.hidde
 // ---------- ngày / đêm theo giờ Việt Nam ----------
 function hourVN(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60}
 function sky(){const h=hourVN(),day=h>=6&&h<18,dusk=(h>=17&&h<18.5)||(h>=5.5&&h<6.5);
-  const col=day?(dusk?0xf3b38a:0x9fd0f0):0x0e1a36;scene.background=new THREE.Color(col);scene.fog=new THREE.Fog(col,120,260);stage.style.background='#'+new THREE.Color(col).getHexString();
-  const a=((h-6)/12)*Math.PI;sun.position.set(Math.cos(a)*-50,Math.max(8,Math.sin(a)*60),30);sun.intensity=day?(dusk?1.2:2.2):.25;sun.color.set(day?0xffffff:0x9db4ff);hemi.intensity=day?.9:.35;
+  const col=day?(dusk?0xf3b38a:0x9fd0f0):0x1a2140;renderer.toneMappingExposure=day?1:1.35;scene.background=new THREE.Color(col);scene.fog=new THREE.Fog(col,120,260);stage.style.background='#'+new THREE.Color(col).getHexString();
+  const a=((h-6)/12)*Math.PI;sun.position.set(Math.cos(a)*-50,Math.max(8,Math.sin(a)*60),30);sun.intensity=day?(dusk?1.2:2.2):.25;sun.color.set(day?0xffffff:0x9db4ff);hemi.intensity=day?.9:.75;hemi.color.set(day?0xdff2ff:0xffd7a8);hemi.groundColor.set(day?0x6d8f55:0x4a3a2a);nightLights.forEach(l=>l.intensity=day?0:l.userData.on);glowM.forEach(m=>m.emissiveIntensity=day?0:2.4);bedM.emissive.set(day?0x000000:0x0d5a78);flowM.emissive.set(day?0x000000:0x2a8fb8);waterM.emissive&&waterM.emissive.set(day?0x000000:0x0b4a66);
   floors.forEach(fl=>{fl.light.intensity=day?0:6;fl.light.color.set(0xffc46b)});SPOTS.forEach(l=>l.intensity=day?28:55);towersCity.forEach(m=>m.emissiveIntensity=day?0:1.1);[...lamps,...gateLamps,...pathLamps].forEach(l=>{l.material.emissive.set(day?0x000000:0xffd76a);l.material.emissiveIntensity=day?0:2});pool.material.emissive.set(day?0x000000:0x0a6f9a);jetM.emissive.set(day?0x000000:0x3a9fd0);
   glass.opacity=day?.22:.12;document.getElementById('clock').textContent=`${day?'☀':'☾'} Giờ Việt Nam ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}`}
 sky();setInterval(sky,60000);
@@ -358,10 +232,13 @@ sky();setInterval(sky,60000);
 let fly=null;
 function flyTo(pos,target,ms=900){fly={p0:cam.position.clone(),t0:ctr.target.clone(),p1:pos,t1:target,s:performance.now(),ms}}
 function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(3,y+2.7,16),new THREE.Vector3(0,y+1.3,-1));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
-function overview(){flyTo(new THREE.Vector3(52,34,66),new THREE.Vector3(0,6,8));staff.forEach(st=>st.tag.element.hidden=true)}
+const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[44,9,46],[20,1,18]],['Cổng chính',[0,7,92],[0,8,10]],['Trên cao',[6,110,40],[4,0,10]],['Cây cổ thụ',[-62,12,-8],[-20,6,-4]]];let shotI=0;
+function overview(){flyTo(new THREE.Vector3(58,30,72),new THREE.Vector3(2,7,10),1600);staff.forEach(st=>st.tag.element.hidden=true)}
 const spinBtn=document.getElementById('spin');
 spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
 document.getElementById('home').onclick=()=>go('toa');
+{const cb=document.createElement('button');cb.type='button';cb.textContent='🎥 Góc máy: Toàn cảnh';spinBtn.after(cb);cb.onclick=()=>{shotI=(shotI+1)%SHOTS.length;const [n,p,q]=SHOTS[shotI];cb.textContent='🎥 Góc máy: '+n;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(...p),new THREE.Vector3(...q),2200)}}
+if(!still)flyTo(new THREE.Vector3(58,30,72),new THREE.Vector3(2,7,10),4200);else{cam.position.set(58,30,72);ctr.target.set(2,7,10)}
 // ---------- bấm vào vật ----------
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];document.getElementById('hint').hidden=true});
@@ -430,7 +307,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   ctr.update();
   if(!still){staff.forEach(st=>{const busy=ACTIVE.has(st.i)||(st.s.sit&&ACTIVE.size===0);st.p.children[1].position.y=1.45+(busy?Math.abs(Math.sin(t/180+st.i))*.05:0);if(!st.s.sit&&!st.s.robot)st.p.position.x=st.x+Math.sin(t/2600+st.i)*1.2});
     kois.forEach((o,i)=>{const ph=(t/1000*o.sp+o.off)%2,u=Math.min(.999,Math.max(.001,ph<1?ph:2-ph)),dir=ph<1?1:-1;const pt=SC.getPointAt(u),tg=SC.getTangentAt(u);const wig=Math.sin(t/1300+i)*.4+o.lat;o.g.position.set(pt.x-tg.z*wig,o.dep+Math.sin(t/900+i)*.03,pt.z+tg.x*wig);o.g.rotation.y=Math.atan2(tg.x*dir,tg.z*dir);o.tailG.rotation.y=Math.sin(t/140+i)*.55;o.pecs.forEach((f,k)=>f.rotation.y=(k?1:-1)*(.6+Math.sin(t/220+i)*.25))});
-    splash.forEach(o=>{const k=(t/900+o.p)%1;o.d.position.set(fallX-.2+Math.cos(o.a)*k*1.1,.4+Math.sin(k*Math.PI)*.6,fallZ+1.4+Math.sin(o.a)*k*.8);o.d.material.opacity=.8*(1-k)});sheet.material.opacity=.55+Math.sin(t/120)*.12;
+    splash.forEach(o=>{const k=(t/900+o.p)%1;o.d.position.set(fallX-.2+Math.cos(o.a)*k*1.1,.4+Math.sin(k*Math.PI)*.6,fallZ+1.4+Math.sin(o.a)*k*.8);o.d.material.opacity=.8*(1-k)});sheet.material.opacity=.55+Math.sin(t/120)*.12;flowTex.offset.y=-(t/1000)*.35;if(window._fallT)window._fallT.offset.y=(t/1000)*1.4;
     jets.forEach(j=>{const k=(t/1400+j.p)%1;const r=.2+k*2.6;j.d.position.set(Math.cos(j.a)*r,3.9+k*2.4-k*k*3.6,20+Math.sin(j.a)*r)});
     if(wait>0){wait-=dt;if(wait<=0)monSay.element.hidden=true}else{const target=lk*FH,dir=Math.sign(target-lz);lz+=dir*Math.min(Math.abs(target-lz),dt*2.2);if(Math.abs(target-lz)<.01){wait=3;monSay.element.textContent=SAYS[lk];monSay.element.hidden=false;lk=(lk+1+Math.floor(Math.random()*3))%5}}
     cab.position.y=lz+.3}

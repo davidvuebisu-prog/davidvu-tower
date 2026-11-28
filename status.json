@@ -1,5 +1,5 @@
 {
- "updated": "28/11/2026 22:05",
+ "updated": "28/11/2026 22:16",
  "youtube": {
   "traidat": {
    "subs": 46,
@@ -98,14 +98,22 @@
    {
     "ch": "phim",
     "at": "2026-11-28T12:08:55Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-11-28T15:06:55Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-11-28T15:09:36Z"
    }
   ],
   "renders_ok": 10,
-  "renders_blocked": 3,
-  "last_run": "2026-11-28T15:03:42Z"
+  "renders_blocked": 4,
+  "last_run": "2026-11-28T15:09:33Z"
  },
  "queue": {
-  "military": 13,
+  "military": 14,
   "epochs": 3,
   "traidat": 5,
   "phim": 4
