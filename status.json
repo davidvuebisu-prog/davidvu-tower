@@ -1,8 +1,8 @@
 {
- "updated": "29/11/2026 05:06",
+ "updated": "29/11/2026 06:05",
  "youtube": {
   "traidat": {
-   "subs": 46,
+   "subs": 47,
    "views": 59269,
    "videos": 33,
    "latest": [
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a Young Nimitz Help Destroyers Cross the Atlantic?",
-     "views": 498,
+     "views": 500,
      "at": "2026-11-28T07:51:18Z"
     },
     {
@@ -70,16 +70,38 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
+  "wrote": [
+   {
+    "ch": "military",
+    "at": "2026-11-28T22:07:55Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-11-28T22:09:43Z"
+   }
+  ],
+  "renders_ok": 2,
   "renders_blocked": 0,
-  "last_run": "2026-11-28T22:05:51Z"
+  "last_run": "2026-11-28T22:09:37Z"
  },
  "queue": {
-  "military": 14,
-  "epochs": 3,
+  "military": 13,
+  "epochs": 2,
   "traidat": 5,
   "phim": 4
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "military",
+   "title": "What Gives an Old B-52 a Future?",
+   "state": "wait",
+   "at": "2026-11-28T22:16:18Z"
+  },
+  {
+   "ch": "epochs",
+   "title": "How Did Rings of Glass Help Sailors Avoid the Rocks?",
+   "state": "wait",
+   "at": "2026-11-28T22:17:41Z"
+  }
+ ]
 }
