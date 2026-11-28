@@ -1,5 +1,5 @@
 {
- "updated": "28/11/2026 23:18",
+ "updated": "28/11/2026 23:33",
  "youtube": {
   "traidat": {
    "subs": 46,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Voi mẹ đã chờ bao lâu cho những bước chân này?",
-     "views": 918,
+     "views": 1069,
      "at": "2026-11-28T07:52:18Z"
     },
     {
@@ -18,19 +18,19 @@
     },
     {
      "title": "Chuột túi mới sinh tự bò vào túi mẹ thế nào?",
-     "views": 1994,
+     "views": 2102,
      "at": "2026-11-26T03:29:52Z"
     }
    ]
   },
   "military": {
    "subs": 25,
-   "views": 32994,
+   "views": 32851,
    "videos": 33,
    "latest": [
     {
      "title": "How Did a Young Nimitz Help Destroyers Cross the Atlantic?",
-     "views": 245,
+     "views": 256,
      "at": "2026-11-28T07:51:18Z"
     },
     {
@@ -113,8 +113,8 @@
    }
   ],
   "renders_ok": 13,
-  "renders_blocked": 5,
-  "last_run": "2026-11-28T16:17:14Z"
+  "renders_blocked": 6,
+  "last_run": "2026-11-28T16:22:27Z"
  },
  "queue": {
   "military": 14,

@@ -118,7 +118,12 @@ const S=[
  {r:"tn3",at:[18.6,12.6],sit:0,name:"Lên kế hoạch",nick:"Vy",role:"Chuẩn bị kênh TikTok “Phòng Nhỏ Sống Xinh”.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Chờ anh khởi động…","10 đề đầu tiên đã có ý."]},
  {r:"ehome",at:[3,12.4],sit:1,name:"Kế toán",nick:"Hằng",role:"Nhập số liệu thu chi, số dư ngân hàng vào file tổng hợp.",today:"Chờ biểu mẫu tháng 11 từ các bộ phận (hạn cuối 5/12).",say:["Chờ biểu mẫu tháng 11…","Đối chiếu số liệu."]},
  {r:"ops",at:[30.2,3.2],sit:0,robot:1,name:"Mon",role:"Trợ lý vận hành: kiểm robot, hàng chờ, chi phí và gom việc cần anh duyệt vào hộp duyệt.",today:"28/11: sửa 3 video bị AI soát giữ lại, cho tòa nhà tự cập nhật số liệu.",say:["Hộp duyệt tự cập nhật mỗi giờ.","Quỹ GitHub còn đủ đến hết tháng.","Đi kiểm tra tầng 2…"]},
- {r:"ehome",at:[7.6,14],sit:0,name:"Quản lý tòa",nick:"Phúc",role:"Điện nước, danh sách phòng, công suất thuê E1–E10.",today:"Cần nộp danh sách phòng để đối chiếu tiền cọc.",say:["Danh sách phòng E1–E10…"]},
+ {r:"ehome",at:[7.6,14],sit:0,name:"Quản lý tòa",nick:"Phúc",role:"Điện nước, danh sách phòng, công suất thuê E1–E10.",today:"Cần nộp danh sách phòng để đối chiếu tiền cọc.",say:["Danh sách phòng E1–E10…"]},,
+ {r:"tn1",at:[1.4,5.4],sit:0,name:"Tìm cảnh quay",nick:"Tùng",role:"Tìm phim thật mới (DVIDS, Pixabay, NASA), xem từng cảnh và đưa vào kho; ảnh tối đa 30%, còn lại phải là video động.",today:"28/11: thêm 14 đoạn video B-52 và 23 đoạn tàu sân bay chưa từng chiếu.",say:["Tìm cảnh B-52 mới","Video động là chính"]},
+ {r:"tn1",at:[9.8,5.4],sit:0,name:"Phân tích số liệu",nick:"Lan",role:"Mỗi giờ đọc số liệu YouTube thật (người đăng ký, lượt xem, Short mới nhất) đưa lên bảng phòng họp.",today:"Bảng số liệu thật ở phòng họp tầng 5 tự cập nhật mỗi giờ.",say:["Cập nhật số liệu","Xem Short mới nhất"]},
+ {r:"tn2",at:[16.4,5.4],sit:0,name:"Kiểm duyệt Reel",nick:"Hưng",role:"Soi Reel trước khi tới anh: đủ 80–95 giây, không lặp cảnh, ảnh không quá 30%.",today:"28/11: chặn bản toàn ảnh, cho qua bản đủ video động.",say:["Đủ thời lượng?","Không lặp cảnh"]},
+ {r:"tn3",at:[21.4,12.6],sit:0,name:"Nghiên cứu xu hướng",nick:"Duy",role:"Theo dõi xu hướng TikTok phòng nhỏ, nhà gọn để chuẩn bị TN3.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Xu hướng phòng nhỏ","Chờ TN3"]},
+ {r:"ehome",at:[9.8,12.4],sit:0,name:"Chăm sóc khách thuê",nick:"Thảo",role:"Mon kiểm tra robot và hàng chờ",today:"Chờ số liệu tháng 11.",say:["Hỏi thăm khách thuê","Ghi yêu cầu sửa chữa"]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -136,6 +141,9 @@ const labels=new CSS2DRenderer();labels.domElement.style.cssText='position:absol
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(34,1,0.1,700);cam.position.set(150,95,175); // 28/11 anh Đạt: góc máy hiện đại, chuyên nghiệp (ống kính hẹp kiểu điện ảnh + bay vào)
 const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,6,8);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*0.49;ctr.minDistance=8;ctr.maxDistance=150;ctr.autoRotate=!still;ctr.autoRotateSpeed=0.32;
+// 28/11 23:27 anh Đạt: kéo chuột bị xoay mất kiểm soát -> chậm lại, hết trôi, chạm vào là dừng bay/tự xoay, giữ tâm trong khuôn viên
+ctr.rotateSpeed=.5;ctr.dampingFactor=.12;ctr.zoomSpeed=.7;ctr.panSpeed=.5;ctr.minPolarAngle=.15;
+ctr.addEventListener('start',()=>{fly=null;if(ctr.autoRotate){ctr.autoRotate=false;const sb=document.getElementById('spin');if(sb)sb.textContent='Tự xoay: tắt'}});
 const hemi=new THREE.HemisphereLight(0xdff2ff,0x6d8f55,0.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
 Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:220});scene.add(sun);scene.add(sun.target);
@@ -428,6 +436,28 @@ FLOORS.forEach((f,k)=>{const y=k*FH+.3;const list=S.map((s,i)=>[s,i]).filter(([s
     const tag=label(`${esc(s.nick||s.name)}<small>${esc(s.nick?s.name:'Trợ lý')}</small>`,'lbl',new THREE.Vector3(0,2.05,0),p);
     staff.push({s,i,p,tag,base:z,x,y,k});
   })});
+// ===== 28/11 23:27 anh Đạt: phòng họp chất lượng (tầng 5) + bảng SỐ LIỆU THẬT cập nhật mỗi giờ =====
+const meet={};{const y=4*FH+.3,MX=-5.9,MZ=-1.6,glassM=new THREE.MeshStandardMaterial({color:0xcfe8ff,transparent:true,opacity:.18,roughness:.05,metalness:.2,side:THREE.DoubleSide}),frameM=M(0x1c1c20,{metalness:.6,roughness:.3});
+  box(3.6,.03,5.8,M(0x3a3f4a,{roughness:.9}),MX,y+.03,MZ,false);
+  [[MX+1.8,MZ,.04,5.8],[MX,MZ+2.9,3.6,.04]].forEach(([x,z,w,d])=>{const g=new THREE.Mesh(new THREE.BoxGeometry(w,2.7,d),glassM);g.position.set(x,y+1.38,z);scene.add(g);box(w+.02,.06,d+.02,frameM,x,y+2.72,z,false);box(w+.02,.05,d+.02,frameM,x,y+.05,z,false)});
+  const walnut=M(0x5b3a24,{roughness:.35});box(1.3,.08,3.9,walnut,MX,y+.78,MZ-.1);box(.12,.74,3.2,frameM,MX,y+.4,MZ-.1);
+  for(let i=0;i<4;i++)[-1,1].forEach(sd=>{const z=MZ-1.5+i*1.0,x=MX+sd*1.0;const ch=new THREE.Group();const st=new THREE.Mesh(new THREE.BoxGeometry(.5,.08,.5),M(0x222428));st.position.y=.48;const bk=new THREE.Mesh(new THREE.BoxGeometry(.5,.6,.07),M(0x222428));bk.position.set(0,.8,.25*sd);const leg=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.45,8),frameM);leg.position.y=.24;ch.add(st,bk,leg);ch.position.set(x,y,z);scene.add(ch)});
+  [[MX,MZ-1.3],[MX,MZ+.5]].forEach(([x,z])=>{box(.02,.9,.02,frameM,x,y+2.3,z,false);const lp=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,24),glow(0xffd28a));lp.position.set(x,y+1.85,z);scene.add(lp);if(!small)nl(0xffc46b,6,6,x,y+1.7,z)});
+  [[MX-1.3,MZ+2.5],[MX+1.3,MZ+2.5]].forEach(([x,z])=>{const pot=new THREE.Mesh(new THREE.CylinderGeometry(.22,.18,.45,12),M(0xeeeeee));pot.position.set(x,y+.25,z);scene.add(pot);const lf=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),M(0x3f8a3a,{flatShading:true}));lf.position.set(x,y+.85,z);scene.add(lf)});
+  const cv=document.createElement('canvas');cv.width=1024;cv.height=640;meet.cv=cv;meet.ctx=cv.getContext('2d');meet.tex=new THREE.CanvasTexture(cv);meet.tex.colorSpace=THREE.SRGBColorSpace;
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(3.2,2),new THREE.MeshBasicMaterial({map:meet.tex}));scr.position.set(MX,y+1.65,MZ-2.85);scene.add(scr);box(3.35,2.12,.06,frameM,MX,y+1.65,MZ-2.9,false);
+  label('Phòng họp · số liệu thật','lbl',new THREE.Vector3(MX,y+3.05,MZ+1))}
+function drawMeet(d){const x=meet.ctx;if(!x)return;x.fillStyle='#0f1116';x.fillRect(0,0,1024,640);x.fillStyle='#f2c66d';x.fillRect(0,0,1024,10);
+  x.fillStyle='#fff';x.font='800 44px "Be Vietnam Pro",sans-serif';x.fillText('SỐ LIỆU THẬT',36,72);x.font='500 24px "Be Vietnam Pro",sans-serif';x.fillStyle='#9aa3b2';x.fillText('Cập nhật '+((d&&d.updated)||'—')+' · tự động mỗi giờ',36,108);
+  const y=(d&&d.youtube)||{},rb=(d&&d.robot)||{},q=(d&&d.queue)||{},nb=(d&&Array.isArray(d.inbox))?d.inbox.length:0;
+  const fmt=n=>n==null?'—':Number(n).toLocaleString('vi-VN');
+  const rows=[['Trái Đất Kỳ Diệu',y.traidat],['Military Chronicle',y.military],['Epochs Unfolded',y.epochs]];
+  rows.forEach(([n,v],i)=>{const yy=170+i*92;x.fillStyle='#1b1f29';x.fillRect(30,yy-52,600,78);x.fillStyle='#fff';x.font='700 28px "Be Vietnam Pro",sans-serif';x.fillText(n,50,yy-14);x.fillStyle='#9aa3b2';x.font='500 20px "Be Vietnam Pro",sans-serif';x.fillText(v?fmt(v.views)+' lượt xem':'đang tải',50,yy+14);x.fillStyle='#f2c66d';x.font='800 40px "Be Vietnam Pro",sans-serif';x.textAlign='right';x.fillText(v?fmt(v.subs):'—',610,yy+6);x.textAlign='left'});
+  x.fillStyle='#9aa3b2';x.font='500 18px "Be Vietnam Pro",sans-serif';x.fillText('người đăng ký →',470,118);
+  const k=[[String((rb.wrote||[]).length),'kịch bản robot viết hôm nay'],[String(rb.renders_ok||0),'video dựng xong hôm nay'],[String(nb),'video chờ anh duyệt ✅'],[Object.entries(q).filter(([c,v])=>v!=null).map(([c,v])=>v).reduce((a,b)=>a+b,0)+'','đề tài còn trong hàng chờ']];
+  k.forEach(([v,t],i)=>{const yy=150+i*120;x.fillStyle='#1b1f29';x.fillRect(660,yy-30,334,100);x.fillStyle=i===2&&nb?'#ff6b5e':'#5ee1ff';x.font='800 50px "Be Vietnam Pro",sans-serif';x.fillText(v,684,yy+30);x.fillStyle='#cfd5df';x.font='500 20px "Be Vietnam Pro",sans-serif';x.fillText(t,684,yy+60)});
+  meet.tex.needsUpdate=true}
+drawMeet(null);
 // thang máy kính + Mon
 const shaft=box(2.4,FH*5,2.4,M(0xbfe3ff,{transparent:true,opacity:.18,roughness:.05}),W/2+1.6,FH*2.5,-2,false);
 const cab=new THREE.Group();const cabBox=new THREE.Mesh(new THREE.BoxGeometry(2,2.6,2),M(0xffffff,{transparent:true,opacity:.35}));cabBox.position.y=1.3;cab.add(cabBox);
@@ -445,7 +475,7 @@ sky();setInterval(sky,60000);
 let fly=null;
 function flyTo(pos,target,ms=900){fly={p0:cam.position.clone(),t0:ctr.target.clone(),p1:pos,t1:target,s:performance.now(),ms}}
 function focusFloor(id){const k=FLOORS.findIndex(f=>f.r===id);if(k<0)return;const y=k*FH;ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';flyTo(new THREE.Vector3(3,y+2.7,16),new THREE.Vector3(0,y+1.3,-1));staff.forEach(st=>st.tag.element.hidden=st.k!==k)}
-const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[46,14,44],[20,0,16]],['Cổng chính',[0,7,92],[0,8,10]],['Trên cao',[6,110,40],[4,0,10]],['Cây cổ thụ',[-62,12,-8],[-20,6,-4]],['Khu chill & pickleball',[-6,16,-58],[-2,1,-22]]];let shotI=0;
+const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[46,14,44],[20,0,16]],['Cổng chính',[0,7,92],[0,8,10]],['Trên cao',[6,110,40],[4,0,10]],['Cây cổ thụ',[-62,12,-8],[-20,6,-4]],['Khu chill & pickleball',[-6,16,-58],[-2,1,-22]],['Phòng họp',[-3,4*3.4+3.2,9],[-5.9,4*3.4+1.5,-3]]];let shotI=0;
 function overview(){flyTo(new THREE.Vector3(58,30,72),new THREE.Vector3(2,7,10),1600);staff.forEach(st=>st.tag.element.hidden=true)}
 const spinBtn=document.getElementById('spin');
 spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
@@ -484,6 +514,7 @@ addEventListener('hashchange',route);
 // ---------- số liệu tự động ----------
 const ACTIVE=new Set();
 async function live(){let d;try{d=await (await fetch('status.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
+  try{drawMeet(d)}catch(e){}
   const y=d.youtube||{},nm={traidat:'Trái Đất',military:'Military',epochs:'Epochs'};
   const fmt=n=>n>=1e4?(n/1e3).toFixed(1).replace('.',',')+' N':Number(n).toLocaleString('vi-VN');
   const hm=t=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
@@ -517,6 +548,7 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 new ResizeObserver(resize).observe(stage);resize();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   if(fly){const k=Math.min(1,(t-fly.s)/fly.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(fly.p0,fly.p1,e);ctr.target.lerpVectors(fly.t0,fly.t1,e);if(k>=1)fly=null}
+  ctr.target.x=Math.max(-40,Math.min(40,ctr.target.x));ctr.target.z=Math.max(-40,Math.min(40,ctr.target.z));ctr.target.y=Math.max(0,Math.min(18,ctr.target.y));
   ctr.update();
   if(!still){staff.forEach(st=>{const busy=ACTIVE.has(st.i)||(st.s.sit&&ACTIVE.size===0);st.p.children[1].position.y=1.45+(busy?Math.abs(Math.sin(t/180+st.i))*.05:0);if(!st.s.sit&&!st.s.robot)st.p.position.x=st.x+Math.sin(t/2600+st.i)*1.2});
     kois.forEach((o,i)=>{const ph=(t/1000*o.sp+o.off)%2,u=Math.min(.999,Math.max(.001,ph<1?ph:2-ph)),dir=ph<1?1:-1;const pt=SC.getPointAt(u),tg=SC.getTangentAt(u);const wig=Math.sin(t/1300+i)*.4+o.lat;o.g.position.set(pt.x-tg.z*wig,o.dep+Math.sin(t/900+i)*.03,pt.z+tg.x*wig);o.g.rotation.y=Math.atan2(tg.x*dir,tg.z*dir);o.tailG.rotation.y=Math.sin(t/140+i)*.55;o.pecs.forEach((f,k)=>f.rotation.y=(k?1:-1)*(.6+Math.sin(t/220+i)*.25))});
