@@ -503,7 +503,7 @@ const SHOTS=[['Toàn cảnh',[58,30,72],[2,7,10]],['Suối cá',[46,14,44],[20,0
 function overview(){flyTo(new THREE.Vector3(58,30,72),new THREE.Vector3(2,7,10),1600);staff.forEach(st=>st.tag.element.hidden=true)}
 const spinBtn=document.getElementById('spin');
 // 28/11 23:42 anh Đạt: "không vào được phòng họp" -> nút riêng + bấm vào bàn/màn hình phòng họp là bay vào, ngồi đầu bàn nhìn bảng số liệu
-function goMeet(){ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';staff.forEach(st=>st.tag.element.hidden=true);flyTo(new THREE.Vector3(-5.9,4*FH+2.2,2.6),new THREE.Vector3(-5.9,4*FH+1.85,-4.4),1500);live()}
+function goMeet(){ctr.autoRotate=false;spinBtn.textContent='Tự xoay: tắt';staff.forEach(st=>st.tag.element.hidden=true);flyTo(new THREE.Vector3(-5.9,4*FH+2.2,2.6),new THREE.Vector3(-5.9,4*FH+1.85,-4.4),1500)}
 spinBtn.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;spinBtn.textContent='Tự xoay: '+(ctr.autoRotate?'bật':'tắt')};
 document.getElementById('home').onclick=()=>go('toa');
 {const mb=document.createElement('button');mb.type='button';mb.textContent='📊 Phòng họp';spinBtn.after(mb);mb.onclick=goMeet}
@@ -559,7 +559,7 @@ async function live(){let d;try{d=await (await fetch('status.json?t='+Date.now()
   INBOX=INBOX.filter(x=>!(x.yt&&x.m&&y[x.yt]&&(y[x.yt].latest||[]).some(v=>v.title.includes(x.m))));
   if(Array.isArray(d.inbox)){const auto=d.inbox.map(x=>({yt:x.ch,auto:1,t:x.state==='held'?`${nm[x.ch]}: “${x.title}” bị AI soát giữ lại, Mon đang xử lý.`:`Bấm ✅ ${nm[x.ch]}: “${x.title}”.`}));INBOX=auto.concat(INBOX.filter(x=>!x.auto))}
   syncInbox();inboxBadge();
-  if(d.updated)document.getElementById('upd').textContent=d.updated+' (tự động)';route()}
+  if(d.updated)document.getElementById('upd').textContent=d.updated+' (tự động)';{const again=window._liveDone;route();if(again)fly=null;window._liveDone=true}}
 // hộp duyệt 3D ở sảnh tầng 5 + màn hình tầng TN1
 const inboxBox=box(1.2,1.1,1.2,M(0xe4002b,{emissive:0x550010}),-W/2+2.5,FH*4+.85,2.6);inboxBox.userData={floor:'ops'};pickables.push(inboxBox);
 const inboxTag=label('','sign3',new THREE.Vector3(-W/2+2.5,FH*4+2.4,2.6));inboxTag.element.style.background='#e4002b';inboxTag.element.addEventListener('click',()=>go('ops'));
