@@ -1,5 +1,5 @@
 {
- "updated": "28/11/2026 15:27",
+ "updated": "28/11/2026 15:32",
  "youtube": {
   "traidat": {
    "subs": 43,
@@ -18,7 +18,7 @@
     },
     {
      "title": "Chuột túi mới sinh tự bò vào túi mẹ thế nào?",
-     "views": 1922,
+     "views": 1910,
      "at": "2026-11-26T03:29:52Z"
     }
    ]
@@ -46,13 +46,13 @@
    ]
   },
   "epochs": {
-   "subs": 29,
+   "subs": 30,
    "views": 44528,
    "videos": 30,
    "latest": [
     {
      "title": "How Does Panama Lift Giant Ships Without Pumps?",
-     "views": 40,
+     "views": 62,
      "at": "2026-11-28T07:51:39Z"
     },
     {
@@ -101,5 +101,13 @@
   "epochs": 3,
   "traidat": 5,
   "phim": 3
- }
+ },
+ "inbox": [
+  {
+   "ch": "military",
+   "title": "KC-46: Why Isn’t the Boom Operator at the Tail?",
+   "state": "wait",
+   "at": "2026-11-26T22:13:17Z"
+  }
+ ]
 }

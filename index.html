@@ -441,7 +441,9 @@ async function live(){
   const q=d.queue||{};
   if(q.military!=null){t1.next=[`Hàng chờ đề: Military ${q.military}, Epochs ${q.epochs}, Trái Đất ${q.traidat}.`].concat(t1.next.filter(x=>!/^Hàng chờ đề/.test(x)))}
   if(q.phim!=null&&t2){t2.next=[`Hàng chờ Reel: ${q.phim} đề.`].concat(t2.next.filter(x=>!/^Hàng chờ Reel/.test(x)))}
-  INBOX=INBOX.filter(x=>!(x.yt&&x.m&&y[x.yt]&&(y[x.yt].latest||[]).some(v=>v.title.includes(x.m))));syncInbox();
+  INBOX=INBOX.filter(x=>!(x.yt&&x.m&&y[x.yt]&&(y[x.yt].latest||[]).some(v=>v.title.includes(x.m))));
+  if(Array.isArray(d.inbox)){const auto=d.inbox.map(x=>({yt:x.ch,auto:1,t:x.state==='held'?`${nm[x.ch]}: “${x.title}” bị AI soát giữ lại, Mon đang xử lý.`:`Bấm ✅ ${nm[x.ch]}: “${x.title}”.`}));INBOX=auto.concat(INBOX.filter(x=>!x.auto&&!auto.some(a=>x.m&&a.t.includes(x.m))))}
+  syncInbox();
   const u=document.getElementById('upd');if(u&&d.updated)u.textContent=d.updated+' (tự động)';
   scene();mon=document.getElementById('mon');bub=document.getElementById('bub');
   drawTower();lift=document.getElementById('lift');tbub=document.getElementById('tbub');route();
