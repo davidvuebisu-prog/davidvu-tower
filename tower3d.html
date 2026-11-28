@@ -219,9 +219,20 @@ for(let i=0;i<4;i++){const ch=new THREE.Group();const s1=new THREE.Mesh(new THRE
 const gz=new THREE.Group();for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const c=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,2.6,8),M(0x7a3b1f));c.position.set(Math.cos(a)*1.9,1.3,Math.sin(a)*1.9);gz.add(c)}
 const roof=new THREE.Mesh(new THREE.ConeGeometry(3,1.6,6),M(0xb2432c,{roughness:.8}));roof.position.y=3.4;gz.add(roof);const fl2=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.25,6),stoneM);fl2.position.y=.12;gz.add(fl2);
 gz.position.set(28,0,8);gz.traverse(o=>{o.castShadow=true;o.receiveShadow=true});scene.add(gz);
-// núi xa + hồ nước phía sau
-for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=95+(i%3)*8;const m=new THREE.Mesh(new THREE.ConeGeometry(14+(i%4)*5,18+(i%5)*6,5),M([0x6f8f6a,0x5e7f62,0x7a9a72][i%3],{roughness:1,flatShading:true}));m.position.set(Math.cos(a)*r,(18+(i%5)*6)/2-1,Math.sin(a)*r);scene.add(m)}
-const lake=new THREE.Mesh(new THREE.CircleGeometry(16,40),M(0x4a9cc4,{roughness:.05,metalness:.1}));lake.rotation.x=-Math.PI/2;lake.position.set(-20,.05,-62);lake.scale.set(1.8,1,1);scene.add(lake);
+// phố cao tầng sang trọng bao quanh (thay cho núi)
+function winTex(base,lit){const cv=document.createElement('canvas');cv.width=128;cv.height=256;const x=cv.getContext('2d');x.fillStyle=base;x.fillRect(0,0,128,256);
+  for(let r=0;r<32;r++)for(let c=0;c<8;c++){const on=lit&&Math.random()<.55;x.fillStyle=on?(Math.random()<.7?'#ffd27a':'#fff1c9'):(lit?'#1b2333':'#9fb6c9');x.fillRect(4+c*16,4+r*8,11,5)}
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const towersCity=[];const GLASS=[['#2c3e55','#1a2638'],['#40566e','#202c3d'],['#5b6f7e','#2a333d'],['#7a6a55','#3a2f24']];
+for(let i=0;i<30;i++){const a=i/30*Math.PI*2+(i%2)*.06,r=70+(i%4)*11+(i%3)*4;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>40&&Math.abs(x)<30)continue;
+  const h=22+((i*37)%5)*9+(i%3)*6,w=8+(i%3)*3,d=8+((i+1)%3)*3;const g=GLASS[i%4];const dayT=winTex(g[0],false),nightT=winTex(g[1],true);[dayT,nightT].forEach(t=>t.repeat.set(Math.max(1,w/8),Math.max(1,h/24)));
+  const mat=new THREE.MeshStandardMaterial({map:dayT,roughness:.25,metalness:.55,emissive:0xffffff,emissiveMap:nightT,emissiveIntensity:0});
+  const t=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);t.position.set(x,h/2,z);t.rotation.y=-a;scene.add(t);towersCity.push(mat);
+  const crown=new THREE.Mesh(new THREE.BoxGeometry(w*.7,2,d*.7),M(i%3===0?0xd4af37:0xd8d2c8,{metalness:i%3===0?.8:.2,roughness:.3}));crown.position.set(x,h+1,z);crown.rotation.y=-a;scene.add(crown);
+  if(i%4===1){const sp=new THREE.Mesh(new THREE.ConeGeometry(.5,8,8),M(0xd4af37,{metalness:.9,roughness:.2}));sp.position.set(x,h+6,z);scene.add(sp)}
+  if(i%5===2){const pool=new THREE.Mesh(new THREE.BoxGeometry(w*.5,.3,d*.4),M(0x2bb6e0,{roughness:.05}));pool.position.set(x,h+2.15,z);pool.rotation.y=-a;scene.add(pool)}}
+// biệt thự liền kề ngoài tường (mái dốc, ban công kính)
+for(let i=0;i<10;i++){const x=-54+i*12,z=-56;if(Math.abs(x)<6)continue;box(8,5,7,M(0xf3efe6),x,2.5,z);const rf=new THREE.Mesh(new THREE.ConeGeometry(6.2,3,4),M(0x3b3d44,{roughness:.6}));rf.position.set(x,6.5,z);rf.rotation.y=Math.PI/4;scene.add(rf);box(6,.15,1.4,M(0xbfe3ff,{transparent:true,opacity:.5}),x,3.2,z+4)}
 // ---------- nội thất hiện đại từng tầng ----------
 function textTex(lines,bg,fg,w=1024,h=256){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;
   lines.forEach(([t,size,yy,wt])=>{x.font=`${wt||800} ${size}px "Be Vietnam Pro",sans-serif`;x.fillText(t,40,yy)});const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx}
@@ -239,7 +250,8 @@ function sofa(x,y,z,c){const fab=M(c.clone().lerp(new THREE.Color(0x444444),.25)
 function plant(x,y,z,h=1.6){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.3,.24,.6,16),M(0xf3efe6,{roughness:.6}));pot.position.set(x,y+.3,z);pot.castShadow=true;scene.add(pot);
   for(let i=0;i<5;i++){const lf=new THREE.Mesh(new THREE.SphereGeometry(.32-i*.03,10,8),M([0x3f8a3a,0x4f9e45,0x5cae4f][i%3],{roughness:.9}));lf.scale.y=1.3;lf.position.set(x+Math.sin(i*2.1)*.15,y+.75+i*h/6,z+Math.cos(i*2.1)*.15);lf.castShadow=true;scene.add(lf)}}
 function pendant(x,y,z){const cord=box(.02,.7,.02,M(0x1d1d1f),x,y+FH-.4,z,false);const sh=new THREE.Mesh(new THREE.CylinderGeometry(.12,.34,.32,20,1,true),M(0x1d1d1f,{side:THREE.DoubleSide,roughness:.4}));sh.position.set(x,y+FH-.85,z);scene.add(sh);
-  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),M(0xfff3d6,{emissive:0xffe7b0,emissiveIntensity:1.6}));bulb.position.set(x,y+FH-.98,z);scene.add(bulb)}
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),M(0xffe1a0,{emissive:0xffb85c,emissiveIntensity:2.2}));bulb.position.set(x,y+FH-.98,z);scene.add(bulb)}
+const SPOTS=[];
 function furnish(id,c,y,r){const top=y+.3;
   // sàn gỗ sọc + thảm màu dự án dưới khu làm việc
   for(let i=0;i<16;i++)box(1,.02,D-.4,M(i%2?0xd8b98f:0xceac80,{roughness:.6}),-W/2+.5+i,top+.01,0,false);
@@ -252,6 +264,12 @@ function furnish(id,c,y,r){const top=y+.3;
   box(4.4,FH-.4,.06,M(0xdfe8ee,{transparent:true,opacity:.5,roughness:.2}),W/2-2.2,top+(FH-.4)/2-.15,-D/2+.15,false);
   // đèn thả trên bàn
   [-6,-3.5,-1,1.5].forEach(x=>pendant(x,y,-1.3));
+  // đèn âm trần + spotlight vàng ấm (28/11 anh Đạt: ấm cúng, sang trọng)
+  for(let gx=-6;gx<=6;gx+=3)for(const gz of [-3,0,3]){const d2=new THREE.Mesh(new THREE.CircleGeometry(.16,16),M(0xfff0c8,{emissive:0xffc46b,emissiveIntensity:2}));d2.rotation.x=Math.PI/2;d2.position.set(gx,y+FH-.02,gz);scene.add(d2)}
+  const spotXZ=small?[[-2.5,-1.6],[5.4,1.8]]:[[-5,-1.6],[-.8,-1.6],[5.4,1.8]];
+  spotXZ.forEach(([sx,sz])=>{const sl=new THREE.SpotLight(0xffc46b,0,9,Math.PI/4.2,.65,1.4);sl.position.set(sx,y+FH-.1,sz+.6);sl.target.position.set(sx,y,sz);scene.add(sl,sl.target);SPOTS.push(sl)});
+  // dải đèn LED vàng dưới mảng tường thương hiệu
+  box(7,.04,.04,M(0xffc46b,{emissive:0xffb347,emissiveIntensity:2.5}),.6,top+.08,-D/2+.26,false);box(7,.04,.04,M(0xffc46b,{emissive:0xffb347,emissiveIntensity:2.5}),.6,top+FH-.55,-D/2+.26,false);
   // góc tiếp khách bên phải: sofa, bàn trà, thảm tròn, cây, đèn đứng
   const rr=new THREE.Mesh(new THREE.CircleGeometry(1.5,32),M(0xf3efe6,{roughness:1}));rr.rotation.x=-Math.PI/2;rr.position.set(5.6,top+.04,2.2);scene.add(rr);
   sofa(5.4,top,1.3,c);const tb=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.08,24),M(0x2b2d33,{roughness:.3}));tb.position.set(5.2,top+.5,2.6);scene.add(tb);box(.08,.45,.08,M(0x2b2d33),5.2,top+.25,2.6,false);
@@ -314,7 +332,7 @@ function hourVN(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Saigon
 function sky(){const h=hourVN(),day=h>=6&&h<18,dusk=(h>=17&&h<18.5)||(h>=5.5&&h<6.5);
   const col=day?(dusk?0xf3b38a:0x9fd0f0):0x0e1a36;scene.background=new THREE.Color(col);scene.fog=new THREE.Fog(col,120,260);stage.style.background='#'+new THREE.Color(col).getHexString();
   const a=((h-6)/12)*Math.PI;sun.position.set(Math.cos(a)*-50,Math.max(8,Math.sin(a)*60),30);sun.intensity=day?(dusk?1.2:2.2):.25;sun.color.set(day?0xffffff:0x9db4ff);hemi.intensity=day?.9:.35;
-  floors.forEach(fl=>{fl.light.intensity=day?0:18});[...lamps,...gateLamps,...pathLamps].forEach(l=>{l.material.emissive.set(day?0x000000:0xffd76a);l.material.emissiveIntensity=day?0:2});pool.material.emissive.set(day?0x000000:0x0a6f9a);jetM.emissive.set(day?0x000000:0x3a9fd0);
+  floors.forEach(fl=>{fl.light.intensity=day?0:6;fl.light.color.set(0xffc46b)});SPOTS.forEach(l=>l.intensity=day?28:55);towersCity.forEach(m=>m.emissiveIntensity=day?0:1.1);[...lamps,...gateLamps,...pathLamps].forEach(l=>{l.material.emissive.set(day?0x000000:0xffd76a);l.material.emissiveIntensity=day?0:2});pool.material.emissive.set(day?0x000000:0x0a6f9a);jetM.emissive.set(day?0x000000:0x3a9fd0);
   glass.opacity=day?.22:.12;document.getElementById('clock').textContent=`${day?'☀':'☾'} Giờ Việt Nam ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}`}
 sky();setInterval(sky,60000);
 // ---------- camera bay ----------
