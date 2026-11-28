@@ -231,8 +231,8 @@ function chair(x,y,z,c){const g=new THREE.Group();const seat=new THREE.Mesh(new 
   g.position.set(x,y,z);scene.add(g)}
 function workstation(x,y,z,c){// bàn trắng chân khung đen, 2 màn hình, bàn phím, đèn bàn
   box(2,.07,.95,M(0xf5f3ef,{roughness:.4}),x,y+1.05,z,true);[-.95,.95].forEach(dx=>{box(.06,1,.06,M(0x1d1d1f),dx+x,y+.52,z-.4,false);box(.06,1,.06,M(0x1d1d1f),dx+x,y+.52,z+.4,false);box(.06,.06,.86,M(0x1d1d1f),dx+x,y+.05,z,false)});
-  [-.42,.42].forEach(dx=>{box(.78,.48,.03,M(0x1d1d1f),x+dx,y+1.5,z+.33,false);const g=box(.72,.42,.01,M(0x101114,{emissive:c,emissiveIntensity:.85}),x+dx,y+1.5,z+.31,false);g.rotation.y=dx>0?-.12:.12;desks.push(g)});
-  box(.06,.2,.06,M(0x1d1d1f),x,y+1.18,z+.38,false);box(.6,.03,.18,M(0x2b2d33),x,y+1.1,z-.1,false);
+  [-.36,.36].forEach(dx=>{const fr=box(.64,.38,.03,M(0x1d1d1f),x+dx,y+1.36,z+.3,false);const g=box(.58,.33,.01,M(0x101114,{emissive:c,emissiveIntensity:.85}),x+dx,y+1.36,z+.28,false);fr.rotation.y=g.rotation.y=dx>0?.14:-.14;desks.push(g)});
+  box(.06,.16,.06,M(0x1d1d1f),x,y+1.15,z+.34,false);box(.6,.03,.18,M(0x2b2d33),x,y+1.1,z-.1,false);
   const lamp=new THREE.Mesh(new THREE.ConeGeometry(.1,.14,12,1,true),M(0x1d1d1f,{emissive:0xfff0c8,emissiveIntensity:.4,side:THREE.DoubleSide}));lamp.position.set(x+.85,y+1.42,z+.1);scene.add(lamp);box(.03,.34,.03,M(0x1d1d1f),x+.85,y+1.25,z+.1,false)}
 function sofa(x,y,z,c){const fab=M(c.clone().lerp(new THREE.Color(0x444444),.25),{roughness:.95});box(2.6,.4,.9,fab,x,y+.45,z);box(2.6,.6,.25,fab,x,y+.85,z-.35);box(.25,.55,.9,fab,x-1.2,y+.7,z);box(.9,.4,1.6,fab,x+1.0,y+.45,z+1.1);
   [[-.6,0],[.3,0]].forEach(([dx])=>{const cu=new THREE.Mesh(new THREE.BoxGeometry(.45,.4,.15),M(0xf3efe6));cu.position.set(x+dx,y+.85,z-.18);cu.rotation.x=-.2;scene.add(cu)})}
@@ -258,8 +258,8 @@ function furnish(id,c,y,r){const top=y+.3;
   plant(W/2-.7,top,-D/2+.9,1.8);plant(-W/2+.7,top,D/2-1.2,1.2);
   // đạo cụ theo chủ đề
   if(id==='tn1'){const tri=new THREE.Group();[0,2.1,4.2].forEach(a=>{const lg=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.6,6),M(0x1d1d1f));lg.position.set(Math.sin(a)*.3,.75,Math.cos(a)*.3);lg.rotation.set(Math.cos(a)*.2,0,-Math.sin(a)*.2);tri.add(lg)});
-      const cam=new THREE.Mesh(new THREE.BoxGeometry(.4,.3,.55),M(0x1d1d1f));cam.position.y=1.65;const lens=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.3,16),M(0x2b2d33,{metalness:.6}));lens.rotation.x=Math.PI/2;lens.position.set(0,1.65,.4);tri.add(cam,lens);tri.position.set(3.4,top,2.6);tri.rotation.y=Math.PI*.85;scene.add(tri);
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,10,40),M(0xffffff,{emissive:0xffffff,emissiveIntensity:1.2}));ring.position.set(2.2,top+1.7,3);scene.add(ring);box(.04,1.5,.04,M(0x1d1d1f),2.2,top+.75,3,false);
+      const cam=new THREE.Mesh(new THREE.BoxGeometry(.4,.3,.55),M(0x1d1d1f));cam.position.y=1.65;const lens=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.3,16),M(0x2b2d33,{metalness:.6}));lens.rotation.x=Math.PI/2;lens.position.set(0,1.65,.4);tri.add(cam,lens);tri.position.set(3.2,top,3.6);tri.rotation.y=Math.PI*.85;scene.add(tri);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,10,40),M(0xffffff,{emissive:0xffffff,emissiveIntensity:1.2}));ring.position.set(4.2,top+1.7,3.9);scene.add(ring);box(.04,1.5,.04,M(0x1d1d1f),4.2,top+.75,3.9,false);
       const onair=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.4),new THREE.MeshBasicMaterial({map:textTex([['● ON AIR',150,190]],'#e4002b','#ffffff',1024,300)}));onair.position.set(W/2-2.2,top+2.6,-D/2+.25);scene.add(onair)}
   if(id==='tn2'){for(let i=0;i<6;i++){const fr=box(.7,.55,.04,M([0x2c62d6,0x8fb4ff,0x1d3f8f][i%3],{emissive:0x0a1a40,emissiveIntensity:.3}),W/2-3.6+(i%3)*.85,top+1.4+Math.floor(i/3)*.7,-D/2+.22,false)}
       const mic=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.16,4,8),M(0x2b2d33,{metalness:.6}));mic.position.set(4.9,top+.75,2.6);scene.add(mic)}
