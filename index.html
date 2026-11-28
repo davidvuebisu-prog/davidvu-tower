@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DavidVu Tower</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bàn làm việc của chủ — gọn, ấm, vui mắt, rõ việc
+   IDEA: một tầng văn phòng nhìn nghiêng (isometric), mỗi dự án là một phòng, nhân viên là các bước thật của robot
+   PICTURE: 4 phòng có bàn, màn hình sáng, nhân viên gõ phím, robot Mon đi tuần, hộp duyệt của anh ở hành lang
+   COLOUR and TYPE: nền giấy trắng ấm, mỗi phòng một màu của nền tảng; Be Vietnam Pro
+   LAYOUT: tầng văn phòng ở trên, hồ sơ phòng ngay dưới, chi phí chung cuối trang */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#16171a);--ink:light-dark(#1d1d1f,#eeece8);--mute:light-dark(#6b6862,#a3a09a);--card:light-dark(#fff,#202226);--line:light-dark(#e4dfd6,#33363c);--floor:light-dark(#ebe5da,#26282d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800}
+h3{font-size:16px;margin:18px 0 6px}
+.sub{color:var(--mute);margin:0}
+.fig{position:relative;margin-top:18px}
+.fig{overflow-x:auto}.fig svg{width:100%;max-width:1000px;height:auto;display:block;margin:0 auto}#floor{min-width:620px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.tabs button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:16px;border-top:8px solid var(--c)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.state{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.todo li::marker{content:"☐  "Mon kiểm tra robot và hàng chờ"Be Vietnam Pro",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover,.chip:focus-visible{border-color:var(--c);color:var(--c)}
+@media(prefers-reduced-motion:reduce){.type,.bob,.glow,.live{animation:none}}
+.fig{position:relative}.backb{position:absolute;top:10px;left:10px;z-index:2;background:var(--card)}
+#tower .s1{stop-color:#8fc6ef}#tower .s2{stop-color:#e9f3f8}body.night #tower .s1{stop-color:#0b1530}body.night #tower .s2{stop-color:#28355a}
+.stars{display:none}body.night .stars{display:inline}.sun{fill:#ffd45c}body.night .sun{fill:#e8eefc}
+.lawn{fill:#a9cf8d}body.night .lawn{fill:#3e5a3c}
+.glass{opacity:.5}.tw{fill:#eaf6ff;opacity:.75}body.night .tw{fill:#ffd76a;opacity:.95}
+.tf{cursor:pointer;outline:none}.tf:hover .glass,.tf:focus-visible .glass,.tf.on .glass{opacity:.8}
+.cloud{animation:drift 60s linear infinite alternate}.c1{animation-duration:80s}.c2{animation-duration:70s}
+@keyframes drift{to{translate:120px 0}}
+.floors{display:grid;gap:8px;margin-top:14px}
+.fl{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;font:15px "Be Vietnam Pro",sans-serif;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.fl i{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}.fl:hover,.fl:focus-visible{border-color:var(--c)}
+@media(max-width:600px){.fl{grid-template-columns:64px minmax(0,1fr)}.fl i{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}}
+.koi{animation:swim 14s linear infinite}.k2{animation-duration:18s;animation-direction:reverse}.k3{animation-duration:11s;animation-delay:-4s}.k4{animation-duration:22s;animation-delay:-6s}
+@keyframes swim{0%{transform:rotate(0deg) translate(50px,0) rotate(90deg) scale(1.3,2)}100%{transform:rotate(360deg) translate(50px,0) rotate(90deg) scale(1.3,2)}}
+.k2{transform-origin:0 0}.lampb{fill:#fff3b0;opacity:.6}body.night .lampb{fill:#ffd76a;opacity:1;filter:drop-shadow(0 0 6px #ffd76a)}
+@media(prefers-reduced-motion:reduce){.koi{animation:none}}
+
+
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top"><h1>DavidVu Tower</h1><span id="clock"></span></div>
+  <p class="sub">Văn phòng ảo của anh: mỗi tầng là một dự án, mỗi nhân viên là một bước có thật trong robot. Bấm vào một tầng để vào xem. Số liệu cập nhật lần cuối: <b id="upd">28/11/2026, 14:30</b>.</p>
+  <div class="fig"><button type="button" id="back" class="chip backb" hidden>← Ra ngoài tòa nhà</button><svg id="tower" viewBox="0 0 960 640" role="img" aria-label="DavidVu Tower: tòa nhà 5 tầng, mỗi tầng một dự án"></svg><svg id="floor" hidden viewBox="0 0 960 600" role="img" aria-label="Văn phòng ảo: 4 phòng TN1, TN2, TN3, Ehome, nhân viên đang làm việc và robot Mon đi tuần"></svg></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Chọn phòng"></div>
+  <div id="panel"></div>
+</div>
+<script>
+{
+const R=[
+ {id:"tn1",name:"TN1",full:"YouTube – 3 kênh",c:"#d6342c",state:"Đang chạy",
+  kpi:[["43","người đăng ký Trái Đất Kỳ Diệu"],["25","người đăng ký Military"],["29","người đăng ký Epochs"],["118,7 N","lượt xem 28 ngày, 3 kênh"]],
+  run:["Robot đăng Short mỗi ngày cho cả 3 kênh, mỗi video chờ anh bấm ✅.","28/11: AI soát giữ 3 video vì sai một chi tiết (Nimitz, Panama, voi con). Mon đã sửa và dựng lại."],
+  todo:["Bấm ✅ 3 video sửa lại trong Telegram: Nimitz, Panama, voi con."],
+  next:["Epochs chỉ còn 3 đề (hết khoảng 2/12): Mon tìm 6+ đề mới có cảnh thật đẹp.","Kết quả bản thử LCAC; đề kể chuyện Military mới từ khoảng 3/12.","Mon kiểm tra robot và hàng chờ"]},
+ {id:"tn2",name:"TN2",full:"Trang Sức Mạnh Quân Sự",c:"#2c62d6",state:"Đang chạy",
+  kpi:[["72","người theo dõi Trang"],["16 N","lượt xem 28 ngày"],["~48%","người xem ở lại quá 3 giây"],["7","Reel trong hàng chờ"]],
+  run:["2 Reel mỗi ngày (trưa và tối), mỗi Reel chờ anh bấm ✅.","Từ trưa 27/11 mỗi Reel có khung tiêu đề vàng cố định.","Kho phim mới: B-2, pháo Paladin, Super Hornet, F-15E.","Đã gác Reel tàu ngầm: cảnh phá băng đã chiếu rồi."],
+  todo:["Xem các Reel đang chờ trong Telegram trước khi bấm ✅."],
+  next:["Mon kiểm tra robot và hàng chờ","Vòng đi tương tác số 7 và bỏ theo dõi đợt 3."]},
+ {id:"tn3",name:"TN3",full:"TikTok – Phòng Nhỏ Sống Xinh",c:"#0f8f86",state:"Chờ khởi động",
+  kpi:[["0","đơn hàng affiliate"],["38","lượt bấm link (đến 14/11)"],["1.000","người theo dõi cần để mở TikTok Shop"]],
+  run:["Trang Facebook “Nhà Gọn Giá Hời” tạm dừng, vẫn giữ Trang.","Kế hoạch mới: kênh TikTok về sống gọn trong phòng trọ, căn hộ nhỏ."],
+  todo:["Khi anh rảnh, nói “TN3” để bắt đầu."],
+  next:["Mon soạn 10 đề đầu tiên kèm câu mở đầu cho anh duyệt.","Anh tự tạo tài khoản TikTok trên máy tính.","Dựng kho cảnh mới cho chủ đề phòng nhỏ."]},
+ {id:"ehome",name:"Ehome",full:"Hệ thống tài chính Ehomes",c:"#b5651d",state:"Chờ số liệu",
+  kpi:[["10","tòa nhà E1–E10"],["4","việc gấp cần làm rõ"],["5/12","hạn nộp cuối của các bộ phận"]],
+  run:["Hệ thống tài chính nội bộ, chỉ anh và Mon xem."],
+  todo:["Gửi Mon các biểu mẫu bộ phận đã nộp."],
+  next:["Nhập số liệu tháng mới và đối chiếu với các bộ phận."]}
+  ,{id:"ops",name:"Điều hành",full:"Tầng 5 – phòng điều hành của Mon",c:"#3b3d44",state:"Đang chạy",
+  kpi:[["3","việc chờ anh duyệt"],["4","dự án đang theo dõi"]],
+  run:["Mon trực, ghé từng tầng bằng thang máy.","Robot tự cập nhật số liệu lên tòa nhà mỗi giờ.","Theo dõi quỹ GitHub, Make, ElevenLabs."],
+  todo:["Bấm ✅ Military Nimitz.","Bấm ✅ Epochs Panama.","Bấm ✅ Trái Đất voi con."],
+  next:["Thêm đề Epochs trước 2/12.","Mon kiểm tra robot và hàng chờ","Cập nhật số liệu tòa nhà cuối mỗi phiên."]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// ---- nhân viên mô phỏng: mỗi người ứng với một bước có thật của robot ----
+const S=[
+ {r:"tn1",at:[2.2,2.4],sit:1,name:"Biên kịch",nick:"An",role:"Viết kịch bản Short cho 3 kênh (bước Write trên GitHub).",today:"Sáng nay viết Short thùng container (Epochs) và chim cánh cụt (Trái Đất). Mai: Nimitz cho Military.",say:["Đang viết kịch bản Nimitz…","Tiêu đề phải là câu hỏi!","Không quá 105 chữ."]},
+ {r:"tn1",at:[5.2,2.4],sit:1,name:"Giọng đọc",nick:"Thu",role:"Đọc lời bằng ElevenLabs: Brian (Military), George (Epochs), Nguyen Khoai (Trái Đất).",today:"Đã đọc 3 Short hôm nay.",say:["Brian sẵn sàng.","Thu lại câu mở đầu…"]},
+ {r:"tn1",at:[8.2,2.4],sit:1,name:"Dựng phim",nick:"Khoa",role:"Ghép cảnh thật từ kho phim, chuyển cảnh mềm, tiếng gốc của clip (bước Render).",today:"Dựng bản thử U-2: 43,8 giây, 7 cảnh.",say:["Ghép cảnh U-2…","Chuyển cảnh 0,45 giây.","Kho mới: tàu Bernina!"]},
+ {r:"tn1",at:[3.4,5.4],sit:1,name:"Kiểm duyệt",nick:"Minh",role:"Soi lỗi: cảnh lặp, quá ít phim nguồn, chữ sai. Chặn video lỗi trước khi tới anh.",today:"Chặn bản LCAC (3 phim có cảnh trùng). Cho qua U-2, B-2, Paladin.",say:["LCAC: cảnh trùng, chặn!","U-2 sạch lỗi."]},
+ {r:"tn1",at:[7.2,5.4],sit:1,name:"Đăng bài",nick:"Hà",role:"Đưa video lên YouTube ở chế độ ẩn, gửi Telegram chờ anh bấm ✅ (Make).",today:"3 video hôm nay đang chờ anh duyệt.",say:["Chờ anh bấm ✅…","Gửi Telegram xong."]},
+ {r:"tn2",at:[15.2,2.4],sit:1,name:"Biên kịch Reel",nick:"Linh",role:"Viết lời Reel tiếng Việt cho Trang, kiểu kể chuyện, có câu hỏi tò mò.",today:"Đã viết Reel B-2 “Spirit of…” và Paladin.",say:["Mỗi chiếc B-2 mang tên một bang…","Câu hook 3 giây!"]},
+ {r:"tn2",at:[18.6,2.4],sit:1,name:"Dựng Reel",nick:"Quân",role:"Dựng Reel dọc, cắt 3,8–6 giây một cảnh, khung tiêu đề vàng.",today:"Khung tiêu đề vàng bắt đầu từ Reel trưa 27/11.",say:["Khung vàng đã gắn.","Thêm 1 cảnh B-2 lăn bánh."]},
+ {r:"tn2",at:[22,5.2],sit:0,name:"Đi tương tác",nick:"Mai",role:"Soạn bình luận có ích dưới bài của Trang lớn cùng chủ đề, chỉ đăng khi anh nói “ok đăng”.",today:"Chờ vòng 7.",say:["Soạn bình luận vòng 7…"]},
+ {r:"tn3",at:[18.6,12.6],sit:0,name:"Lên kế hoạch",nick:"Vy",role:"Chuẩn bị kênh TikTok “Phòng Nhỏ Sống Xinh”.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Chờ anh khởi động…","10 đề đầu tiên đã có ý."]},
+ {r:"ehome",at:[3,12.4],sit:1,name:"Kế toán",nick:"Hằng",role:"Nhập số liệu thu chi, số dư ngân hàng vào file tổng hợp.",today:"Chờ biểu mẫu tháng 11 từ các bộ phận (hạn cuối 5/12).",say:["Chờ biểu mẫu tháng 11…","Đối chiếu số liệu."]},
+ {r:"ops",at:[30.2,3.2],sit:0,robot:1,name:"Mon",role:"Trợ lý vận hành: kiểm robot, hàng chờ, chi phí và gom việc cần anh duyệt vào hộp duyệt.",today:"28/11: sửa 3 video bị AI soát giữ lại, cho tòa nhà tự cập nhật số liệu.",say:["3 video đang chờ anh duyệt.","Quỹ GitHub còn đủ đến hết tháng.","Đi kiểm tra tầng 2…"]},
+ {r:"ehome",at:[7.6,14],sit:0,name:"Quản lý tòa",nick:"Phúc",role:"Điện nước, danh sách phòng, công suất thuê E1–E10.",today:"Cần nộp danh sách phòng để đối chiếu tiền cọc.",say:["Danh sách phòng E1–E10…"]},
+];
+const SIGNS=[];const ROOMS={ops:[26.5,0,8,7.4],tn1:[0,0,11,7.4],tn2:[13,0,11,7.4],ehome:[0,9.6,11,7.4],tn3:[13,9.6,11,7.4]};
+const CW=22,CH=11,ZH=11,OX=400,OY=70;
+const P=(a,b,z=0)=>[OX+(a-b)*CW,OY+(a+b)*CH-z*ZH];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+const col=id=>R.find(r=>r.id===id).c;
+function box(x,y,w,d,h,c,cls=''){
+  const t=pts([P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)]);
+  const l=pts([P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)]);
+  const r=pts([P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)]);
+  return `<g class="${cls}"><polygon points="${l}" fill="${c}" filter="url(#dk2)"/><polygon points="${r}" fill="${c}" filter="url(#dk1)"/><polygon points="${t}" fill="${c}"/></g>`;
+}
+const TAGS=[];
+function person(i){
+  const s=S[i],c=col(s.r),[a,b]=s.at,[x,y]=P(a,b,s.sit?1.2:0);
+  {const n=s.nick||s.name,role=s.nick?s.name:'Trợ lý vận hành',w=Math.max(n.length*7.2,role.length*5.6)+18,ty=y-(s.robot?88:76);
+   TAGS.push(`<g class="tag" data-s="${i}" transform="translate(${x.toFixed(1)},${ty.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-15" width="${w.toFixed(1)}" height="30" rx="9" fill="var(--card)" stroke="${c}" stroke-width="1.5"/><text y="-1" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${esc(n)}</text><text y="10.5" text-anchor="middle" font-size="9" fill="var(--mute)">${esc(role)}</text></g>`);}
+  if(s.robot)return `<g class="staff" data-s="${i}" tabindex="0" role="button" aria-label="Mon" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="bob"><ellipse rx="13" ry="5" fill="#000" opacity=".15"/><rect x="-11" y="-32" width="22" height="26" rx="7" fill="#3b3d44"/><rect x="-13" y="-56" width="26" height="22" rx="7" fill="#4a4d56"/><circle cx="-5.5" cy="-45" r="3.2" fill="#5ee1ff"/><circle cx="5.5" cy="-45" r="3.2" fill="#5ee1ff"/><line x1="0" y1="-56" x2="0" y2="-64" stroke="#4a4d56" stroke-width="2"/><circle class="live" cx="0" cy="-65" r="3" fill="#ffd400"/></g></g>`;
+  const skin=['#f1c7a3','#d9a27a','#e8b48f','#c98e66'][i%4];
+  const legs=s.sit?'':`<rect x="-6" y="-14" width="5" height="14" rx="2" fill="#2b2d33"/><rect x="1" y="-14" width="5" height="14" rx="2" fill="#2b2d33"/>`;
+  return `<g class="staff" data-s="${i}" tabindex="0" role="button" aria-label="${esc((s.nick?s.nick+", ":"")+s.name)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="${s.sit?'':'bob'}">
+   <ellipse cx="0" cy="${s.sit?14:0}" rx="13" ry="5" fill="#000" opacity=".12"/>${legs}
+   <rect x="-9" y="-38" width="18" height="26" rx="7" fill="${c}"/>
+   <g class="${s.sit?'type':''}"><rect x="-13" y="-32" width="5" height="15" rx="2.5" fill="${c}" filter="url(#dk1)"/><rect x="8" y="-32" width="5" height="15" rx="2.5" fill="${c}" filter="url(#dk1)"/></g>
+   <circle cx="0" cy="-46" r="8.5" fill="${skin}"/><path d="M-8.5 -48a8.5 8.5 0 0 1 17 0q-8.5-5-17 0z" fill="#2b2d33"/>
+  </g></g>`;
+}
+function desk(a,b,c){ // bàn + màn hình ở đầu trái bàn
+  const [mx,my]=P(a+.35,b+.35,3.4);
+  return box(a,b,2.2,1.1,2,'#c9b79c')+`<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)})"><rect x="-13" y="-14" width="26" height="17" rx="2" fill="#1d1d1f"/><rect class="glow" x="-10" y="-11" width="20" height="11" rx="1" fill="${c}"/><rect x="-2" y="3" width="4" height="5" fill="#1d1d1f"/></g>`;
+}
+function room(id){
+  const [x,y,w,d]=ROOMS[id],c=col(id),r=R.find(q=>q.id===id),dim=r.state!=='Đang chạy';
+  const fl=pts([P(x,y),P(x+w,y),P(x+w,y+d),P(x,y+d)]);
+  const bw=pts([P(x,y,0),P(x+w,y,0),P(x+w,y,5),P(x,y,5)]);
+  const lw=pts([P(x,y,0),P(x,y+d,0),P(x,y+d,5),P(x,y,5)]);
+  const [sx,sy]=P(x+2.4,y+d-1.3,0);
+  const win=[.06,.78].map(t=>pts([P(x+w*t,y,1.8),P(x+w*t+1.6,y,1.8),P(x+w*t+1.6,y,4.2),P(x+w*t,y,4.2)])).map(q=>`<polygon class="win" points="${q}"/>`).join('');
+  SIGNS.push(`<g class="sign" data-r="${id}" tabindex="0" role="button" aria-label="Phòng ${esc(r.name)}" transform="translate(${sx.toFixed(1)},${(sy).toFixed(1)})">
+    <rect x="-46" y="-15" width="92" height="28" rx="14" fill="${c}"/><text y="5" text-anchor="middle" fill="#fff" font-weight="800" font-size="${r.name.length>6?12:15}">${esc(r.name)}</text>
+    <circle cx="38" cy="-12" r="6" fill="${dim?'#e0a10b':'#22b35e'}" stroke="#fff" stroke-width="2" class="${dim?'':'live'}"/></g>`);
+  return `<g class="rm" data-r="${id}"><polygon points="${fl}" fill="${c}" opacity=".13"/><polygon points="${fl}" fill="none" stroke="${c}" stroke-width="2"/>
+   <polygon points="${lw}" fill="${c}" opacity=".18"/><polygon points="${bw}" fill="${c}" opacity=".30"/>${win}
+
+   ${dim?`<polygon points="${fl}" fill="#000" opacity=".06"/>`:''}</g>`;
+}
+const svg=document.getElementById('floor'),panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
+let SUBTXT="Đăng ký 43 · 25 · 29";
+function scene(){
+  let h=`<defs><filter id="dk1"><feComponentTransfer><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter><filter id="dk2"><feComponentTransfer><feFuncR type="linear" slope=".66"/><feFuncG type="linear" slope=".66"/><feFuncB type="linear" slope=".66"/></feComponentTransfer></filter></defs>`;
+  const base=pts([P(-.6,-.6),P(24.6,-.6),P(24.6,17.6),P(-.6,17.6)]);
+  h+=`<polygon points="${base}" fill="var(--floor)" stroke="var(--line)" stroke-width="2"/>`;
+  h+=['ops','tn1','tn2','ehome','tn3'].map(room).join('');
+  // màn hình lớn trên tường TN1: số người đăng ký 3 kênh
+  const [tx,ty]=P(0,7.2,4.4);
+  h+=`<g transform="matrix(1,-0.5,0,1,${tx.toFixed(1)},${ty.toFixed(1)})"><rect width="${(6.8*CW).toFixed(0)}" height="30" rx="3" fill="#1d1d1f"/><text x="8" y="20" fill="#fff" font-size="13" font-weight="600">${esc(SUBTXT)}</text></g>`;
+  const [ex,ey]=P(13,7,4.4);
+  h+=`<g transform="matrix(1,-0.5,0,1,${ex.toFixed(1)},${ey.toFixed(1)})"><rect width="${(6*CW).toFixed(0)}" height="30" rx="3" fill="#1d1d1f"/><text x="8" y="20" fill="#fff" font-size="13" font-weight="600">72 theo dõi · 7 Reel</text></g>`;
+  // đồ vật + người, xếp theo chiều sâu
+  const items=[];
+  S.forEach((s,i)=>{const[a,b]=s.at;items.push([a+b,person(i)]);if(s.sit)items.push([a+b+.9,desk(a-1.1,b+.35,col(s.r))])});
+  items.push([20.4,box(19.6,10.6,2.6,.5,4.2,'#fdfdfb')+(()=>{const[wx,wy]=P(19.9,10.6,3.6);return `<g transform="matrix(1,0.5,0,1,${wx.toFixed(1)},${wy.toFixed(1)})"><text font-size="10" fill="#0f8f86" font-weight="700"><tspan x="0">TikTok</tspan><tspan x="0" dy="12">10 đề đầu</tspan></text></g>`})()]);
+  items.push([26,box(8.8,13.2,1.6,1.1,1.6,'#c9b79c')+box(9,13.4,.6,.6,2.6,'#eee')+box(9.7,13.4,.5,.6,2.2,'#f4e7c9')]);
+  items.push([5.5,box(4.2,.5,.9,.9,1.4,'#7fb069')]);
+  items.push([31.6,box(27.6,3.6,2.6,1.2,2,'#3b3d44')+(()=>{const[bx,by]=P(28.9,4.2,2.4);return `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)})"><rect x="-10" y="-9" width="20" height="9" fill="#fff"/><rect x="-9" y="-13" width="20" height="5" fill="#f3f3f3"/><circle cx="16" cy="-20" r="11" fill="#e4002b"/><text x="16" y="-16" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">4</text></g>`})()]);
+  items.push([34,box(30.6,4.6,2.4,1,2,'#c9b79c')]);
+  items.push([28,box(32.6,.6,.8,.8,1.6,'#7fb069')]);
+  items.push([20,box(23,.6,.8,.8,1.6,'#7fb069')]);
+  items.sort((p,q)=>p[0]-q[0]).forEach(it=>h+=it[1]);
+  // hộp duyệt của anh ở hành lang
+  h+=box(11.4,7.9,1.2,1.2,2,'#3b3d44');
+  const [ax,ay]=P(12,8.5,2.4);
+  h+=`<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)})"><rect x="-9" y="-8" width="18" height="8" fill="#fff"/><rect x="-8" y="-12" width="18" height="5" fill="#f3f3f3"/><circle cx="14" cy="-18" r="10" fill="#e4002b"/><text x="14" y="-14" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">4</text></g>`;
+  const [lx,ly]=P(12,9.6,0);
+  h+=`<text x="${lx.toFixed(1)}" y="${(ly+20).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Hộp duyệt của anh</text>`;
+  // màn hình lớn phòng điều hành: 4 dự án
+  [["TN1 · 3 kênh",0],["TN2 · Trang",1],["TN3 · chờ",2],["Ehome · chờ",3]].forEach(([t,k])=>{const[ox,oy]=P(27.2+k*1.85,0,4.6);h+=`<g transform="matrix(1,0.5,0,1,${ox.toFixed(1)},${oy.toFixed(1)})"><rect width="38" height="40" rx="3" fill="#1d1d1f"/><rect class="glow" x="3" y="3" width="32" height="22" rx="2" fill="${['#d6342c','#2c62d6','#0f8f86','#b5651d'][k]}"/><text x="19" y="35" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="700">${t}</text></g>`});
+  h+=TAGS.join('');TAGS.length=0;
+  h+=SIGNS.join('');
+  h+=`<g id="mon"><ellipse cx="0" cy="0" rx="12" ry="5" fill="#000" opacity=".15"/><rect x="-10" y="-30" width="20" height="24" rx="6" fill="#3b3d44"/><rect x="-12" y="-52" width="24" height="20" rx="6" fill="#4a4d56"/><circle cx="-5" cy="-42" r="3" fill="#5ee1ff"/><circle cx="5" cy="-42" r="3" fill="#5ee1ff"/><line x1="0" y1="-52" x2="0" y2="-60" stroke="#4a4d56" stroke-width="2"/><circle cx="0" cy="-61" r="3" fill="#ffd400"/><text y="14" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Mon</text></g>`;
+  h+=`<g id="bub"></g>`;
+  svg.innerHTML=h;
+}
+scene();
+// Mon đi tuần giữa các phòng
+const PATH=[[12,1,"Mon kiểm tra hàng chờ TN1 và TN2"],[12,8.5,""],[5.5,8.5,"Mon ghé TN1 và Ehome"],[12,8.5,"Mon xem hộp duyệt: 3 việc chờ anh"],[18.5,8.5,"Mon ghé TN2 và TN3"],[12,8.5,""],[12,16.2,"Mon kiểm tra chi phí"],[12,8.5,""]];
+let mon=document.getElementById('mon'),bub=document.getElementById('bub');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seg=0,t=0,wait=0,last=0;
+function bubble(x,y,txt){
+  const w=Math.min(260,txt.length*6.6+20);
+  bub.innerHTML=`<g transform="translate(${x.toFixed(1)},${(y-70).toFixed(1)})"><rect x="${-w/2}" y="-24" width="${w}" height="28" rx="14" fill="var(--card)" stroke="var(--line)"/><path d="M-6 4 L0 12 L6 4z" fill="var(--card)"/><text y="-5" text-anchor="middle" font-size="12" fill="var(--ink)"></text></g>`;
+  bub.querySelector('text').textContent=txt;
+}
+function place(a,b){const[x,y]=P(a,b);mon.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);return[x,y]}
+function tick(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  const A=PATH[seg],B=PATH[(seg+1)%PATH.length];
+  if(wait>0){wait-=dt}else{
+    const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;t+=dt*2.2/L;
+    if(t>=1){t=0;seg=(seg+1)%PATH.length;const C=PATH[seg];if(C[2]){wait=2.6;const[x,y]=P(C[0],C[1]);bubble(x,y,C[2]);setTimeout(()=>{if(!wait)return},0)}else bub.innerHTML=''}
+  }
+  const a=A[0]+(B[0]-A[0])*t,b=A[1]+(B[1]-A[1])*t;place(a,b);
+  if(wait<=0&&bub.innerHTML&&!PATH[seg][2])bub.innerHTML='';
+  requestAnimationFrame(tick);
+}
+if(still){place(12,8.5)}else requestAnimationFrame(tick);
+// lời nói của nhân viên
+let sayTimer;
+function chatter(){
+  if(document.hidden)return;
+  const live=S.filter(s=>R.find(r=>r.id===s.r).state==='Đang chạy'||Math.random()<.3);
+  const s=live[Math.floor(Math.random()*live.length)];const[a,b]=s.at,[x,y]=P(a,b,s.sit?1.2:0);
+  if(wait<=0)bubble(x,y+12,s.say[Math.floor(Math.random()*s.say.length)]);
+}
+if(!still)sayTimer=setInterval(chatter,3600);
+// bảng chi tiết
+function showRoom(id){
+  const r=R.find(x=>x.id===id)||R[0];view('floor',r.id);
+  panel.innerHTML=`<div class="panel" style="--c:${r.c}"><div class="head"><h2>${esc(r.name)} · ${esc(r.full)}</h2><span class="state">${esc(r.state)}</span></div>
+   <div class="kpis">${r.kpi.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+   <div class="cols"><div><h3>Đang chạy</h3><ul>${r.run.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+   <h3>Nhân viên trong phòng</h3><div class="chips">${S.map((s,i)=>s.r===r.id?`<button type="button" class="chip" data-s="${i}">${esc(s.nick?s.nick+" · "+s.name:s.name)}</button>`:'').join('')}</div></div>
+   <div><h3>Anh cần làm</h3><ul class="todo">${r.todo.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><h3>Phiên sau</h3><ul>${r.next.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>
+   <p class="note">Nhân viên là hình mô phỏng các bước có thật của robot. Số người đăng ký, lượt xem và việc robot làm hôm nay tự cập nhật; phần còn lại do Mon ghi ở phiên làm việc gần nhất.</p></div>`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===r.id));
+  document.querySelectorAll('.rm').forEach(g=>g.classList.toggle('on',g.dataset.r===r.id));
+}
+function showStaff(i){
+  const s=S[i],r=R.find(x=>x.id===s.r);view('floor',r.id);
+  panel.innerHTML=`<div class="panel" style="--c:${r.c}"><div class="head"><h2>${esc(s.nick?s.nick+" · "+s.name:s.name)}</h2><span class="state">Phòng ${esc(r.name)}</span></div>
+   <div class="cols"><div><h3>Việc của nhân viên này</h3><p>${esc(s.role)}</p></div><div><h3>Hôm nay</h3><p>${esc(s.today)}</p></div></div>
+   <div class="chips"><button type="button" class="chip" data-room="${r.id}">← Về phòng ${esc(r.name)}</button></div>
+   <p class="note">Nhân viên là hình mô phỏng một bước có thật trong robot của anh.</p></div>`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===r.id));
+}
+// ---- DavidVu Tower: nhìn từ ngoài, mặt trước cắt mở như nhà búp bê ----
+const tower=document.getElementById('tower'),back=document.getElementById('back');
+const FLOORS=[{r:"ehome",n:1},{r:"tn1",n:2},{r:"tn2",n:3},{r:"tn3",n:4},{r:"ops",n:5}];
+const roomOf=id=>R.find(r=>r.id===id);
+const TW=10,TD=4,FH=6,tc=26,th=13,TOX=375,TOY=440;
+const Q=(a,b,z=0)=>[TOX+(a-b)*tc,TOY+(a+b)*th-z*th];
+const qp=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+function tbox(x,y,w,d,z,h,c,o=''){
+  const t=qp([Q(x,y,z+h),Q(x+w,y,z+h),Q(x+w,y+d,z+h),Q(x,y+d,z+h)]);
+  const l=qp([Q(x,y+d,z),Q(x+w,y+d,z),Q(x+w,y+d,z+h),Q(x,y+d,z+h)]);
+  const r=qp([Q(x+w,y,z),Q(x+w,y+d,z),Q(x+w,y+d,z+h),Q(x+w,y,z+h)]);
+  return `<g ${o}><polygon points="${l}" fill="${c}" filter="url(#tdk2)"/><polygon points="${r}" fill="${c}" filter="url(#tdk1)"/><polygon points="${t}" fill="${c}"/></g>`;
+}
+function mini(a,b,z,c,cls){ // người tí hon
+  const [x,y]=Q(a,b,z);
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="${cls}"><rect x="-4" y="-17" width="8" height="12" rx="3" fill="${c}"/><circle cx="0" cy="-21" r="4" fill="#e8b48f"/><rect x="-3" y="-6" width="2.4" height="6" fill="#2b2d33"/><rect x=".6" y="-6" width="2.4" height="6" fill="#2b2d33"/></g></g>`;
+}
+function floorG(f,k){
+  const r=roomOf(f.r),c=r.c,z=k*FH,live=r.state==='Đang chạy';
+  let g=`<g class="tf" data-r="${f.r}" tabindex="0" role="button" aria-label="Tầng ${f.n}: ${esc(r.name)}, ${esc(r.state)}">`;
+  g+=tbox(0,0,TW,TD,z,.5,'#d9d4cc');                                   // sàn
+  g+=`<polygon points="${qp([Q(0,0,z+.5),Q(0,TD,z+.5),Q(0,TD,z+FH),Q(0,0,z+FH)])}" fill="${c}" opacity=".35"/>`;   // tường trái trong
+  g+=`<polygon points="${qp([Q(0,0,z+.5),Q(TW,0,z+.5),Q(TW,0,z+FH),Q(0,0,z+FH)])}" fill="${c}" opacity=".55"/>`;  // tường sau
+  g+=`<polygon points="${qp([Q(0,0,z+.5),Q(TW,0,z+.5),Q(TW,TD,z+.5),Q(0,TD,z+.5)])}" fill="${c}" opacity=".12"/>`;
+  // bàn + màn hình + người
+  const desks=f.r==='ops'?[[1.2,1.7]]:[[.9,1.7],[3.2,1.7],[5.5,1.7],[7.8,1.7]].slice(0,live?4:2);
+  desks.forEach(([a,b],i)=>{
+    g+=tbox(a,b,1.8,.8,z+.5,1.1,'#c9b79c');
+    const [mx,my]=Q(a+.5,b+.2,z+2.4);
+    g+=`<rect class="glow" x="${(mx-7).toFixed(1)}" y="${(my-6).toFixed(1)}" width="14" height="9" rx="1" fill="${live?c:'#888'}"/>`;
+    g+=mini(a+1,b+1.5,z+.5,c,live?'bob':'');
+  });
+  if(f.r==='ops'){g+=tbox(5.6,1.6,1.4,1.1,z+.5,1.4,'#3b3d44');const[bx,by]=Q(6.3,2.1,z+2.2);g+=`<circle cx="${bx.toFixed(1)}" cy="${(by-8).toFixed(1)}" r="9" fill="#e4002b"/><text x="${bx.toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>`}
+  // mặt kính bên phải (gx = TW) có cửa sổ
+  g+=`<polygon points="${qp([Q(TW,0,z),Q(TW,TD,z),Q(TW,TD,z+FH),Q(TW,0,z+FH)])}" fill="${c}" class="glass"/>`;
+  for(let i=0;i<2;i++){const y0=.35+i*1.85;g+=`<polygon class="tw" points="${qp([Q(TW,y0,z+1.4),Q(TW,y0+1.25,z+1.4),Q(TW,y0+1.25,z+4.4),Q(TW,y0,z+4.4)])}"/>`}
+  // mép trước (mặt cắt mở)
+  g+=`<polyline points="${qp([Q(0,TD,z+FH),Q(TW,TD,z+FH)])}" stroke="${c}" stroke-width="3"/>`;
+  // biển tầng
+  const [px,py]=Q(TW,TD-.15,z+3.9);
+  g+=`<g transform="matrix(1,-0.5,0,1,${px.toFixed(1)},${py.toFixed(1)})"><rect x="0" y="-15" width="96" height="24" rx="4" fill="#1d1d1f" opacity=".85"/><text x="8" y="2" fill="#fff" font-size="12" font-weight="700">T${f.n} · ${esc(f.r==="ops"?"Điều hành":r.name)}</text><circle cx="88" cy="-3" r="4" fill="${live?'#22b35e':'#e0a10b'}" class="${live?'live':''}"/></g>`;
+  return g+'</g>';
+}
+function car(a,b,L,W,c){ // xe SUV đơn giản (dáng chung, không logo)
+  let g=`<g><ellipse cx="${Q(a+L/2,b+W/2)[0]}" cy="${Q(a+L/2,b+W/2)[1]+2}" rx="${L*15}" ry="${W*9}" fill="#000" opacity=".16"/>`;
+  g+=tbox(a,b,L,W,.35,.95,c);
+  g+=tbox(a+L*.2,b+.1,L*.62,W-.2,1.3,.75,'#33404f');
+  g+=tbox(a+L*.24,b+.14,L*.54,W-.28,2.05,.05,c);
+  [[.55,b+W],[L-.55,b+W]].forEach(([x,y])=>{const[wx,wy]=Q(a+x,y,.32);g+=`<ellipse cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" rx="8" ry="6.5" fill="#1d1d1f"/><ellipse cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" rx="3.5" ry="3" fill="#9aa0a8"/>`});
+  [[L,b+.25],[L,b+W-.25]].forEach(([x,y])=>{const[lx,ly]=Q(a+x,y,.95);g+=`<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="3" ry="2" fill="#fff6c8"/>`});
+  return g+'</g>';
+}
+function drawTower(){
+  let h=`<defs><filter id="tdk1"><feComponentTransfer><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter><filter id="tdk2"><feComponentTransfer><feFuncR type="linear" slope=".66"/><feFuncG type="linear" slope=".66"/><feFuncB type="linear" slope=".66"/></feComponentTransfer></filter>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>`;
+  h+=`<rect width="960" height="640" fill="url(#sky)" rx="18"/>`;
+  h+=`<g class="stars">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%940+10}" cy="${(i*83)%230+12}" r="${i%3?1:1.6}" fill="#fff"/>`).join('')}</g>`;
+  h+=`<circle class="sun" cx="840" cy="90" r="34"/>`;
+  h+=[[120,80,1],[620,140,.8],[300,190,.6]].map(([x,y,s],i)=>`<g class="cloud c${i}" transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#fff" opacity=".85"/><ellipse cx="22" cy="-10" rx="26" ry="16" fill="#fff" opacity=".85"/></g>`).join('');
+  h+=`<polygon points="${qp([Q(-6,-5),Q(TW+6,-5),Q(TW+6,TD+6),Q(-6,TD+6)])}" class="lawn"/>`;
+  h+=`<polygon points="${qp([Q(TW,TD*.35),Q(TW+6,TD*.35),Q(TW+6,TD*.35+1.4),Q(TW,TD*.35+1.4)])}" fill="#cfc7b8"/>`;
+  // tiểu cảnh: hồ cá koi, đá, hoa, bụi cây, đèn sân vườn
+  {const [cx,cy]=Q(-2.6,TD+2.1);
+   h+=`<g class="pond" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">
+    <ellipse rx="92" ry="46" fill="#8a8378"/><ellipse rx="84" ry="41" fill="#2f7fa6"/><ellipse rx="74" ry="35" fill="#4aa3c8"/>
+    <ellipse cx="-20" cy="-10" rx="26" ry="8" fill="#fff" opacity=".18"/>
+    <g transform="scale(1,.5)"><g class="koi k1"><ellipse rx="9" ry="4" fill="#ff7a1a"/><ellipse cx="-3" rx="3" ry="2.4" fill="#fff"/><path d="M8 0 l7 -4 v8z" fill="#ff7a1a"/></g>
+    <g class="koi k2"><ellipse rx="8" ry="3.6" fill="#fff"/><ellipse cx="2" rx="3" ry="2.2" fill="#e23a2a"/><path d="M7 0 l6 -3.5 v7z" fill="#fff"/></g>
+    <g class="koi k3"><ellipse rx="7" ry="3.2" fill="#ffb21a"/><path d="M6 0 l5 -3 v6z" fill="#ffb21a"/></g>
+    <g class="koi k4"><ellipse rx="8" ry="3.6" fill="#e23a2a"/><ellipse cx="-2" rx="2.6" ry="2" fill="#fff"/><path d="M7 0 l6 -3.5 v7z" fill="#e23a2a"/></g></g>
+    <ellipse cx="38" cy="10" rx="12" ry="5" fill="#5f9e4f"/><circle cx="40" cy="8" r="3" fill="#ff9ec4"/>
+    <ellipse cx="-44" cy="16" rx="10" ry="4" fill="#5f9e4f"/>
+    ${[[-88,4,10],[-70,-34,8],[-30,-46,9],[20,-44,7],[64,-30,9],[88,0,11],[66,30,8],[20,44,10],[-36,42,8],[-74,28,9]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#b3ada3" stroke="#8a8378"/>`).join('')}
+   </g>`;}
+  const flower=(a,b,c)=>{const[x,y]=Q(a,b);return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><ellipse rx="16" ry="7" fill="#4e8a43"/>${[[-8,-3],[0,-6],[8,-2],[-3,1],[5,2]].map(([u,v])=>`<circle cx="${u}" cy="${v}" r="3" fill="${c}"/>`).join('')}</g>`};
+  const bush=(a,b)=>{const[x,y]=Q(a,b);return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><ellipse cy="3" rx="16" ry="6" fill="#000" opacity=".1"/><circle cx="-6" cy="-6" r="10" fill="#4e8a43"/><circle cx="6" cy="-8" r="11" fill="#5f9e4f"/><circle cy="-14" r="8" fill="#74b35f"/></g>`};
+  const lamp=(a,b)=>{const[x,y]=Q(a,b);return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-1.5" y="-40" width="3" height="40" fill="#3b3d44"/><circle class="lampb" cy="-43" r="6"/></g>`};
+  const stone=(a,b)=>{const[x,y]=Q(a,b);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="11" ry="5" fill="#d8d2c6" stroke="#b3ada3"/>`};
+  h+=[[-.6,TD+.7],[-.2,TD+1.7],[.4,TD+2.7],[1,TD+3.7]].map(([a,b])=>stone(a,b)).join('');
+  h+=flower(-.8,-1.4,'#ff6fa0')+flower(2.5,-1.4,'#ffd23a')+flower(6,-1.4,'#ff6fa0')+flower(1.8,TD+2.2,'#ffd23a')+flower(TW+.6,TD+1.2,'#ff6fa0')+flower(-6,TD+.4,'#ffd23a');
+  h+=bush(-.9,1)+bush(-.9,TD-.6)+bush(8.6,-1.3)+bush(-5.8,-1.2);
+  h+=lamp(-1.4,TD+.2)+lamp(TW+.5,TD+.4)+lamp(-6.2,TD+3.4);
+  const tree=(a,b)=>{const[x,y]=Q(a,b);return `<g transform="translate(${x},${y})"><ellipse cy="2" rx="12" ry="5" fill="#000" opacity=".12"/><rect x="-2" y="-14" width="4" height="14" fill="#7a5a3a"/><circle cy="-24" r="14" fill="#5f9e4f"/><circle cx="6" cy="-30" r="9" fill="#74b35f"/></g>`};
+  h+=[[-4,-3],[-5.5,-1],[-1,TD+5.5],[TW+6.6,-5],[4,TD+4.5],[TW+4,TD+3.5]].sort((p,q)=>p[0]+p[1]-q[0]-q[1]).map(t=>tree(...t)).join('');
+  h+=FLOORS.map(floorG).join('');
+  // bãi đỗ xe trước tòa nhà
+  const PX=TW+.8,PY=-5;
+  h+=`<polygon points="${qp([Q(PX,PY),Q(PX+4.6,PY),Q(PX+4.6,PY+4.2),Q(PX,PY+4.2)])}" fill="#b9b4ab"/>`;
+  [0,1,2].forEach(k=>h+=`<polyline points="${qp([Q(PX+.2,PY+.1+k*2),Q(PX+4.4,PY+.1+k*2)])}" stroke="#fff" stroke-width="2" opacity=".8"/>`);
+  h+=car(PX+.8,PY+.45,3,1.25,'#e9ecef');
+  h+=car(PX+.6,PY+2.45,3.4,1.35,'#1f2a38');
+  const [kx,ky]=Q(PX+4.6,PY);
+  h+=`<g transform="translate(${(kx-6).toFixed(1)},${(ky-4).toFixed(1)})"><rect x="-2" y="-30" width="4" height="30" fill="#55585f"/><rect x="-16" y="-48" width="32" height="20" rx="4" fill="#2c62d6"/><text y="-34" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">P</text></g>`;
+  // mái + biển tên + ăng-ten
+  const zt=FLOORS.length*FH;
+  h+=tbox(0,0,TW,TD,zt,.6,'#8f8a82');
+  const [nx,ny]=Q(.8,TD*.5,zt+.6);
+  h+=`<g transform="matrix(1,0.5,0,1,${nx.toFixed(1)},${(ny-8).toFixed(1)})"><rect x="0" y="-38" width="${(TW-1.6)*tc}" height="40" rx="6" fill="#1d1d1f"/><text x="${(TW-1.6)*tc/2}" y="-10" text-anchor="middle" fill="#ffd400" font-size="25" font-weight="800" letter-spacing=".5">DavidVu Tower</text></g>`;
+  const [ax,ay]=Q(TW-1.5,1.2,zt+.6);
+  h+=`<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${ay-62}" stroke="#55585f" stroke-width="3"/><circle class="live" cx="${ax}" cy="${ay-64}" r="5" fill="#e4002b"/>`;
+  // thang máy kính ở mép trái mặt trước
+  h+=`<polygon points="${qp([Q(.1,TD,0),Q(1.1,TD,0),Q(1.1,TD,zt),Q(.1,TD,zt)])}" fill="#1d1d1f" opacity=".18"/>`;
+  h+=`<g id="lift"><polygon points="${qp([Q(.15,TD,.6),Q(1.05,TD,.6),Q(1.05,TD,4.4),Q(.15,TD,4.4)])}" fill="#fdfdfb" stroke="#1d1d1f" stroke-width="1.5"/>`;
+  const [mx,my]=Q(.6,TD,.9);
+  h+=`<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) scale(.6)"><rect x="-10" y="-30" width="20" height="24" rx="6" fill="#3b3d44"/><rect x="-12" y="-52" width="24" height="20" rx="6" fill="#4a4d56"/><circle cx="-5" cy="-42" r="3" fill="#5ee1ff"/><circle cx="5" cy="-42" r="3" fill="#5ee1ff"/></g></g>`;
+  h+=`<g id="tbub"></g>`;
+  tower.innerHTML=h;
+}
+drawTower();
+// thang máy chở Mon ghé từng tầng
+const lift=document.getElementById('lift'),tbub=document.getElementById('tbub');
+const LIFTSAY=["Mon ghé Ehome: chờ biểu mẫu tháng 11","Mon ghé TN1: 3 video sửa lại chờ ✅","Mon ghé TN2: Reel chờ anh xem","Mon ghé TN3: chờ anh khởi động","Mon về phòng điều hành: 3 việc chờ anh"];
+let lk=0,lz=0,lt=0,lwait=1.5,llast=0;
+function liftTick(ts){
+  const dt=Math.min(.05,(ts-llast)/1000||0);llast=ts;
+  const target=lk*FH;
+  if(lwait>0){lwait-=dt}else{const dir=Math.sign(target-lz);lz+=dir*Math.min(Math.abs(target-lz),dt*3.2);
+    if(Math.abs(target-lz)<.01){lz=target;lwait=3;const[x,y]=Q(.6,TD,lz+5.2);tsay(x,y,LIFTSAY[lk]);lk=(lk+1)%FLOORS.length}}
+  lift.setAttribute('transform',`translate(0,${(-lz*th).toFixed(1)})`);
+  requestAnimationFrame(liftTick);
+}
+function tsay(x,y,txt){const w=Math.min(300,txt.length*6.6+22);tbub.innerHTML=`<g transform="translate(${(x-40).toFixed(1)},${y.toFixed(1)})"><rect x="${-w/2}" y="-24" width="${w}" height="28" rx="14" fill="var(--card)" stroke="var(--line)"/><text y="-5" text-anchor="middle" font-size="12" fill="var(--ink)"></text></g>`;tbub.querySelector('text').textContent=txt;setTimeout(()=>{tbub.innerHTML=''},2600)}
+if(!still)requestAnimationFrame(liftTick);
+// phóng to vào một tầng: cắt khung nhìn văn phòng quanh đúng phòng đó
+function zoomTo(id){
+  const [x,y,w,d]=ROOMS[id],c=[P(x,y,0),P(x+w,y,0),P(x+w,y+d,0),P(x,y+d,0),P(x,y,6),P(x+w,y,6),P(x,y+d,6)];
+  const xs=c.map(p=>p[0]),ys=c.map(p=>p[1]);
+  const x0=Math.min(...xs)-30,y0=Math.min(...ys)-60,x1=Math.max(...xs)+30,y1=Math.max(...ys)+40;
+  const k=Math.max((x1-x0)/960,(y1-y0)/600),cw=960*k,chh=600*k;
+  svg.setAttribute('viewBox',`${((x0+x1)/2-cw/2).toFixed(0)} ${((y0+y1)/2-chh/2).toFixed(0)} ${cw.toFixed(0)} ${chh.toFixed(0)}`);
+}
+function view(which,id){
+  const inside=which==='floor';
+  tower.toggleAttribute('hidden',inside);svg.toggleAttribute('hidden',!inside);back.hidden=!inside;
+  if(inside)zoomTo(id);
+  document.querySelectorAll('.tf').forEach(g=>g.classList.toggle('on',g.dataset.r===id));
+}
+function showTower(){
+  view('tower');
+  panel.innerHTML=`<div class="panel" style="--c:#1d1d1f"><div class="head"><h2>DavidVu Tower</h2><span class="state">5 tầng · 3 việc chờ anh duyệt</span></div>
+   <div class="floors">${FLOORS.slice().reverse().map(f=>{const r=roomOf(f.r);return `<button type="button" class="fl" data-room="${f.r}" style="--c:${r.c}"><b>Tầng ${f.n}</b><span>${esc(r.name)} · ${esc(r.full)}</span><i>${esc(r.state)}</i></button>`}).join('')}</div>
+   <p class="note">Bấm vào một tầng trên tòa nhà hoặc trong danh sách để vào xem văn phòng tầng đó.</p></div>`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==='toa'));
+}
+function showOps(){
+  view('tower','ops');
+  panel.innerHTML=`<div class="panel" style="--c:#3b3d44"><div class="head"><h2>Tầng 5 · Phòng điều hành</h2><span class="state">Mon trực</span></div>
+   <div class="cols"><div><h3>Hộp duyệt của anh (3 việc)</h3><ul class="todo"><li>Bấm ✅ Military Nimitz.</li><li>Bấm ✅ Epochs Panama.</li><li>Bấm ✅ Trái Đất voi con.</li></ul></div>
+   <div><h3>Mon đang theo dõi</h3><ul><li>Tìm 6+ đề Epochs mới trước 2/12.</li><li>Kết quả bản thử LCAC.</li></ul></div></div>
+   <div class="chips"><button type="button" class="chip" data-room="toa">← Về toàn tòa nhà</button></div></div>`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',false));
+}
+
+function route(){const h=location.hash.slice(1);const m=/^nv(\d+)$/.exec(h);if(m&&S[+m[1]])showStaff(+m[1]);else if(R.find(r=>r.id===h))showRoom(h);else showTower()}
+function go(h){if(location.hash!=='#'+h)location.hash=h;else route()}
+tabs.innerHTML=`<button type="button" data-id="toa" style="--c:#1d1d1f" aria-pressed="false">Toàn tòa nhà</button>`+R.map(r=>`<button type="button" data-id="${r.id}" style="--c:${r.c}" aria-pressed="false">${esc(r.name)} · ${esc(r.state)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
+function pick(e){const st=e.target.closest('.staff,.tag,.chip[data-s]');if(st){go('nv'+st.dataset.s);return true}const tf=e.target.closest('.tf,.fl');if(tf){go(tf.dataset.r||tf.dataset.room);return true}const sg=e.target.closest('.sign,.chip[data-room]');if(sg){go(sg.dataset.r||sg.dataset.room);return true}const rm=e.target.closest('.rm');if(rm){go(rm.dataset.r);return true}}
+svg.addEventListener('click',pick);tower.addEventListener('click',pick);tower.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&pick(e))e.preventDefault()});back.addEventListener('click',()=>go('toa'));panel.addEventListener('click',pick);
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&pick(e))e.preventDefault()});
+addEventListener('hashchange',route);route();
+// 28/11/2026 cấp 2: số liệu tự cập nhật từ status.json (robot ghi mỗi giờ). Không có file thì giữ số Mon ghi tay.
+async function live(){
+  let d;try{d=await (await fetch('status.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
+  const y=d.youtube||{},nm={traidat:'Trái Đất',military:'Military',epochs:'Epochs'};
+  const fmt=n=>n>=1e4?(n/1e3).toFixed(1).replace('.',',')+' N':Number(n).toLocaleString('vi-VN');
+  const hm=t=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
+  const t1=R.find(r=>r.id==='tn1'),t2=R.find(r=>r.id==='tn2');
+  if(y.traidat&&y.military&&y.epochs){
+    SUBTXT=`Đăng ký ${y.traidat.subs} · ${y.military.subs} · ${y.epochs.subs}`;
+    t1.kpi=[[String(y.traidat.subs),'người đăng ký Trái Đất Kỳ Diệu'],[String(y.military.subs),'người đăng ký Military'],[String(y.epochs.subs),'người đăng ký Epochs'],[fmt(y.traidat.views+y.military.views+y.epochs.views),'tổng lượt xem từ trước đến nay, 3 kênh']];
+    const lat=Object.keys(nm).map(k=>{const v=(y[k].latest||[])[0];return v?`${nm[k]} – Short mới nhất “${v.title}”: ${fmt(v.views)} lượt xem.`:null}).filter(Boolean);
+    t1.run=lat.concat(t1.run.filter(x=>!/Short mới nhất/.test(x)));
+  }
+  const rb=d.robot||{},w=rb.wrote||[];
+  const wl=w.filter(x=>nm[x.ch]).map(x=>`${nm[x.ch]} ${hm(x.at)}`);
+  if(S[0])S[0].today=wl.length?`Hôm nay đã viết: ${wl.join(', ')}.`:'Hôm nay chưa đến giờ viết kịch bản.';
+  if(S[2])S[2].today=`Hôm nay dựng ${rb.renders_ok||0} video qua kiểm duyệt.`;
+  if(S[3])S[3].today=(rb.renders_blocked?`Hôm nay chặn ${rb.renders_blocked} bản dựng lỗi (robot tự làm lại).`:'Hôm nay chưa phải chặn bản nào.');
+  if(S[5]&&w.some(x=>x.ch==='phim'))S[5].today='Hôm nay đã viết Reel lúc '+w.filter(x=>x.ch==='phim').map(x=>hm(x.at)).join(', ')+'.';
+  const q=d.queue||{};
+  if(q.military!=null){t1.next=[`Hàng chờ đề: Military ${q.military}, Epochs ${q.epochs}, Trái Đất ${q.traidat}.`].concat(t1.next.filter(x=>!/^Hàng chờ đề/.test(x)))}
+  if(q.phim!=null&&t2){t2.next=[`Hàng chờ Reel: ${q.phim} đề.`].concat(t2.next.filter(x=>!/^Hàng chờ Reel/.test(x)))}
+  const u=document.getElementById('upd');if(u&&d.updated)u.textContent=d.updated+' (tự động)';
+  scene();mon=document.getElementById('mon');bub=document.getElementById('bub');route();
+}
+live();setInterval(live,15*60*1000);
+
+// giờ Hà Nội, ngày/đêm
+function clock(){
+  const f=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',hour12:false});
+  const s=f.format(new Date()),hr=+s.slice(0,2);
+  document.getElementById('clock').textContent=`${hr>=6&&hr<18?'☀':'☾'} Giờ Việt Nam ${s}`;
+  document.body.classList.toggle('night',hr<6||hr>=18);
+}
+clock();setInterval(clock,30000);
+for(const t of document.querySelectorAll('table.stack')){const hd=[...t.rows[0].cells].map(c=>c.textContent);for(const tr of t.tBodies[0].rows)[...tr.cells].forEach((c,i)=>c.dataset.l=hd[i]||'')}
+}
+</script>
+</body>
+</html>
