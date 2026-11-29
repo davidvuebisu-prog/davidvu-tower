@@ -1,9 +1,9 @@
 {
- "updated": "30/11/2026 05:06",
+ "updated": "30/11/2026 06:05",
  "youtube": {
   "traidat": {
    "subs": 47,
-   "views": 61278,
+   "views": 59791,
    "videos": 34,
    "latest": [
     {
@@ -13,7 +13,7 @@
     },
     {
      "title": "Voi mẹ đã chờ bao lâu cho những bước chân này?",
-     "views": 1627,
+     "views": 1625,
      "at": "2026-11-28T07:52:18Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1124,
+     "views": 1125,
      "at": "2026-11-29T03:20:45Z"
     },
     {
      "title": "How Did a Young Nimitz Help Destroyers Cross the Atlantic?",
-     "views": 792,
+     "views": 787,
      "at": "2026-11-28T07:51:18Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Only One Engine Pass the Rainhill Trials?",
-     "views": 391,
+     "views": 402,
      "at": "2026-11-29T05:59:52Z"
     },
     {
@@ -70,14 +70,27 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
-  "renders_blocked": 0,
-  "last_run": "2026-11-29T22:05:49Z"
+  "wrote": [
+   {
+    "ch": "military",
+    "at": "2026-11-29T22:07:50Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-11-29T22:09:43Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-11-29T22:17:53Z"
+   }
+  ],
+  "renders_ok": 1,
+  "renders_blocked": 2,
+  "last_run": "2026-11-29T22:30:06Z"
  },
  "queue": {
-  "military": 4,
-  "epochs": 2,
+  "military": 3,
+  "epochs": 0,
   "traidat": 4,
   "phim": 3
  },
@@ -87,6 +100,12 @@
    "title": "Which Race Decided Whether Steam Trains Had a Future?",
    "state": "held",
    "at": "2026-11-29T04:05:51Z"
+  },
+  {
+   "ch": "military",
+   "title": "How Does a Navy Boat Keep Going After the Water Ends?",
+   "state": "wait",
+   "at": "2026-11-29T22:15:59Z"
   }
  ]
 }
