@@ -1,5 +1,5 @@
 {
- "updated": "30/11/2026 02:05",
+ "updated": "30/11/2026 03:05",
  "youtube": {
   "traidat": {
    "subs": 47,
@@ -25,12 +25,12 @@
   },
   "military": {
    "subs": 27,
-   "views": 33384,
+   "views": 34610,
    "videos": 34,
    "latest": [
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1069,
+     "views": 1088,
      "at": "2026-11-29T03:20:45Z"
     },
     {
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Why Did Only One Engine Pass the Rainhill Trials?",
-     "views": 340,
+     "views": 323,
      "at": "2026-11-29T05:59:52Z"
     },
     {
      "title": "How Does Panama Lift Giant Ships Without Pumps?",
-     "views": 1037,
+     "views": 1032,
      "at": "2026-11-28T07:51:39Z"
     },
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-11-29T19:33:30Z"
  },
  "queue": {
   "military": 4,
