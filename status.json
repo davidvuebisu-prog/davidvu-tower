@@ -1,5 +1,5 @@
 {
- "updated": "29/11/2026 13:07",
+ "updated": "29/11/2026 13:48",
  "youtube": {
   "traidat": {
    "subs": 47,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Chồn đất quay bụng ra nắng để làm gì?",
-     "views": 17,
+     "views": 13,
      "at": "2026-11-29T05:36:53Z"
     },
     {
      "title": "Voi mẹ đã chờ bao lâu cho những bước chân này?",
-     "views": 1143,
+     "views": 1133,
      "at": "2026-11-28T07:52:18Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 560,
+     "views": 666,
      "at": "2026-11-29T03:20:45Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Only One Engine Pass the Rainhill Trials?",
-     "views": 0,
+     "views": 59,
      "at": "2026-11-29T05:59:52Z"
     },
     {
@@ -96,15 +96,15 @@
     "at": "2026-11-29T06:05:02Z"
    }
   ],
-  "renders_ok": 8,
+  "renders_ok": 9,
   "renders_blocked": 0,
   "last_run": "2026-11-29T06:06:45Z"
  },
  "queue": {
   "military": 4,
-  "epochs": 1,
+  "epochs": 2,
   "traidat": 4,
-  "phim": 5
+  "phim": 7
  },
  "inbox": [
   {
