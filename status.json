@@ -1,5 +1,5 @@
 {
- "updated": "30/11/2026 12:11",
+ "updated": "30/11/2026 13:07",
  "youtube": {
   "traidat": {
    "subs": 47,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Hươu cao cổ ngủ đứng để kịp làm gì?",
-     "views": 509,
+     "views": 657,
      "at": "2026-11-30T03:16:10Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Voi mẹ đã chờ bao lâu cho những bước chân này?",
-     "views": 1662,
+     "views": 1665,
      "at": "2026-11-28T07:52:18Z"
     }
    ]
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "How Does a Navy Boat Keep Going After the Water Ends?",
-     "views": 97,
+     "views": 128,
      "at": "2026-11-30T02:47:57Z"
     },
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1175,
+     "views": 1167,
      "at": "2026-11-29T03:20:45Z"
     },
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 30,
-   "views": 46014,
+   "views": 45763,
    "videos": 32,
    "latest": [
     {
@@ -57,7 +57,7 @@
     },
     {
      "title": "Why Did Only One Engine Pass the Rainhill Trials?",
-     "views": 477,
+     "views": 479,
      "at": "2026-11-29T05:59:52Z"
     },
     {
@@ -94,17 +94,25 @@
    {
     "ch": "phim",
     "at": "2026-11-30T05:10:41Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-11-30T05:19:00Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-11-30T05:32:22Z"
    }
   ],
   "renders_ok": 3,
-  "renders_blocked": 2,
-  "last_run": "2026-11-30T05:11:20Z"
+  "renders_blocked": 5,
+  "last_run": "2026-11-30T06:06:42Z"
  },
  "queue": {
   "military": 3,
   "epochs": 3,
   "traidat": 3,
-  "phim": 5
+  "phim": 2
  },
  "inbox": []
 }
