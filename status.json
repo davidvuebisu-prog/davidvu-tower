@@ -1,5 +1,5 @@
 {
- "updated": "02/12/2026 01:05",
+ "updated": "02/12/2026 02:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Does a Spy Plane Need a Sports Car to Land?",
-     "views": 1009,
+     "views": 1018,
      "at": "2026-12-01T03:33:59Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1276,
+     "views": 1266,
      "at": "2026-11-29T03:20:45Z"
     }
    ]
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Firework Makers Struggle to Turn the Sky Blue?",
-     "views": 94,
+     "views": 98,
      "at": "2026-12-01T05:14:48Z"
     },
     {
@@ -81,12 +81,5 @@
   "traidat": 2,
   "phim": 3
  },
- "inbox": [
-  {
-   "ch": "epochs",
-   "title": "Could a Bus Escape as Tower Bridge Opened?",
-   "state": "wait",
-   "at": "2026-11-30T22:19:48Z"
-  }
- ]
+ "inbox": []
 }
