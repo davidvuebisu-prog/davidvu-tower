@@ -1,5 +1,5 @@
 {
- "updated": "02/12/2026 02:05",
+ "updated": "02/12/2026 03:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Bướm vua nếm bằng chân để làm gì?",
-     "views": 751,
+     "views": 746,
      "at": "2026-12-01T03:15:43Z"
     },
     {
@@ -18,14 +18,14 @@
     },
     {
      "title": "Chồn đất quay bụng ra nắng để làm gì?",
-     "views": 1211,
+     "views": 1212,
      "at": "2026-11-29T05:36:53Z"
     }
    ]
   },
   "military": {
    "subs": 31,
-   "views": 35235,
+   "views": 36461,
    "videos": 36,
    "latest": [
     {
@@ -35,19 +35,19 @@
     },
     {
      "title": "How Does a Navy Boat Keep Going After the Water Ends?",
-     "views": 602,
+     "views": 672,
      "at": "2026-11-30T02:47:57Z"
     },
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1266,
+     "views": 1289,
      "at": "2026-11-29T03:20:45Z"
     }
    ]
   },
   "epochs": {
    "subs": 30,
-   "views": 46488,
+   "views": 46403,
    "videos": 33,
    "latest": [
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-01T19:49:53Z"
  },
  "queue": {
   "military": 2,
