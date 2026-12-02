@@ -1,11 +1,16 @@
 {
- "updated": "02/12/2026 08:05",
+ "updated": "02/12/2026 09:05",
  "youtube": {
   "traidat": {
    "subs": 48,
    "views": 63891,
-   "videos": 36,
+   "videos": 37,
    "latest": [
+    {
+     "title": "Công trống giấu đuôi thật ở đâu?",
+     "views": 27,
+     "at": "2026-12-02T01:30:43Z"
+    },
     {
      "title": "Bướm vua nếm bằng chân để làm gì?",
      "views": 746,
@@ -13,13 +18,8 @@
     },
     {
      "title": "Hươu cao cổ ngủ đứng để kịp làm gì?",
-     "views": 1213,
+     "views": 1235,
      "at": "2026-11-30T03:16:10Z"
-    },
-    {
-     "title": "Chồn đất quay bụng ra nắng để làm gì?",
-     "views": 1212,
-     "at": "2026-11-29T05:36:53Z"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "latest": [
     {
      "title": "Why Does a Spy Plane Need a Sports Car to Land?",
-     "views": 1072,
+     "views": 1073,
      "at": "2026-12-01T03:33:59Z"
     },
     {
      "title": "How Does a Navy Boat Keep Going After the Water Ends?",
-     "views": 756,
+     "views": 767,
      "at": "2026-11-30T02:47:57Z"
     },
     {
      "title": "What Gives an Old B-52 a Future?",
-     "views": 1295,
+     "views": 1302,
      "at": "2026-11-29T03:20:45Z"
     }
    ]
@@ -98,12 +98,5 @@
   "traidat": 0,
   "phim": 3
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Công trống giấu đuôi thật ở đâu?",
-   "state": "wait",
-   "at": "2026-12-01T23:16:51Z"
-  }
- ]
+ "inbox": []
 }
