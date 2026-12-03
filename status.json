@@ -1,19 +1,19 @@
 {
- "updated": "03/12/2026 20:05",
+ "updated": "03/12/2026 21:05",
  "youtube": {
   "traidat": {
    "subs": 48,
-   "views": 66394,
+   "views": 65994,
    "videos": 38,
    "latest": [
     {
      "title": "Chung một biển, sao rùa chẳng chung mâm?",
-     "views": 880,
+     "views": 994,
      "at": "2026-12-03T01:19:23Z"
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1538,
+     "views": 1584,
      "at": "2026-12-02T01:30:43Z"
     },
     {
@@ -25,7 +25,7 @@
   },
   "military": {
    "subs": 31,
-   "views": 37679,
+   "views": 38059,
    "videos": 38,
    "latest": [
     {
@@ -35,12 +35,12 @@
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1124,
+     "views": 1131,
      "at": "2026-12-02T06:58:14Z"
     },
     {
      "title": "Why Does a Spy Plane Need a Sports Car to Land?",
-     "views": 1122,
+     "views": 1127,
      "at": "2026-12-01T03:33:59Z"
     }
    ]
@@ -57,7 +57,7 @@
     },
     {
      "title": "Why Did Camels Beat the Wheel for 1,000 Years?",
-     "views": 1004,
+     "views": 1003,
      "at": "2026-12-02T04:48:14Z"
     },
     {
@@ -106,7 +106,7 @@
   ],
   "renders_ok": 5,
   "renders_blocked": 3,
-  "last_run": "2026-12-03T12:09:27Z"
+  "last_run": "2026-12-03T13:51:51Z"
  },
  "queue": {
   "military": 2,
