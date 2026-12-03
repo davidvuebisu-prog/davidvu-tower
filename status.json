@@ -1,5 +1,5 @@
 {
- "updated": "03/12/2026 09:05",
+ "updated": "03/12/2026 10:06",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Chung một biển, sao rùa chẳng chung mâm?",
-     "views": 24,
+     "views": 168,
      "at": "2026-12-03T01:19:23Z"
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1498,
+     "views": 1502,
      "at": "2026-12-02T01:30:43Z"
     },
     {
@@ -24,23 +24,23 @@
    ]
   },
   "military": {
-   "subs": 31,
+   "subs": 32,
    "views": 37679,
    "videos": 38,
    "latest": [
     {
      "title": "How Does an F-35B Stop in Mid-Air?",
-     "views": 180,
+     "views": 254,
      "at": "2026-12-03T01:19:00Z"
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1054,
+     "views": 1055,
      "at": "2026-12-02T06:58:14Z"
     },
     {
      "title": "Why Does a Spy Plane Need a Sports Car to Land?",
-     "views": 1117,
+     "views": 1118,
      "at": "2026-12-01T03:33:59Z"
     }
    ]
@@ -86,13 +86,13 @@
   ],
   "renders_ok": 2,
   "renders_blocked": 1,
-  "last_run": "2026-12-03T01:01:43Z"
+  "last_run": "2026-12-03T03:05:49Z"
  },
  "queue": {
   "military": 0,
   "epochs": 0,
   "traidat": 2,
-  "phim": 0
+  "phim": 2
  },
  "inbox": []
 }
