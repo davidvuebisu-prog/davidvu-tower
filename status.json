@@ -1,5 +1,5 @@
 {
- "updated": "03/12/2026 23:05",
+ "updated": "04/12/2026 00:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -70,43 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "military",
-    "at": "2026-12-02T22:08:40Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-02T22:17:29Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-03T01:01:51Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-03T03:53:37Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-03T04:26:48Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-03T04:58:37Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-03T05:10:49Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-03T12:09:33Z"
-   }
-  ],
-  "renders_ok": 5,
-  "renders_blocked": 3,
-  "last_run": "2026-12-03T13:51:51Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 2,
