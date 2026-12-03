@@ -1,5 +1,5 @@
 {
- "updated": "03/12/2026 12:11",
+ "updated": "03/12/2026 13:07",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -13,7 +13,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1504,
+     "views": 1516,
      "at": "2026-12-02T01:30:43Z"
     },
     {
@@ -24,18 +24,18 @@
    ]
   },
   "military": {
-   "subs": 32,
+   "subs": 31,
    "views": 37679,
    "videos": 38,
    "latest": [
     {
      "title": "How Does an F-35B Stop in Mid-Air?",
-     "views": 501,
+     "views": 563,
      "at": "2026-12-03T01:19:00Z"
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1078,
+     "views": 1080,
      "at": "2026-12-02T06:58:14Z"
     },
     {
@@ -100,15 +100,15 @@
     "at": "2026-12-03T05:10:49Z"
    }
   ],
-  "renders_ok": 3,
+  "renders_ok": 4,
   "renders_blocked": 3,
-  "last_run": "2026-12-03T05:11:16Z"
+  "last_run": "2026-12-03T06:06:47Z"
  },
  "queue": {
   "military": 2,
-  "epochs": 1,
+  "epochs": 0,
   "traidat": 2,
-  "phim": 5
+  "phim": 4
  },
  "inbox": []
 }
