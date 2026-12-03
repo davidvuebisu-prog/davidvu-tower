@@ -1,5 +1,5 @@
 {
- "updated": "03/12/2026 07:05",
+ "updated": "03/12/2026 08:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1479,
+     "views": 1491,
      "at": "2026-12-02T01:30:43Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1035,
+     "views": 1055,
      "at": "2026-12-02T06:58:14Z"
     },
     {
      "title": "Why Does a Spy Plane Need a Sports Car to Land?",
-     "views": 1117,
+     "views": 1118,
      "at": "2026-12-01T03:33:59Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
-     "views": 978,
+     "views": 981,
      "at": "2026-12-02T06:59:19Z"
     },
     {
@@ -78,16 +78,20 @@
    {
     "ch": "military",
     "at": "2026-12-02T22:17:29Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-03T01:01:51Z"
    }
   ],
   "renders_ok": 1,
   "renders_blocked": 1,
-  "last_run": "2026-12-02T22:17:21Z"
+  "last_run": "2026-12-03T01:01:43Z"
  },
  "queue": {
   "military": 0,
   "epochs": 0,
-  "traidat": 3,
+  "traidat": 2,
   "phim": 0
  },
  "inbox": [
