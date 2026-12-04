@@ -1,8 +1,8 @@
 {
- "updated": "04/12/2026 13:07",
+ "updated": "04/12/2026 14:05",
  "youtube": {
   "traidat": {
-   "subs": 50,
+   "subs": 49,
    "views": 67541,
    "videos": 39,
    "latest": [
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1701,
+     "views": 1713,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 140,
+     "views": 162,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1145,
+     "views": 1143,
      "at": "2026-12-02T06:58:14Z"
     }
    ]
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 543,
+     "views": 658,
      "at": "2026-12-04T04:17:22Z"
     },
     {
@@ -124,9 +124,9 @@
     "at": "2026-12-04T06:01:45Z"
    }
   ],
-  "renders_ok": 9,
-  "renders_blocked": 4,
-  "last_run": "2026-12-04T06:06:45Z"
+  "renders_ok": 10,
+  "renders_blocked": 5,
+  "last_run": "2026-12-04T06:54:39Z"
  },
  "queue": {
   "military": 3,
