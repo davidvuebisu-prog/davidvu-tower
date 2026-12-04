@@ -1,5 +1,5 @@
 {
- "updated": "05/12/2026 05:06",
+ "updated": "05/12/2026 06:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1048,
+     "views": 1051,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1987,
+     "views": 2023,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 659,
+     "views": 784,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -70,14 +70,31 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
+  "wrote": [
+   {
+    "ch": "military",
+    "at": "2026-12-04T22:07:57Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-04T22:09:50Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-04T22:18:04Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-04T22:28:47Z"
+   }
+  ],
   "renders_ok": 0,
-  "renders_blocked": 0,
-  "last_run": "2026-12-04T22:05:55Z"
+  "renders_blocked": 4,
+  "last_run": "2026-12-04T22:28:38Z"
  },
  "queue": {
-  "military": 3,
-  "epochs": 1,
+  "military": 0,
+  "epochs": 0,
   "traidat": 2,
   "phim": 2
  },
