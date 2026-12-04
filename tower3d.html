@@ -65,7 +65,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 <div class="band">
   <div class="top"><h1>DavidVu Tower</h1><span id="clock"></span></div>
   <p class="sub">Mô hình 3D: kéo để xoay, chụm hai ngón (hoặc lăn chuột) để phóng to, bấm vào một tầng để bay vào. Số liệu cập nhật: <b id="upd">—</b>. <a href="2d.html">Xem bản 2D</a></p>
-  <div id="stage"><div class="cine top"></div><div class="cine bot"></div><div class="cap" id="cap"></div><div class="places" id="places" hidden></div><div class="ctl"><button type="button" id="home">Toàn tòa nhà</button><button type="button" id="spin">🎬 Tour tự động: bật</button><button type="button" id="goto">📍 Đi tới</button></div><span class="hint" id="hint">Kéo để xoay · bấm vào tầng</span></div>
+  <div id="stage"><div class="cine top"></div><div class="cine bot"></div><div class="cap" id="cap"></div><div class="places" id="places" hidden></div><div class="ctl"><button type="button" id="home">Toàn tòa nhà</button><button type="button" id="spin">🎬 Tour tự động: bật</button><button type="button" id="goto">📍 Đi tới</button><button type="button" id="music">🎵 Nhạc nền: bật</button></div><span class="hint" id="hint">Kéo để xoay · bấm vào tầng</span></div>
   <div class="tabs" id="tabs" role="group" aria-label="Chọn tầng"></div>
   <div id="panel"></div>
 </div>
@@ -643,6 +643,77 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   renderer.render(scene,cam);labels.render(scene,cam);requestAnimationFrame(loop)}
 tabsHtml();route();requestAnimationFrame(loop);live();setInterval(live,15*60*1000);
 }
+</script>
+
+<script>
+/* 04/12/2026 Mon: nhac nen tu tao bang Web Audio (khong dung file nhac co ban quyen, 0 dong).
+   Lo-fi jazz nhe: hop am Rhodes + bass tram + not piano ngau hung + tieng choi nhe; ban dem cham va diu hon. */
+(function(){
+ const btn=document.getElementById('music'); if(!btn) return;
+ let ac=null, master=null, on=false, timer=null, step=0, wantOn=true;
+ try{ if(localStorage.getItem('dvt_music')==='off') wantOn=false }catch(e){}
+ const label=()=>{btn.textContent=on?'🎵 Nhạc nền: bật':'🔇 Nhạc nền: tắt'};
+ if(!wantOn) label(); else btn.textContent='🎵 Bấm để bật nhạc';
+ const mtof=m=>440*Math.pow(2,(m-69)/12);
+ const prog=[[48,52,55,59,62],[45,48,52,55,59],[41,45,48,52,55],[43,47,50,53,57]]; // Cmaj9 Am9 Fmaj9 G13
+ const scale=[60,62,64,67,69,72,74,76,79];
+ function night(){const h=new Date(Date.now()+7*3600e3).getUTCHours();return h>=18||h<6}
+ function build(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain(); master.gain.value=0;
+  const comp=ac.createDynamicsCompressor(); comp.threshold.value=-24; comp.ratio.value=3;
+  const rev=ac.createConvolver(); const len=ac.sampleRate*2.8, ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  rev.buffer=ir; const wet=ac.createGain(); wet.gain.value=0.32;
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=4200;
+  master.connect(lp); lp.connect(comp); lp.connect(rev); rev.connect(wet); wet.connect(comp); comp.connect(ac.destination);
+ }
+ function rhodes(m,t,dur,v){
+  const o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain();
+  o.type='sine'; o2.type='triangle'; o.frequency.value=mtof(m); o2.frequency.value=mtof(m)*2.001;
+  const g2=ac.createGain(); g2.gain.value=0.18;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.02); g.gain.exponentialRampToValueAtTime(v*0.35,t+0.6); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o2.start(t); o.stop(t+dur+0.1); o2.stop(t+dur+0.1);
+ }
+ function bass(m,t,dur){
+  const o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=mtof(m-12);
+  o.connect(g); g.connect(master); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.22,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o.stop(t+dur+0.1);
+ }
+ function brush(t,v){
+  const n=ac.sampleRate*0.12, b=ac.createBuffer(1,n,ac.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const src=ac.createBufferSource(); src.buffer=b; const hp=ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=6000;
+  const g=ac.createGain(); g.gain.value=v; src.connect(hp); hp.connect(g); g.connect(master); src.start(t);
+ }
+ function tick(){
+  const bpm=night()?62:72, beat=60/bpm, t0=ac.currentTime+0.05;
+  const ch=prog[Math.floor(step/4)%prog.length], b=step%4;
+  if(b===0){ ch.forEach((m,i)=>rhodes(m,t0+i*0.03,beat*4.2,0.05)); bass(ch[0],t0,beat*2.2) }
+  if(b===2) bass(ch[0]+7,t0,beat*1.6);
+  if(!night()||b%2===0) brush(t0+beat*0.5,0.025);
+  if(Math.random()<(night()?0.35:0.55)){const m=scale[Math.floor(Math.random()*scale.length)]; rhodes(m,t0+beat*(Math.random()<0.5?0:0.5),beat*1.8,0.045)}
+  step++; timer=setTimeout(tick,beat*1000);
+ }
+ function start(){
+  if(!ac) build(); if(ac.state==='suspended') ac.resume();
+  if(on) return; on=true; master.gain.cancelScheduledValues(ac.currentTime);
+  master.gain.setValueAtTime(master.gain.value,ac.currentTime); master.gain.linearRampToValueAtTime(0.9,ac.currentTime+2.5);
+  if(!timer) tick(); label();
+ }
+ function stop(){
+  if(!on) return; on=false; label();
+  master.gain.cancelScheduledValues(ac.currentTime); master.gain.setValueAtTime(master.gain.value,ac.currentTime);
+  master.gain.linearRampToValueAtTime(0,ac.currentTime+1.2);
+  setTimeout(()=>{if(!on){clearTimeout(timer);timer=null}},1300);
+ }
+ btn.addEventListener('click',e=>{e.stopPropagation(); if(on){stop();try{localStorage.setItem('dvt_music','off')}catch(_){}}else{start();try{localStorage.setItem('dvt_music','on')}catch(_){}}});
+ // trinh duyet chi cho phat tieng sau lan cham dau tien
+ const first=e=>{document.removeEventListener('pointerdown',first,true); if(e&&e.target&&btn.contains(e.target)) return; if(wantOn&&!on) start()};
+ document.addEventListener('pointerdown',first,true);
+ document.addEventListener('visibilitychange',()=>{if(!ac)return; if(document.hidden) ac.suspend(); else if(on) ac.resume()});
+})();
 </script>
 </body>
 </html>

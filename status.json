@@ -1,14 +1,14 @@
 {
- "updated": "04/12/2026 11:06",
+ "updated": "04/12/2026 12:12",
  "youtube": {
   "traidat": {
-   "subs": 48,
+   "subs": 50,
    "views": 67541,
    "videos": 39,
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 24,
+     "views": 753,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 90,
+     "views": 110,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1142,
+     "views": 1145,
      "at": "2026-12-02T06:58:14Z"
     }
    ]
@@ -48,8 +48,13 @@
   "epochs": {
    "subs": 31,
    "views": 48556,
-   "videos": 35,
+   "videos": 36,
    "latest": [
+    {
+     "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
+     "views": 301,
+     "at": "2026-12-04T04:17:22Z"
+    },
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
      "views": 995,
@@ -59,11 +64,6 @@
      "title": "Why Did Camels Beat the Wheel for 1,000 Years?",
      "views": 1006,
      "at": "2026-12-02T04:48:14Z"
-    },
-    {
-     "title": "Why Did Firework Makers Struggle to Turn the Sky Blue?",
-     "views": 133,
-     "at": "2026-12-01T05:14:48Z"
     }
    ]
   }
@@ -102,17 +102,25 @@
    {
     "ch": "epochs",
     "at": "2026-12-04T03:55:26Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-04T05:03:00Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-04T05:10:23Z"
    }
   ],
   "renders_ok": 7,
   "renders_blocked": 3,
-  "last_run": "2026-12-04T04:05:52Z"
+  "last_run": "2026-12-04T05:11:47Z"
  },
  "queue": {
   "military": 3,
   "epochs": 1,
   "traidat": 2,
-  "phim": 3
+  "phim": 4
  },
  "inbox": [
   {
@@ -120,12 +128,6 @@
    "title": "What Interrupted This Icebreaker’s Fiftieth Year?",
    "state": "held",
    "at": "2026-12-03T22:14:40Z"
-  },
-  {
-   "ch": "epochs",
-   "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-   "state": "wait",
-   "at": "2026-12-04T04:02:42Z"
   }
  ]
 }
