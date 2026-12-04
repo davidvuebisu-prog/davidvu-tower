@@ -1,14 +1,14 @@
 {
- "updated": "05/12/2026 02:05",
+ "updated": "05/12/2026 03:05",
  "youtube": {
   "traidat": {
    "subs": 48,
-   "views": 67541,
+   "views": 68792,
    "videos": 39,
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1026,
+     "views": 1048,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1985,
+     "views": 1987,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 31,
-   "views": 48556,
+   "views": 49611,
    "videos": 37,
    "latest": [
     {
@@ -57,12 +57,12 @@
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1052,
+     "views": 1048,
      "at": "2026-12-04T04:17:22Z"
     },
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
-     "views": 998,
+     "views": 999,
      "at": "2026-12-02T06:59:19Z"
     }
    ]
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-04T19:54:21Z"
  },
  "queue": {
   "military": 3,
