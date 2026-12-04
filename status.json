@@ -1,5 +1,5 @@
 {
- "updated": "04/12/2026 23:05",
+ "updated": "05/12/2026 00:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1028,
+     "views": 1001,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1892,
+     "views": 1860,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 510,
+     "views": 555,
      "at": "2026-12-04T03:09:47Z"
     },
     {
      "title": "How Does an F-35B Stop in Mid-Air?",
-     "views": 1012,
+     "views": 1013,
      "at": "2026-12-03T01:19:00Z"
     },
     {
@@ -47,17 +47,17 @@
   },
   "epochs": {
    "subs": 31,
-   "views": 48556,
+   "views": 49611,
    "videos": 37,
    "latest": [
     {
      "title": "How Much of Napoleon’s Legend Was Made Up?",
-     "views": 1,
+     "views": 2,
      "at": "2026-12-04T10:37:29Z"
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1050,
+     "views": 1047,
      "at": "2026-12-04T04:17:22Z"
     },
     {
@@ -70,75 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "military",
-    "at": "2026-12-03T22:08:19Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T02:34:47Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T02:47:34Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-04T02:57:44Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-04T03:07:50Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T03:21:53Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T03:36:51Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T03:55:26Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T05:03:00Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T05:10:23Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T05:34:25Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T05:55:53Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T06:01:45Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-04T07:51:10Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T09:51:20Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-04T12:09:37Z"
-   }
-  ],
-  "renders_ok": 16,
-  "renders_blocked": 8,
-  "last_run": "2026-12-04T12:09:31Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 3,
