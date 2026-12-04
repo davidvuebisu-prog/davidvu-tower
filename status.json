@@ -1,5 +1,5 @@
 {
- "updated": "04/12/2026 14:05",
+ "updated": "04/12/2026 15:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1713,
+     "views": 1701,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 162,
+     "views": 180,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "Who Else Flies Inside the B-1B Bomber?",
-     "views": 1143,
+     "views": 1145,
      "at": "2026-12-02T06:58:14Z"
     }
    ]
@@ -122,11 +122,15 @@
    {
     "ch": "epochs",
     "at": "2026-12-04T06:01:45Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-04T07:51:10Z"
    }
   ],
   "renders_ok": 10,
-  "renders_blocked": 5,
-  "last_run": "2026-12-04T06:54:39Z"
+  "renders_blocked": 6,
+  "last_run": "2026-12-04T07:51:05Z"
  },
  "queue": {
   "military": 3,
