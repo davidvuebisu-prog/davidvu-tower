@@ -1,8 +1,8 @@
 {
- "updated": "04/12/2026 15:05",
+ "updated": "04/12/2026 16:05",
  "youtube": {
   "traidat": {
-   "subs": 49,
+   "subs": 48,
    "views": 67541,
    "videos": 39,
    "latest": [
@@ -13,12 +13,12 @@
     },
     {
      "title": "Chung một biển, sao rùa chẳng chung mâm?",
-     "views": 884,
+     "views": 986,
      "at": "2026-12-03T01:19:23Z"
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1701,
+     "views": 1713,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 180,
+     "views": 243,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -129,8 +129,8 @@
    }
   ],
   "renders_ok": 10,
-  "renders_blocked": 6,
-  "last_run": "2026-12-04T07:51:05Z"
+  "renders_blocked": 7,
+  "last_run": "2026-12-04T08:33:28Z"
  },
  "queue": {
   "military": 3,
