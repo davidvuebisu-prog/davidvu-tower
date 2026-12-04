@@ -1,5 +1,5 @@
 {
- "updated": "04/12/2026 12:12",
+ "updated": "04/12/2026 13:07",
  "youtube": {
   "traidat": {
    "subs": 50,
@@ -25,17 +25,17 @@
   },
   "military": {
    "subs": 31,
-   "views": 39183,
+   "views": 39211,
    "videos": 39,
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 110,
+     "views": 140,
      "at": "2026-12-04T03:09:47Z"
     },
     {
      "title": "How Does an F-35B Stop in Mid-Air?",
-     "views": 1001,
+     "views": 1006,
      "at": "2026-12-03T01:19:00Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 301,
+     "views": 543,
      "at": "2026-12-04T04:17:22Z"
     },
     {
@@ -110,17 +110,29 @@
    {
     "ch": "phim",
     "at": "2026-12-04T05:10:23Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-04T05:34:25Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-04T05:55:53Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-04T06:01:45Z"
    }
   ],
-  "renders_ok": 7,
-  "renders_blocked": 3,
-  "last_run": "2026-12-04T05:11:47Z"
+  "renders_ok": 9,
+  "renders_blocked": 4,
+  "last_run": "2026-12-04T06:06:45Z"
  },
  "queue": {
   "military": 3,
   "epochs": 1,
   "traidat": 2,
-  "phim": 4
+  "phim": 3
  },
  "inbox": [
   {
