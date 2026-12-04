@@ -1,5 +1,5 @@
 {
- "updated": "04/12/2026 19:06",
+ "updated": "04/12/2026 20:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 967,
+     "views": 1005,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1812,
+     "views": 1828,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 354,
+     "views": 369,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -57,12 +57,12 @@
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1049,
+     "views": 1050,
      "at": "2026-12-04T04:17:22Z"
     },
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
-     "views": 995,
+     "views": 997,
      "at": "2026-12-02T06:59:19Z"
     }
    ]
@@ -130,17 +130,21 @@
    {
     "ch": "phim",
     "at": "2026-12-04T09:51:20Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-04T12:09:37Z"
    }
   ],
-  "renders_ok": 15,
+  "renders_ok": 16,
   "renders_blocked": 8,
-  "last_run": "2026-12-04T12:05:53Z"
+  "last_run": "2026-12-04T12:09:31Z"
  },
  "queue": {
   "military": 3,
   "epochs": 1,
   "traidat": 2,
-  "phim": 3
+  "phim": 2
  },
  "inbox": [
   {
