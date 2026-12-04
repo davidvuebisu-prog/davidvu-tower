@@ -1,5 +1,5 @@
 {
- "updated": "05/12/2026 01:05",
+ "updated": "05/12/2026 02:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1028,
+     "views": 1026,
      "at": "2026-12-04T03:15:05Z"
     },
     {
@@ -18,19 +18,19 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 1892,
+     "views": 1985,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
   },
   "military": {
    "subs": 31,
-   "views": 39211,
+   "views": 39592,
    "videos": 39,
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 585,
+     "views": 611,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -57,12 +57,12 @@
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1047,
+     "views": 1052,
      "at": "2026-12-04T04:17:22Z"
     },
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
-     "views": 999,
+     "views": 998,
      "at": "2026-12-02T06:59:19Z"
     }
    ]
@@ -81,12 +81,5 @@
   "traidat": 2,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "military",
-   "title": "What Interrupted This Icebreaker’s Fiftieth Year?",
-   "state": "held",
-   "at": "2026-12-03T22:14:40Z"
-  }
- ]
+ "inbox": []
 }
