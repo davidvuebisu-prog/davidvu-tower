@@ -1,5 +1,5 @@
 {
- "updated": "06/12/2026 02:05",
+ "updated": "06/12/2026 03:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -18,7 +18,7 @@
     },
     {
      "title": "Chung một biển, sao rùa chẳng chung mâm?",
-     "views": 1018,
+     "views": 1016,
      "at": "2026-12-03T01:19:23Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Are Crews Still Getting New Hercules?",
-     "views": 716,
+     "views": 849,
      "at": "2026-12-05T13:07:10Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "How Does an F-35B Stop in Mid-Air?",
-     "views": 1035,
+     "views": 1036,
      "at": "2026-12-03T01:19:00Z"
     }
    ]
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Did Napoleon Really Cross the Alps on This Horse?",
-     "views": 399,
+     "views": 593,
      "at": "2026-12-05T12:57:16Z"
     },
     {
@@ -62,7 +62,7 @@
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1079,
+     "views": 1080,
      "at": "2026-12-04T04:17:22Z"
     }
    ]
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-05T19:30:57Z"
  },
  "queue": {
   "military": 2,
