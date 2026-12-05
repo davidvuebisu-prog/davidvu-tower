@@ -1,9 +1,9 @@
 {
- "updated": "05/12/2026 10:06",
+ "updated": "05/12/2026 11:06",
  "youtube": {
   "traidat": {
    "subs": 48,
-   "views": 68792,
+   "views": 69059,
    "videos": 39,
    "latest": [
     {
@@ -18,19 +18,19 @@
     },
     {
      "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 2033,
+     "views": 2070,
      "at": "2026-12-02T01:30:43Z"
     }
    ]
   },
   "military": {
    "subs": 31,
-   "views": 39592,
+   "views": 40042,
    "videos": 39,
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 823,
+     "views": 958,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -86,17 +86,32 @@
    {
     "ch": "military",
     "at": "2026-12-04T22:28:47Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-05T03:07:33Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-05T03:18:44Z"
    }
   ],
-  "renders_ok": 0,
-  "renders_blocked": 4,
-  "last_run": "2026-12-05T03:05:49Z"
+  "renders_ok": 1,
+  "renders_blocked": 5,
+  "last_run": "2026-12-05T04:05:51Z"
  },
  "queue": {
   "military": 0,
   "epochs": 0,
-  "traidat": 2,
+  "traidat": 0,
   "phim": 2
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "traidat",
+   "title": "Hồng hạc phải lộn đầu mới ăn được sao?",
+   "state": "wait",
+   "at": "2026-12-05T03:27:26Z"
+  }
+ ]
 }
