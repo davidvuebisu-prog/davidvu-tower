@@ -1,25 +1,25 @@
 {
- "updated": "05/12/2026 11:06",
+ "updated": "05/12/2026 12:10",
  "youtube": {
   "traidat": {
    "subs": 48,
    "views": 69059,
-   "videos": 39,
+   "videos": 40,
    "latest": [
     {
+     "title": "Hồng hạc phải lộn đầu mới ăn được sao?",
+     "views": 24,
+     "at": "2026-12-05T04:24:11Z"
+    },
+    {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1051,
+     "views": 1060,
      "at": "2026-12-04T03:15:05Z"
     },
     {
      "title": "Chung một biển, sao rùa chẳng chung mâm?",
      "views": 1011,
      "at": "2026-12-03T01:19:23Z"
-    },
-    {
-     "title": "Công trống giấu đuôi thật ở đâu?",
-     "views": 2070,
-     "at": "2026-12-02T01:30:43Z"
     }
    ]
   },
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 958,
+     "views": 955,
      "at": "2026-12-04T03:09:47Z"
     },
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 31,
-   "views": 49611,
+   "views": 49642,
    "videos": 37,
    "latest": [
     {
@@ -57,12 +57,12 @@
     },
     {
      "title": "Why Did a Moon Rocket Take Nearly 12 Hours to Go 4 Miles?",
-     "views": 1067,
+     "views": 1070,
      "at": "2026-12-04T04:17:22Z"
     },
     {
      "title": "Why Was the Space Shuttle's Fuel Tank Orange?",
-     "views": 1001,
+     "views": 1004,
      "at": "2026-12-02T06:59:19Z"
     }
    ]
@@ -94,11 +94,15 @@
    {
     "ch": "traidat",
     "at": "2026-12-05T03:18:44Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-05T05:09:35Z"
    }
   ],
   "renders_ok": 1,
   "renders_blocked": 5,
-  "last_run": "2026-12-05T04:05:51Z"
+  "last_run": "2026-12-05T05:09:46Z"
  },
  "queue": {
   "military": 0,
@@ -106,12 +110,5 @@
   "traidat": 0,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Hồng hạc phải lộn đầu mới ăn được sao?",
-   "state": "wait",
-   "at": "2026-12-05T03:27:26Z"
-  }
- ]
+ "inbox": []
 }
