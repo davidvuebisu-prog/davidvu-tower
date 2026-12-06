@@ -1,5 +1,5 @@
 {
- "updated": "07/12/2026 02:05",
+ "updated": "07/12/2026 03:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -18,7 +18,7 @@
     },
     {
      "title": "Nhím con có gai, sao mẹ sinh không bị đâm?",
-     "views": 1101,
+     "views": 1115,
      "at": "2026-12-04T03:15:05Z"
     }
    ]
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "How Do the Blue Angels Fly 18 Inches Apart?",
-     "views": 1193,
+     "views": 1194,
      "at": "2026-12-06T03:32:39Z"
     },
     {
      "title": "Why Are Crews Still Getting New Hercules?",
-     "views": 969,
+     "views": 968,
      "at": "2026-12-05T13:07:10Z"
     },
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-06T19:29:53Z"
  },
  "queue": {
   "military": 1,
