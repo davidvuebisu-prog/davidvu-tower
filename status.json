@@ -1,5 +1,5 @@
 {
- "updated": "06/12/2026 20:05",
+ "updated": "06/12/2026 21:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -35,7 +35,7 @@
     },
     {
      "title": "Why Are Crews Still Getting New Hercules?",
-     "views": 967,
+     "views": 968,
      "at": "2026-12-05T13:07:10Z"
     },
     {
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Did Napoleon Really Snatch the Crown From the Pope?",
-     "views": 910,
+     "views": 912,
      "at": "2026-12-06T03:33:15Z"
     },
     {
      "title": "Did Napoleon Really Cross the Alps on This Horse?",
-     "views": 615,
+     "views": 619,
      "at": "2026-12-05T12:57:16Z"
     },
     {
@@ -86,7 +86,7 @@
   ],
   "renders_ok": 3,
   "renders_blocked": 0,
-  "last_run": "2026-12-06T12:40:33Z"
+  "last_run": "2026-12-06T13:46:38Z"
  },
  "queue": {
   "military": 1,
