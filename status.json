@@ -1,5 +1,5 @@
 {
- "updated": "07/12/2026 08:05",
+ "updated": "07/12/2026 09:05",
  "youtube": {
   "traidat": {
    "subs": 48,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Vì sao bướm công mang những “con mắt” giả?",
-     "views": 768,
+     "views": 770,
      "at": "2026-12-06T03:33:30Z"
     },
     {
@@ -26,22 +26,22 @@
   "military": {
    "subs": 31,
    "views": 42366,
-   "videos": 41,
+   "videos": 42,
    "latest": [
     {
+     "title": "What Name Did the Thunderbirds Leave Behind?",
+     "views": 299,
+     "at": "2026-12-07T01:16:19Z"
+    },
+    {
      "title": "How Do the Blue Angels Fly 18 Inches Apart?",
-     "views": 1239,
+     "views": 1244,
      "at": "2026-12-06T03:32:39Z"
     },
     {
      "title": "Why Are Crews Still Getting New Hercules?",
      "views": 969,
      "at": "2026-12-05T13:07:10Z"
-    },
-    {
-     "title": "How Did a 50-Year-Old Icebreaker Free a Cruise Ship?",
-     "views": 976,
-     "at": "2026-12-04T03:09:47Z"
     }
    ]
   },
@@ -57,7 +57,7 @@
     },
     {
      "title": "Did Napoleon Really Cross the Alps on This Horse?",
-     "views": 630,
+     "views": 631,
      "at": "2026-12-05T12:57:16Z"
     },
     {
@@ -86,12 +86,5 @@
   "traidat": 1,
   "phim": 0
  },
- "inbox": [
-  {
-   "ch": "military",
-   "title": "What Name Did the Thunderbirds Leave Behind?",
-   "state": "wait",
-   "at": "2026-12-06T22:13:03Z"
-  }
- ]
+ "inbox": []
 }
