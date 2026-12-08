@@ -1,5 +1,5 @@
 {
- "updated": "08/12/2026 23:05",
+ "updated": "09/12/2026 00:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Was an Empty MQ-9 Searching Above Trapped Campers?",
-     "views": 995,
+     "views": 1013,
      "at": "2026-12-08T04:27:41Z"
     },
     {
@@ -70,31 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "military",
-    "at": "2026-12-07T22:08:48Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-07T22:10:48Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-08T03:08:21Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-08T05:31:17Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-08T05:34:20Z"
-   }
-  ],
-  "renders_ok": 9,
+  "wrote": [],
+  "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": "2026-12-08T15:44:42Z"
+  "last_run": null
  },
  "queue": {
   "military": 1,
