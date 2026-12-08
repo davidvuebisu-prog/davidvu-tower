@@ -1,5 +1,5 @@
 {
- "updated": "08/12/2026 22:05",
+ "updated": "08/12/2026 23:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 886,
+     "views": 908,
      "at": "2026-12-08T04:56:11Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Why Was an Empty MQ-9 Searching Above Trapped Campers?",
-     "views": 919,
+     "views": 995,
      "at": "2026-12-08T04:27:41Z"
     },
     {
      "title": "What Name Did the Thunderbirds Leave Behind?",
-     "views": 1260,
+     "views": 1261,
      "at": "2026-12-07T01:16:19Z"
     },
     {
@@ -72,6 +72,14 @@
  "robot": {
   "wrote": [
    {
+    "ch": "military",
+    "at": "2026-12-07T22:08:48Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-07T22:10:48Z"
+   },
+   {
     "ch": "traidat",
     "at": "2026-12-08T03:08:21Z"
    },
@@ -86,7 +94,7 @@
   ],
   "renders_ok": 9,
   "renders_blocked": 0,
-  "last_run": "2026-12-08T14:56:42Z"
+  "last_run": "2026-12-08T15:44:42Z"
  },
  "queue": {
   "military": 1,
