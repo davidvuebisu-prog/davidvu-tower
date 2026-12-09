@@ -1,14 +1,14 @@
 {
- "updated": "09/12/2026 11:06",
+ "updated": "09/12/2026 12:11",
  "youtube": {
   "traidat": {
    "subs": 49,
-   "views": 73620,
+   "views": 73703,
    "videos": 44,
    "latest": [
     {
      "title": "Chim ruồi bay lùi, rồi nghỉ kiểu gì?",
-     "views": 4,
+     "views": 368,
      "at": "2026-12-09T03:20:22Z"
     },
     {
@@ -25,7 +25,7 @@
   },
   "military": {
    "subs": 31,
-   "views": 44611,
+   "views": 45003,
    "videos": 43,
    "latest": [
     {
@@ -40,29 +40,29 @@
     },
     {
      "title": "How Do the Blue Angels Fly 18 Inches Apart?",
-     "views": 1315,
+     "views": 1323,
      "at": "2026-12-06T03:32:39Z"
     }
    ]
   },
   "epochs": {
    "subs": 34,
-   "views": 51708,
+   "views": 51722,
    "videos": 41,
    "latest": [
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 232,
+     "views": 345,
      "at": "2026-12-09T03:21:18Z"
     },
     {
      "title": "Who Photographed the Wrights’ First Flight?",
-     "views": 417,
+     "views": 418,
      "at": "2026-12-08T04:55:39Z"
     },
     {
      "title": "Did Napoleon Really Snatch the Crown From the Pope?",
-     "views": 929,
+     "views": 930,
      "at": "2026-12-06T03:33:15Z"
     }
    ]
@@ -98,17 +98,41 @@
    {
     "ch": "military",
     "at": "2026-12-09T03:58:59Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-09T04:12:07Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-09T04:21:13Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T04:57:48Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T05:02:14Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-09T05:06:28Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T05:10:34Z"
    }
   ],
-  "renders_ok": 3,
-  "renders_blocked": 2,
-  "last_run": "2026-12-09T04:05:51Z"
+  "renders_ok": 6,
+  "renders_blocked": 4,
+  "last_run": "2026-12-09T05:10:51Z"
  },
  "queue": {
-  "military": 2,
+  "military": 1,
   "epochs": 0,
   "traidat": 2,
-  "phim": 0
+  "phim": 2
  },
  "inbox": []
 }
