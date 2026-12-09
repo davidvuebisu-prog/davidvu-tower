@@ -1,5 +1,5 @@
 {
- "updated": "10/12/2026 05:06",
+ "updated": "10/12/2026 06:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -13,7 +13,7 @@
     },
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 1072,
+     "views": 1076,
      "at": "2026-12-08T04:56:11Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "How Do the Blue Angels Fly 18 Inches Apart?",
-     "views": 1335,
+     "views": 1341,
      "at": "2026-12-06T03:32:39Z"
     }
    ]
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 1053,
+     "views": 1058,
      "at": "2026-12-09T03:21:18Z"
     },
     {
      "title": "Who Photographed the Wrights’ First Flight?",
-     "views": 451,
+     "views": 453,
      "at": "2026-12-08T04:55:39Z"
     },
     {
@@ -74,14 +74,22 @@
    {
     "ch": "traidat",
     "at": "2026-12-09T18:11:18Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-09T22:08:30Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-09T22:18:42Z"
    }
   ],
   "renders_ok": 1,
-  "renders_blocked": 0,
-  "last_run": "2026-12-09T22:05:50Z"
+  "renders_blocked": 2,
+  "last_run": "2026-12-09T22:26:06Z"
  },
  "queue": {
-  "military": 2,
+  "military": 0,
   "epochs": 0,
   "traidat": 1,
   "phim": 0
