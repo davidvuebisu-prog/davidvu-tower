@@ -1,5 +1,5 @@
 {
- "updated": "09/12/2026 12:11",
+ "updated": "09/12/2026 13:14",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Chim ruồi bay lùi, rồi nghỉ kiểu gì?",
-     "views": 368,
+     "views": 650,
      "at": "2026-12-09T03:20:22Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Why Was an Empty MQ-9 Searching Above Trapped Campers?",
-     "views": 1138,
+     "views": 1140,
      "at": "2026-12-08T04:27:41Z"
     },
     {
      "title": "What Name Did the Thunderbirds Leave Behind?",
-     "views": 1262,
+     "views": 1264,
      "at": "2026-12-07T01:16:19Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 345,
+     "views": 593,
      "at": "2026-12-09T03:21:18Z"
     },
     {
@@ -122,17 +122,25 @@
    {
     "ch": "phim",
     "at": "2026-12-09T05:10:34Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T06:08:22Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-09T06:12:29Z"
    }
   ],
-  "renders_ok": 6,
-  "renders_blocked": 4,
-  "last_run": "2026-12-09T05:10:51Z"
+  "renders_ok": 8,
+  "renders_blocked": 6,
+  "last_run": "2026-12-09T06:13:50Z"
  },
  "queue": {
   "military": 1,
-  "epochs": 0,
+  "epochs": 1,
   "traidat": 2,
-  "phim": 2
+  "phim": 1
  },
  "inbox": []
 }
