@@ -1,5 +1,5 @@
 {
- "updated": "10/12/2026 00:05",
+ "updated": "10/12/2026 01:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Chim ruồi bay lùi, rồi nghỉ kiểu gì?",
-     "views": 977,
+     "views": 976,
      "at": "2026-12-09T03:20:22Z"
     },
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 1067,
+     "views": 1070,
      "at": "2026-12-08T04:56:11Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Was an Empty MQ-9 Searching Above Trapped Campers?",
-     "views": 1177,
+     "views": 1180,
      "at": "2026-12-08T04:27:41Z"
     },
     {
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 1046,
+     "views": 1050,
      "at": "2026-12-09T03:21:18Z"
     },
     {
      "title": "Who Photographed the Wrights’ First Flight?",
-     "views": 440,
+     "views": 446,
      "at": "2026-12-08T04:55:39Z"
     },
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-09T17:52:53Z"
  },
  "queue": {
   "military": 2,
