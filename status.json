@@ -1,5 +1,5 @@
 {
- "updated": "09/12/2026 13:14",
+ "updated": "09/12/2026 14:05",
  "youtube": {
   "traidat": {
    "subs": 49,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Chim ruồi bay lùi, rồi nghỉ kiểu gì?",
-     "views": 650,
+     "views": 739,
      "at": "2026-12-09T03:20:22Z"
     },
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 963,
+     "views": 969,
      "at": "2026-12-08T04:56:11Z"
     },
     {
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 593,
+     "views": 715,
      "at": "2026-12-09T03:21:18Z"
     },
     {
      "title": "Who Photographed the Wrights’ First Flight?",
-     "views": 418,
+     "views": 421,
      "at": "2026-12-08T04:55:39Z"
     },
     {
@@ -130,17 +130,40 @@
    {
     "ch": "epochs",
     "at": "2026-12-09T06:12:29Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-09T06:17:47Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T06:21:57Z"
+   },
+   {
+    "ch": "epochs",
+    "at": "2026-12-09T06:26:06Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-09T06:43:49Z"
    }
   ],
-  "renders_ok": 8,
-  "renders_blocked": 6,
-  "last_run": "2026-12-09T06:13:50Z"
+  "renders_ok": 11,
+  "renders_blocked": 7,
+  "last_run": "2026-12-09T06:43:40Z"
  },
  "queue": {
-  "military": 1,
-  "epochs": 1,
+  "military": 2,
+  "epochs": 0,
   "traidat": 2,
-  "phim": 1
+  "phim": 0
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "epochs",
+   "title": "Did Houdini Really Die in His Water Torture Cell?",
+   "state": "wait",
+   "at": "2026-12-09T06:33:51Z"
+  }
+ ]
 }
