@@ -1,14 +1,14 @@
 {
- "updated": "10/12/2026 18:05",
+ "updated": "10/12/2026 19:06",
  "youtube": {
   "traidat": {
-   "subs": 49,
+   "subs": 50,
    "views": 74816,
    "videos": 45,
    "latest": [
     {
      "title": "Không não, sứa vẫn bơi và bắt mồi bằng cách nào? | Siêu năng lực động vật - Tập 1",
-     "views": 289,
+     "views": 388,
      "at": "2026-12-10T04:49:25Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 1096,
+     "views": 1099,
      "at": "2026-12-08T04:56:11Z"
     }
    ]
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Did Houdini Really Die in His Water Torture Cell?",
-     "views": 248,
+     "views": 266,
      "at": "2026-12-10T04:49:59Z"
     },
     {
@@ -86,7 +86,7 @@
   ],
   "renders_ok": 1,
   "renders_blocked": 2,
-  "last_run": "2026-12-10T09:59:28Z"
+  "last_run": "2026-12-10T12:05:59Z"
  },
  "queue": {
   "military": 0,
