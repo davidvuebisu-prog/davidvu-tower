@@ -1,5 +1,5 @@
 {
- "updated": "11/12/2026 01:07",
+ "updated": "11/12/2026 02:07",
  "youtube": {
   "traidat": {
    "subs": 50,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Không não, sứa vẫn bơi và bắt mồi bằng cách nào? | Siêu năng lực động vật - Tập 1",
-     "views": 753,
+     "views": 825,
      "at": "2026-12-10T04:49:25Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Cáo đỏ lấy gì làm chăn khi ngủ giữa tuyết?",
-     "views": 1099,
+     "views": 1102,
      "at": "2026-12-08T04:56:11Z"
     }
    ]
@@ -35,7 +35,7 @@
     },
     {
      "title": "What Name Did the Thunderbirds Leave Behind?",
-     "views": 1272,
+     "views": 1273,
      "at": "2026-12-07T01:16:19Z"
     },
     {
@@ -47,12 +47,12 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53140,
+   "views": 52835,
    "videos": 42,
    "latest": [
     {
      "title": "Did Houdini Really Die in His Water Torture Cell?",
-     "views": 290,
+     "views": 303,
      "at": "2026-12-10T04:49:59Z"
     },
     {
@@ -78,7 +78,7 @@
   ],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": "2026-12-10T17:11:58Z"
+  "last_run": "2026-12-10T18:58:43Z"
  },
  "queue": {
   "military": 0,
