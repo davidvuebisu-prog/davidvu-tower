@@ -1,5 +1,5 @@
 {
- "updated": "11/12/2026 12:15",
+ "updated": "11/12/2026 13:08",
  "youtube": {
   "traidat": {
    "subs": 50,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Rùa cái mang gì để tìm đường về quê? | Siêu năng lực động vật - Tập 2",
-     "views": 2,
+     "views": 1,
      "at": "2026-12-11T03:06:02Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 246,
+     "views": 310,
      "at": "2026-12-11T03:05:07Z"
     },
     {
@@ -47,12 +47,12 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53140,
+   "views": 53187,
    "videos": 43,
    "latest": [
     {
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
-     "views": 99,
+     "views": 118,
      "at": "2026-12-11T02:43:11Z"
     },
     {
@@ -62,7 +62,7 @@
     },
     {
      "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 1088,
+     "views": 1091,
      "at": "2026-12-09T03:21:18Z"
     }
    ]
@@ -132,15 +132,15 @@
     "at": "2026-12-11T05:14:36Z"
    }
   ],
-  "renders_ok": 7,
+  "renders_ok": 9,
   "renders_blocked": 5,
-  "last_run": "2026-12-11T05:15:11Z"
+  "last_run": "2026-12-11T06:08:05Z"
  },
  "queue": {
   "military": 2,
   "epochs": 2,
   "traidat": 3,
-  "phim": 2
+  "phim": 1
  },
  "inbox": []
 }
