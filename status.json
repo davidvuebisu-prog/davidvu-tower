@@ -1,9 +1,9 @@
 {
- "updated": "11/12/2026 23:07",
+ "updated": "12/12/2026 00:07",
  "youtube": {
   "traidat": {
    "subs": 50,
-   "views": 76584,
+   "views": 75974,
    "videos": 46,
    "latest": [
     {
@@ -13,7 +13,7 @@
     },
     {
      "title": "Không não, sứa vẫn bơi và bắt mồi bằng cách nào? | Siêu năng lực động vật - Tập 1",
-     "views": 835,
+     "views": 832,
      "at": "2026-12-10T04:49:25Z"
     },
     {
@@ -25,12 +25,12 @@
   },
   "military": {
    "subs": 33,
-   "views": 45097,
+   "views": 45620,
    "videos": 44,
    "latest": [
     {
      "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 805,
+     "views": 891,
      "at": "2026-12-11T03:05:07Z"
     },
     {
@@ -52,12 +52,12 @@
    "latest": [
     {
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
-     "views": 180,
+     "views": 178,
      "at": "2026-12-11T02:43:11Z"
     },
     {
      "title": "Did Houdini Really Die in His Water Torture Cell?",
-     "views": 319,
+     "views": 321,
      "at": "2026-12-10T04:49:59Z"
     },
     {
@@ -70,75 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "traidat",
-    "at": "2026-12-10T17:14:01Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-10T19:59:11Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-11T02:28:58Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-11T02:37:13Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-11T02:52:39Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-11T03:21:31Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-11T03:24:14Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-11T03:35:44Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-11T03:38:25Z"
-   },
-   {
-    "ch": "epochs",
-    "at": "2026-12-11T03:48:53Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-11T04:06:56Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-11T04:44:43Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-11T04:59:44Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-11T05:10:47Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-11T05:14:36Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-11T12:11:01Z"
-   }
-  ],
-  "renders_ok": 10,
-  "renders_blocked": 5,
-  "last_run": "2026-12-11T12:10:56Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 2,
