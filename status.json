@@ -1,14 +1,14 @@
 {
- "updated": "12/12/2026 01:07",
+ "updated": "12/12/2026 02:07",
  "youtube": {
   "traidat": {
    "subs": 50,
-   "views": 76584,
+   "views": 75974,
    "videos": 46,
    "latest": [
     {
      "title": "Rùa cái mang gì để tìm đường về quê? | Siêu năng lực động vật - Tập 2",
-     "views": 787,
+     "views": 784,
      "at": "2026-12-11T03:06:02Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 1003,
+     "views": 1164,
      "at": "2026-12-11T03:05:07Z"
     },
     {
@@ -47,12 +47,12 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53367,
+   "views": 53187,
    "videos": 43,
    "latest": [
     {
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
-     "views": 180,
+     "views": 198,
      "at": "2026-12-11T02:43:11Z"
     },
     {
@@ -70,16 +70,28 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
+  "wrote": [
+   {
+    "ch": "traidat",
+    "at": "2026-12-11T18:38:22Z"
+   }
+  ],
+  "renders_ok": 1,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-11T18:38:16Z"
  },
  "queue": {
   "military": 2,
   "epochs": 2,
-  "traidat": 3,
+  "traidat": 2,
   "phim": 0
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "traidat",
+   "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
+   "state": "wait",
+   "at": "2026-12-11T18:48:21Z"
+  }
+ ]
 }
