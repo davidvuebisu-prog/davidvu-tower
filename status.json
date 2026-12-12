@@ -1,5 +1,5 @@
 {
- "updated": "12/12/2026 18:07",
+ "updated": "12/12/2026 19:07",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
-     "views": 1119,
+     "views": 1140,
      "at": "2026-12-12T02:55:16Z"
     },
     {
      "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 1239,
+     "views": 1240,
      "at": "2026-12-11T03:05:07Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Did Edison Really Invent the Light Bulb?",
-     "views": 194,
+     "views": 190,
      "at": "2026-12-12T02:55:50Z"
     },
     {
@@ -86,7 +86,7 @@
   ],
   "renders_ok": 3,
   "renders_blocked": 0,
-  "last_run": "2026-12-12T06:08:01Z"
+  "last_run": "2026-12-12T12:07:13Z"
  },
  "queue": {
   "military": 1,
