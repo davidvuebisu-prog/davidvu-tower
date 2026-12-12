@@ -1,11 +1,16 @@
 {
- "updated": "12/12/2026 09:07",
+ "updated": "12/12/2026 10:07",
  "youtube": {
   "traidat": {
    "subs": 50,
    "views": 76584,
-   "videos": 46,
+   "videos": 47,
    "latest": [
+    {
+     "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
+     "views": 2,
+     "at": "2026-12-12T02:54:52Z"
+    },
     {
      "title": "Rùa cái mang gì để tìm đường về quê? | Siêu năng lực động vật - Tập 2",
      "views": 785,
@@ -15,41 +20,41 @@
      "title": "Không não, sứa vẫn bơi và bắt mồi bằng cách nào? | Siêu năng lực động vật - Tập 1",
      "views": 832,
      "at": "2026-12-10T04:49:25Z"
-    },
-    {
-     "title": "Chim ruồi bay lùi, rồi nghỉ kiểu gì?",
-     "views": 1266,
-     "at": "2026-12-09T03:20:22Z"
     }
    ]
   },
   "military": {
    "subs": 34,
    "views": 45620,
-   "videos": 44,
+   "videos": 45,
    "latest": [
     {
+     "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
+     "views": 68,
+     "at": "2026-12-12T02:55:16Z"
+    },
+    {
      "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 1218,
+     "views": 1220,
      "at": "2026-12-11T03:05:07Z"
     },
     {
      "title": "Why Was an Empty MQ-9 Searching Above Trapped Campers?",
      "views": 1178,
      "at": "2026-12-08T04:27:41Z"
-    },
-    {
-     "title": "What Name Did the Thunderbirds Leave Behind?",
-     "views": 1276,
-     "at": "2026-12-07T01:16:19Z"
     }
    ]
   },
   "epochs": {
    "subs": 34,
    "views": 53367,
-   "videos": 43,
+   "videos": 44,
    "latest": [
+    {
+     "title": "Did Edison Really Invent the Light Bulb?",
+     "views": 38,
+     "at": "2026-12-12T02:55:50Z"
+    },
     {
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
      "views": 210,
@@ -59,11 +64,6 @@
      "title": "Did Houdini Really Die in His Water Torture Cell?",
      "views": 322,
      "at": "2026-12-10T04:49:59Z"
-    },
-    {
-     "title": "Why Did Ingenuity Carry Old Cloth to Mars?",
-     "views": 1095,
-     "at": "2026-12-09T03:21:18Z"
     }
    ]
   }
@@ -86,7 +86,7 @@
   ],
   "renders_ok": 3,
   "renders_blocked": 0,
-  "last_run": "2026-12-11T22:11:48Z"
+  "last_run": "2026-12-12T03:07:09Z"
  },
  "queue": {
   "military": 1,
@@ -94,24 +94,5 @@
   "traidat": 2,
   "phim": 0
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
-   "state": "wait",
-   "at": "2026-12-11T18:48:21Z"
-  },
-  {
-   "ch": "military",
-   "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
-   "state": "wait",
-   "at": "2026-12-11T22:19:02Z"
-  },
-  {
-   "ch": "epochs",
-   "title": "Did Edison Really Invent the Light Bulb?",
-   "state": "wait",
-   "at": "2026-12-11T22:22:59Z"
-  }
- ]
+ "inbox": []
 }
