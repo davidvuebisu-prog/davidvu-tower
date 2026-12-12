@@ -66,7 +66,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 <div class="band">
   <div class="top"><h1>DavidVu Tower</h1><span id="clock"></span></div>
   <p class="sub">Văn phòng ảo của anh: mỗi tầng là một dự án, mỗi nhân viên là một bước có thật trong robot. Bấm vào một tầng để vào xem. <a href="./">Xem bản 3D</a>. Số liệu cập nhật lần cuối: <b id="upd">28/11/2026, 14:30</b>.</p>
-  <div class="fig"><button type="button" id="back" class="chip backb" hidden>← Ra ngoài tòa nhà</button><svg id="tower" viewBox="0 0 960 640" role="img" aria-label="DavidVu Tower: tòa nhà 5 tầng, mỗi tầng một dự án"></svg><svg id="floor" hidden viewBox="0 0 960 600" role="img" aria-label="Văn phòng ảo: 4 phòng TN1, TN2, TN3, Ehome, nhân viên đang làm việc và robot Mon đi tuần"></svg></div>
+  <div class="fig"><button type="button" id="back" class="chip backb" hidden>← Ra ngoài tòa nhà</button><svg id="tower" viewBox="0 0 960 720" role="img" aria-label="DavidVu Tower: tòa nhà 6 tầng, mỗi tầng một dự án"></svg><svg id="floor" hidden viewBox="0 0 960 600" role="img" aria-label="Văn phòng ảo: 4 phòng TN1, TN2, TN3, Ehome, nhân viên đang làm việc và robot Mon đi tuần"></svg></div>
   <div class="tabs" id="tabs" role="group" aria-label="Chọn phòng"></div>
   <div id="panel"></div>
 </div>
@@ -93,8 +93,13 @@ const R=[
   run:["Hệ thống tài chính nội bộ, chỉ anh và Mon xem."],
   todo:["Gửi Mon các biểu mẫu bộ phận đã nộp."],
   next:["Nhập số liệu tháng mới và đối chiếu với các bộ phận."]}
+  ,{id:"tn4",name:"TN4",full:"Etsy – shop LotusLedger",c:"#7a4fd0",state:"Đang chạy",
+  kpi:[["1","sản phẩm đang bán"],["0","đơn hàng"],["0","đánh giá"],["5/5","mục hồ sơ shop"]],
+  run:["Shop LotusLedger mở cửa 12/12/2026: bán mẫu bảng tính Excel / Google Sheets cho thợ và nhà thầu.","Sản phẩm 1: bảng báo giá vách kính phòng tắm, kèm hướng dẫn PDF.","Etsy chấm: shop thiết lập chuẩn, listing chất lượng cao.","Câu trả lời mẫu cho khách đã soạn sẵn (tiếng Anh, có bản dịch)."],
+  todo:["Cài app Etsy Seller trên điện thoại, bật thông báo đơn hàng và tin nhắn.","Có tin nhắn hay khiếu nại của khách: chụp màn hình gửi Mon, Mon soạn trả lời."],
+  next:["Làm sản phẩm 2: báo giá cửa nhôm kính kèm danh sách cắt nhôm.","Theo dõi lượt xem, lượt yêu thích sau 2–3 tuần."]}
   ,{id:"ops",name:"Điều hành",full:"Tầng 5 – phòng điều hành của Mon",c:"#3b3d44",state:"Đang chạy",
-  kpi:[["3","việc chờ anh duyệt"],["4","dự án đang theo dõi"]],
+  kpi:[["3","việc chờ anh duyệt"],["5","dự án đang theo dõi"]],
   run:["Mon trực, ghé từng tầng bằng thang máy.","Robot tự cập nhật số liệu lên tòa nhà mỗi giờ.","Theo dõi quỹ GitHub, Make, ElevenLabs."],
   todo:["Bấm ✅ Military Nimitz.","Bấm ✅ Epochs Panama.","Bấm ✅ Trái Đất voi con."],
   next:["Thêm đề Epochs trước 2/12.","Mon kiểm tra robot và hàng chờ","Cập nhật số liệu tòa nhà cuối mỗi phiên."]}
@@ -125,9 +130,12 @@ const S=[
  {r:"tn1",at:[9.8,5.4],sit:0,name:"Phân tích số liệu",nick:"Lan",role:"Mỗi giờ đọc số liệu YouTube thật (người đăng ký, lượt xem, Short mới nhất) đưa lên bảng phòng họp.",today:"Bảng số liệu thật ở phòng họp tầng 5 tự cập nhật mỗi giờ.",say:["Cập nhật số liệu","Xem Short mới nhất"]},
  {r:"tn2",at:[16.4,5.4],sit:0,name:"Kiểm duyệt Reel",nick:"Hưng",role:"Soi Reel trước khi tới anh: đủ 80–95 giây, không lặp cảnh, ảnh không quá 30%.",today:"28/11: chặn bản toàn ảnh, cho qua bản đủ video động.",say:["Đủ thời lượng?","Không lặp cảnh"]},
  {r:"tn3",at:[21.4,12.6],sit:0,name:"Nghiên cứu xu hướng",nick:"Duy",role:"Theo dõi xu hướng TikTok phòng nhỏ, nhà gọn để chuẩn bị TN3.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Xu hướng phòng nhỏ","Chờ TN3"]},
- {r:"ehome",at:[9.8,12.4],sit:0,name:"Chăm sóc khách thuê",nick:"Thảo",role:"Mon kiểm tra robot và hàng chờ",today:"Chờ số liệu tháng 11.",say:["Hỏi thăm khách thuê","Ghi yêu cầu sửa chữa"]}
+ {r:"ehome",at:[9.8,12.4],sit:0,name:"Chăm sóc khách thuê",nick:"Thảo",role:"Mon kiểm tra robot và hàng chờ",today:"Chờ số liệu tháng 11.",say:["Hỏi thăm khách thuê","Ghi yêu cầu sửa chữa"]},
+ {r:"tn4",at:[28.4,11.4],sit:1,name:"Thiết kế sản phẩm",nick:"Ngân",role:"Dựng mẫu bảng tính Excel / Google Sheets, kiểm từng công thức, làm hướng dẫn PDF cho khách.",today:"12/12: xong sản phẩm 1 — báo giá vách kính phòng tắm (397 công thức, 0 lỗi).",say:["Kiểm công thức…","Sản phẩm 2: cửa nhôm kính"]},
+ {r:"tn4",at:[32.8,11.4],sit:1,name:"Đăng listing",nick:"Khánh",role:"Viết tiêu đề, mô tả, 13 thẻ tìm kiếm, làm ảnh listing; soát luật AI và bản quyền của Etsy trước khi đăng.",today:"12/12: đăng listing đầu tiên, Etsy chấm chất lượng cao.",say:["13 thẻ tìm kiếm","Khai báo AI đầy đủ"]},
+ {r:"tn4",at:[30.4,15.8],sit:0,name:"Chăm sóc khách Etsy",nick:"Bảo",role:"Soạn trả lời tin nhắn, khiếu nại của khách bằng tiếng Anh (có bản dịch cho anh duyệt) theo bộ câu trả lời mẫu.",today:"Chưa có tin nhắn nào. Bộ câu trả lời mẫu đã sẵn.",say:["Chờ tin nhắn khách","Trả lời trong 24 giờ"]}
 ];
-const SIGNS=[];const ROOMS={ops:[26.5,0,8,7.4],tn1:[0,0,11,7.4],tn2:[13,0,11,7.4],ehome:[0,9.6,11,7.4],tn3:[13,9.6,11,7.4]};
+const SIGNS=[];const ROOMS={tn4:[26.5,9.6,8,7.4],ops:[26.5,0,8,7.4],tn1:[0,0,11,7.4],tn2:[13,0,11,7.4],ehome:[0,9.6,11,7.4],tn3:[13,9.6,11,7.4]};
 const CW=22,CH=11,ZH=11,OX=400,OY=70;
 const P=(a,b,z=0)=>[OX+(a-b)*CW,OY+(a+b)*CH-z*ZH];
 const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
@@ -178,7 +186,7 @@ function scene(){
   let h=`<defs><filter id="dk1"><feComponentTransfer><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter><filter id="dk2"><feComponentTransfer><feFuncR type="linear" slope=".66"/><feFuncG type="linear" slope=".66"/><feFuncB type="linear" slope=".66"/></feComponentTransfer></filter></defs>`;
   const base=pts([P(-.6,-.6),P(24.6,-.6),P(24.6,17.6),P(-.6,17.6)]);
   h+=`<polygon points="${base}" fill="var(--floor)" stroke="var(--line)" stroke-width="2"/>`;
-  h+=['ops','tn1','tn2','ehome','tn3'].map(room).join('');
+  h+=['ops','tn1','tn2','ehome','tn3','tn4'].map(room).join('');
   // màn hình lớn trên tường TN1: số người đăng ký 3 kênh
   const [tx,ty]=P(0,7.2,4.4);
   h+=`<g transform="matrix(1,-0.5,0,1,${tx.toFixed(1)},${ty.toFixed(1)})"><rect width="${(6.8*CW).toFixed(0)}" height="30" rx="3" fill="#1d1d1f"/><text x="8" y="20" fill="#fff" font-size="13" font-weight="600">${esc(SUBTXT)}</text></g>`;
@@ -203,7 +211,7 @@ function scene(){
   const [lx,ly]=P(12,9.6,0);
   h+=`<text x="${lx.toFixed(1)}" y="${(ly+20).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Hộp duyệt của anh</text></g>`;
   // màn hình lớn phòng điều hành: 4 dự án
-  [["TN1 · 3 kênh",0],["TN2 · Trang",1],["TN3 · chờ",2],["Ehome · chờ",3]].forEach(([t,k])=>{const[ox,oy]=P(27.2+k*1.85,0,4.6);h+=`<g transform="matrix(1,0.5,0,1,${ox.toFixed(1)},${oy.toFixed(1)})"><rect width="38" height="40" rx="3" fill="#1d1d1f"/><rect class="glow" x="3" y="3" width="32" height="22" rx="2" fill="${['#d6342c','#2c62d6','#0f8f86','#b5651d'][k]}"/><text x="19" y="35" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="700">${t}</text></g>`});
+  [["TN1 · 3 kênh",0],["TN2 · Trang",1],["TN3 · chờ",2],["Ehome · chờ",3],["TN4 · Etsy",4]].forEach(([t,k])=>{const[ox,oy]=P(27.2+k*1.85,0,4.6);h+=`<g transform="matrix(1,0.5,0,1,${ox.toFixed(1)},${oy.toFixed(1)})"><rect width="38" height="40" rx="3" fill="#1d1d1f"/><rect class="glow" x="3" y="3" width="32" height="22" rx="2" fill="${['#d6342c','#2c62d6','#0f8f86','#b5651d','#7a4fd0'][k]}"/><text x="19" y="35" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="700">${t}</text></g>`});
   h+=TAGS.join('');TAGS.length=0;
   h+=SIGNS.join('');
   h+=`<g id="mon"><ellipse cx="0" cy="0" rx="12" ry="5" fill="#000" opacity=".15"/><rect x="-10" y="-30" width="20" height="24" rx="6" fill="#3b3d44"/><rect x="-12" y="-52" width="24" height="20" rx="6" fill="#4a4d56"/><circle cx="-5" cy="-42" r="3" fill="#5ee1ff"/><circle cx="5" cy="-42" r="3" fill="#5ee1ff"/><line x1="0" y1="-52" x2="0" y2="-60" stroke="#4a4d56" stroke-width="2"/><circle cx="0" cy="-61" r="3" fill="#ffd400"/><text y="14" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Mon</text></g>`;
@@ -265,9 +273,9 @@ function showStaff(i){
 }
 // ---- DavidVu Tower: nhìn từ ngoài, mặt trước cắt mở như nhà búp bê ----
 const tower=document.getElementById('tower'),back=document.getElementById('back');
-const FLOORS=[{r:"ehome",n:1},{r:"tn1",n:2},{r:"tn2",n:3},{r:"tn3",n:4},{r:"ops",n:5}];
+const FLOORS=[{r:"ehome",n:1},{r:"tn1",n:2},{r:"tn2",n:3},{r:"tn3",n:4},{r:"ops",n:5},{r:"tn4",n:6}];
 const roomOf=id=>R.find(r=>r.id===id);
-const TW=10,TD=4,FH=6,tc=26,th=13,TOX=375,TOY=440;
+const TW=10,TD=4,FH=6,tc=26,th=13,TOX=375,TOY=520;
 const Q=(a,b,z=0)=>[TOX+(a-b)*tc,TOY+(a+b)*th-z*th];
 const qp=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
 function tbox(x,y,w,d,z,h,c,o=''){
@@ -318,7 +326,7 @@ function car(a,b,L,W,c){ // xe SUV đơn giản (dáng chung, không logo)
 function drawTower(){
   let h=`<defs><filter id="tdk1"><feComponentTransfer><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter><filter id="tdk2"><feComponentTransfer><feFuncR type="linear" slope=".66"/><feFuncG type="linear" slope=".66"/><feFuncB type="linear" slope=".66"/></feComponentTransfer></filter>
    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>`;
-  h+=`<rect width="960" height="640" fill="url(#sky)" rx="18"/>`;
+  h+=`<rect width="960" height="720" fill="url(#sky)" rx="18"/>`;
   h+=`<g class="stars">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%940+10}" cy="${(i*83)%230+12}" r="${i%3?1:1.6}" fill="#fff"/>`).join('')}</g>`;
   h+=`<circle class="sun" cx="840" cy="90" r="34"/>`;
   h+=[[120,80,1],[620,140,.8],[300,190,.6]].map(([x,y,s],i)=>`<g class="cloud c${i}" transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#fff" opacity=".85"/><ellipse cx="22" cy="-10" rx="26" ry="16" fill="#fff" opacity=".85"/></g>`).join('');
@@ -374,7 +382,7 @@ function drawTower(){
 drawTower();
 // thang máy chở Mon ghé từng tầng
 let lift=document.getElementById('lift'),tbub=document.getElementById('tbub');
-const LIFTSAY=["Mon ghé Ehome: chờ biểu mẫu tháng 11","Mon ghé TN1: robot đang chạy","Mon ghé TN2: Reel chờ anh xem","Mon ghé TN3: chờ anh khởi động","Mon về phòng điều hành"];
+const LIFTSAY=["Mon ghé Ehome: chờ biểu mẫu tháng 11","Mon ghé TN1: robot đang chạy","Mon ghé TN2: Reel chờ anh xem","Mon ghé TN3: chờ anh khởi động","Mon về phòng điều hành","Mon ghé TN4: shop Etsy LotusLedger"];
 let lk=0,lz=0,lt=0,lwait=1.5,llast=0;
 function liftTick(ts){
   const dt=Math.min(.05,(ts-llast)/1000||0);llast=ts;
@@ -402,7 +410,7 @@ function view(which,id){
 }
 function showTower(){
   view('tower');
-  panel.innerHTML=`<div class="panel" style="--c:#1d1d1f"><div class="head"><h2>DavidVu Tower</h2><span class="state">5 tầng · ${INBOX.length} việc chờ anh duyệt</span></div>
+  panel.innerHTML=`<div class="panel" style="--c:#1d1d1f"><div class="head"><h2>DavidVu Tower</h2><span class="state">${FLOORS.length} tầng · ${INBOX.length} việc chờ anh duyệt</span></div>
    <div class="floors">${FLOORS.slice().reverse().map(f=>{const r=roomOf(f.r);return `<button type="button" class="fl" data-room="${f.r}" style="--c:${r.c}"><b>Tầng ${f.n}</b><span>${esc(r.name)} · ${esc(r.full)}</span><i>${esc(r.state)}</i></button>`}).join('')}</div>
    <p class="note">Bấm vào một tầng trên tòa nhà hoặc trong danh sách để vào xem văn phòng tầng đó.</p></div>`;
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==='toa'));
