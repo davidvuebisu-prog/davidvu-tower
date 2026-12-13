@@ -1,5 +1,5 @@
 {
- "updated": "13/12/2026 19:07",
+ "updated": "13/12/2026 20:07",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 1228,
+     "views": 1240,
      "at": "2026-12-13T04:02:29Z"
     },
     {
      "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
-     "views": 1055,
+     "views": 1061,
      "at": "2026-12-12T02:54:52Z"
     },
     {
@@ -106,17 +106,21 @@
    {
     "ch": "traidat",
     "at": "2026-12-13T06:51:29Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-13T12:10:33Z"
    }
   ],
   "renders_ok": 7,
-  "renders_blocked": 3,
-  "last_run": "2026-12-13T12:07:09Z"
+  "renders_blocked": 4,
+  "last_run": "2026-12-13T12:16:13Z"
  },
  "queue": {
   "military": 2,
   "epochs": 1,
   "traidat": 1,
-  "phim": 1
+  "phim": 0
  },
  "inbox": [
   {
