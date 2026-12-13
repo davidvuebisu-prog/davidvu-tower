@@ -1,5 +1,5 @@
 {
- "updated": "14/12/2026 01:07",
+ "updated": "14/12/2026 02:07",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 1258,
+     "views": 1266,
      "at": "2026-12-13T04:02:29Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1287,
+     "views": 1288,
      "at": "2026-12-13T04:03:03Z"
     },
     {
      "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
-     "views": 1199,
+     "views": 1200,
      "at": "2026-12-12T02:55:16Z"
     },
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53656,
+   "views": 53670,
    "videos": 44,
    "latest": [
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-13T19:00:11Z"
  },
  "queue": {
   "military": 2,
@@ -81,12 +81,5 @@
   "traidat": 1,
   "phim": 0
  },
- "inbox": [
-  {
-   "ch": "epochs",
-   "title": "Did Amelia Earhart Pilot Her First Atlantic Crossing?",
-   "state": "wait",
-   "at": "2026-12-12T22:19:02Z"
-  }
- ]
+ "inbox": []
 }
