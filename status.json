@@ -1,5 +1,5 @@
 {
- "updated": "13/12/2026 11:07",
+ "updated": "13/12/2026 12:08",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 1,
+     "views": 8,
      "at": "2026-12-13T04:02:29Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1,
+     "views": 113,
      "at": "2026-12-13T04:03:03Z"
     },
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53656,
+   "views": 53635,
    "videos": 44,
    "latest": [
     {
@@ -90,7 +90,7 @@
   ],
   "renders_ok": 3,
   "renders_blocked": 1,
-  "last_run": "2026-12-13T04:07:10Z"
+  "last_run": "2026-12-13T05:08:03Z"
  },
  "queue": {
   "military": 0,
