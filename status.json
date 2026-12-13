@@ -1,5 +1,5 @@
 {
- "updated": "13/12/2026 12:08",
+ "updated": "13/12/2026 13:08",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 8,
+     "views": 491,
      "at": "2026-12-13T04:02:29Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 113,
+     "views": 373,
      "at": "2026-12-13T04:03:03Z"
     },
     {
@@ -47,17 +47,17 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53635,
+   "views": 53656,
    "videos": 44,
    "latest": [
     {
      "title": "Did Edison Really Invent the Light Bulb?",
-     "views": 208,
+     "views": 209,
      "at": "2026-12-12T02:55:50Z"
     },
     {
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
-     "views": 231,
+     "views": 233,
      "at": "2026-12-11T02:43:11Z"
     },
     {
@@ -90,7 +90,7 @@
   ],
   "renders_ok": 3,
   "renders_blocked": 1,
-  "last_run": "2026-12-13T05:08:03Z"
+  "last_run": "2026-12-13T06:08:01Z"
  },
  "queue": {
   "military": 0,
