@@ -98,10 +98,10 @@ const R=[
   todo:["Gửi Mon các biểu mẫu bộ phận đã nộp."],
   next:["Nhập số liệu tháng mới và đối chiếu với các bộ phận."]}
   ,{id:"tn4",name:"TN4",full:"Etsy – shop LotusLedger",c:"#7a4fd0",state:"Đang chạy",
-  kpi:[["1","sản phẩm đang bán"],["0","đơn hàng"],["0","đánh giá"],["5/5","mục hồ sơ shop"]],
-  run:["Shop LotusLedger mở cửa 12/12/2026: bán mẫu bảng tính Excel / Google Sheets cho thợ và nhà thầu.","Sản phẩm 1: bảng báo giá vách kính phòng tắm, kèm hướng dẫn PDF.","Etsy chấm: shop thiết lập chuẩn, listing chất lượng cao.","Câu trả lời mẫu cho khách đã soạn sẵn (tiếng Anh, có bản dịch)."],
-  todo:["Cài app Etsy Seller trên điện thoại, bật thông báo đơn hàng và tin nhắn.","Có tin nhắn hay khiếu nại của khách: chụp màn hình gửi Mon, Mon soạn trả lời."],
-  next:["Làm sản phẩm 2: báo giá cửa nhôm kính kèm danh sách cắt nhôm.","Theo dõi lượt xem, lượt yêu thích sau 2–3 tuần."]}
+  kpi:[["2","sản phẩm đang bán"],["0","đơn hàng"],["0","đánh giá"],["5/5","mục hồ sơ shop"]],
+  run:["Shop LotusLedger mở cửa 12/12/2026: bán mẫu bảng tính Excel / Google Sheets cho thợ và nhà thầu.","Sản phẩm 1: báo giá vách kính phòng tắm (đăng 12/12).","Sản phẩm 2: báo giá cửa nhôm kính + danh sách cắt nhôm cho xưởng (đăng 13/12 lúc 23:19).","Mỗi sáng 7:47 Mon đọc email Etsy, báo đơn hàng và tin nhắn khách."],
+  todo:["Có tin nhắn hay khiếu nại của khách: chụp màn hình gửi Mon, Mon soạn trả lời.","Duyệt ✅ trước mỗi lần đăng sản phẩm mới."],
+  next:["Sau 3–5 ngày: xem lượt xem, lượt yêu thích của 2 sản phẩm.","Chọn sản phẩm 3 (báo giá mặt dựng kính) hoặc combo SP1+SP2 theo số liệu.","Chưa chạy quảng cáo Etsy, đợi 2–3 tuần."]}
   ,{id:"ops",name:"Điều hành",full:"Tầng 5 – phòng điều hành của Mon",c:"#3b3d44",state:"Đang chạy",
   kpi:[["3","việc chờ anh duyệt"],["5","dự án đang theo dõi"]],
   run:["Mon trực, ghé từng tầng bằng thang máy.","Robot tự cập nhật số liệu lên tòa nhà mỗi giờ.","Theo dõi quỹ GitHub, Make, ElevenLabs."],
@@ -134,8 +134,8 @@ const S=[
  {r:"tn2",at:[16.4,5.4],sit:0,name:"Kiểm duyệt Reel",nick:"Hưng",role:"Soi Reel trước khi tới anh: đủ 80–95 giây, không lặp cảnh, ảnh không quá 30%.",today:"28/11: chặn bản toàn ảnh, cho qua bản đủ video động.",say:["Đủ thời lượng?","Không lặp cảnh"]},
  {r:"tn3",at:[21.4,12.6],sit:0,name:"Nghiên cứu xu hướng",nick:"Duy",role:"Theo dõi xu hướng TikTok phòng nhỏ, nhà gọn để chuẩn bị TN3.",today:"Chờ anh nói “TN3” để bắt đầu.",say:["Xu hướng phòng nhỏ","Chờ TN3"]},
  {r:"ehome",at:[9.8,12.4],sit:0,name:"Chăm sóc khách thuê",nick:"Thảo",role:"Mon kiểm tra robot và hàng chờ",today:"Chờ số liệu tháng 11.",say:["Hỏi thăm khách thuê","Ghi yêu cầu sửa chữa"]},
- {r:"tn4",at:[28.4,11.4],sit:1,name:"Thiết kế sản phẩm",nick:"Ngân",role:"Dựng mẫu bảng tính Excel / Google Sheets, kiểm từng công thức, làm hướng dẫn PDF cho khách.",today:"12/12: xong sản phẩm 1 — báo giá vách kính phòng tắm (397 công thức, 0 lỗi).",say:["Kiểm công thức…","Sản phẩm 2: cửa nhôm kính"]},
- {r:"tn4",at:[32.8,11.4],sit:1,name:"Đăng listing",nick:"Khánh",role:"Viết tiêu đề, mô tả, 13 thẻ tìm kiếm, làm ảnh listing; soát luật AI và bản quyền của Etsy trước khi đăng.",today:"12/12: đăng listing đầu tiên, Etsy chấm chất lượng cao.",say:["13 thẻ tìm kiếm","Khai báo AI đầy đủ"]},
+ {r:"tn4",at:[28.4,11.4],sit:1,name:"Thiết kế sản phẩm",nick:"Ngân",role:"Dựng mẫu bảng tính Excel / Google Sheets, kiểm từng công thức, làm hướng dẫn PDF cho khách.",today:"13/12: xong sản phẩm 2 — báo giá cửa nhôm kính + danh sách cắt (4.726 công thức, 0 lỗi, thử cả Google Sheets).",say:["Kiểm công thức…","Danh sách cắt nhôm"]},
+ {r:"tn4",at:[32.8,11.4],sit:1,name:"Đăng listing",nick:"Khánh",role:"Viết tiêu đề, mô tả, 13 thẻ tìm kiếm, làm ảnh listing; soát luật AI và bản quyền của Etsy trước khi đăng.",today:"13/12: đăng sản phẩm 2, 8 ảnh, 13 thẻ tìm kiếm.",say:["Sắp xếp 8 ảnh","Khai báo AI đầy đủ"]},
  {r:"tn4",at:[30.4,15.8],sit:0,name:"Chăm sóc khách Etsy",nick:"Bảo",role:"Soạn trả lời tin nhắn, khiếu nại của khách bằng tiếng Anh (có bản dịch cho anh duyệt) theo bộ câu trả lời mẫu.",today:"Chưa có tin nhắn nào. Bộ câu trả lời mẫu đã sẵn.",say:["Chờ tin nhắn khách","Trả lời trong 24 giờ"]}
 ];
 
