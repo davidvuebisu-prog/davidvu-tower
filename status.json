@@ -1,14 +1,14 @@
 {
- "updated": "14/12/2026 12:08",
+ "updated": "14/12/2026 13:09",
  "youtube": {
   "traidat": {
    "subs": 51,
-   "views": 79089,
+   "views": 79144,
    "videos": 49,
    "latest": [
     {
      "title": "Gõ kiến nện đầu như búa sao không choáng? | Siêu năng lực động vật - Tập 5",
-     "views": 256,
+     "views": 319,
      "at": "2026-12-14T01:06:27Z"
     },
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-     "views": 863,
+     "views": 1118,
      "at": "2026-12-14T01:07:33Z"
     },
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1290,
+     "views": 1292,
      "at": "2026-12-13T04:03:03Z"
     },
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 34,
-   "views": 53670,
+   "views": 53675,
    "videos": 44,
    "latest": [
     {
@@ -114,11 +114,35 @@
    {
     "ch": "phim",
     "at": "2026-12-14T05:02:59Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-14T05:13:09Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-14T05:37:49Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-14T05:41:12Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-14T05:55:08Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-14T06:04:01Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-14T06:07:46Z"
    }
   ],
-  "renders_ok": 5,
-  "renders_blocked": 6,
-  "last_run": "2026-12-14T05:08:08Z"
+  "renders_ok": 6,
+  "renders_blocked": 9,
+  "last_run": "2026-12-14T06:09:17Z"
  },
  "queue": {
   "military": 1,
