@@ -1,25 +1,25 @@
 {
- "updated": "14/12/2026 07:07",
+ "updated": "14/12/2026 08:07",
  "youtube": {
   "traidat": {
    "subs": 51,
    "views": 79089,
-   "videos": 48,
+   "videos": 49,
    "latest": [
     {
+     "title": "Gõ kiến nện đầu như búa sao không choáng? | Siêu năng lực động vật - Tập 5",
+     "views": 1,
+     "at": "2026-12-14T01:06:27Z"
+    },
+    {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 1267,
+     "views": 1270,
      "at": "2026-12-13T04:02:29Z"
     },
     {
      "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
      "views": 1065,
      "at": "2026-12-12T02:54:52Z"
-    },
-    {
-     "title": "Rùa cái mang gì để tìm đường về quê? | Siêu năng lực động vật - Tập 2",
-     "views": 788,
-     "at": "2026-12-11T03:06:02Z"
     }
    ]
   },
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Did Edison Really Invent the Light Bulb?",
-     "views": 209,
+     "views": 210,
      "at": "2026-12-12T02:55:50Z"
     },
     {
@@ -91,12 +91,6 @@
   "phim": 0
  },
  "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Gõ kiến nện đầu như búa sao không choáng? | Siêu năng lực động vật - Tập 5",
-   "state": "wait",
-   "at": "2026-12-13T19:29:39Z"
-  },
   {
    "ch": "military",
    "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
