@@ -1,14 +1,14 @@
 {
- "updated": "14/12/2026 08:07",
+ "updated": "14/12/2026 09:07",
  "youtube": {
   "traidat": {
    "subs": 51,
-   "views": 79089,
+   "views": 79144,
    "videos": 49,
    "latest": [
     {
      "title": "Gõ kiến nện đầu như búa sao không choáng? | Siêu năng lực động vật - Tập 5",
-     "views": 1,
+     "views": 8,
      "at": "2026-12-14T01:06:27Z"
     },
     {
@@ -26,22 +26,22 @@
   "military": {
    "subs": 34,
    "views": 48829,
-   "videos": 46,
+   "videos": 47,
    "latest": [
     {
+     "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
+     "views": 265,
+     "at": "2026-12-14T01:07:33Z"
+    },
+    {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1288,
+     "views": 1289,
      "at": "2026-12-13T04:03:03Z"
     },
     {
      "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
      "views": 1198,
      "at": "2026-12-12T02:55:16Z"
-    },
-    {
-     "title": "Why Did Doolittle Expect a Court-Martial?",
-     "views": 1241,
-     "at": "2026-12-11T03:05:07Z"
     }
    ]
   },
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Did Edison Really Invent the Light Bulb?",
-     "views": 210,
+     "views": 212,
      "at": "2026-12-12T02:55:50Z"
     },
     {
@@ -90,12 +90,5 @@
   "traidat": 0,
   "phim": 0
  },
- "inbox": [
-  {
-   "ch": "military",
-   "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-   "state": "wait",
-   "at": "2026-12-13T22:19:42Z"
-  }
- ]
+ "inbox": []
 }
