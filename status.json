@@ -1,25 +1,25 @@
 {
- "updated": "15/12/2026 07:07",
+ "updated": "15/12/2026 08:07",
  "youtube": {
   "traidat": {
    "subs": 51,
    "views": 79744,
-   "videos": 49,
+   "videos": 50,
    "latest": [
     {
+     "title": "Mực nang gần như mù màu, sao vẫn chọn được áo? | Siêu năng lực động vật - Tập 6",
+     "views": 1,
+     "at": "2026-12-15T01:05:32Z"
+    },
+    {
      "title": "Gõ kiến nện đầu như búa sao không choáng? | Siêu năng lực động vật - Tập 5",
-     "views": 1059,
+     "views": 1061,
      "at": "2026-12-14T01:06:27Z"
     },
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
      "views": 1298,
      "at": "2026-12-13T04:02:29Z"
-    },
-    {
-     "title": "Ong mật gửi đường tới bãi hoa bằng cách nào? | Siêu năng lực động vật - Tập 3",
-     "views": 1066,
-     "at": "2026-12-12T02:54:52Z"
     }
    ]
   },
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-     "views": 1340,
+     "views": 1342,
      "at": "2026-12-14T01:07:33Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "How Can the CH-53K Lift an Armored Vehicle? | Machine Secrets, Ep. 1",
-     "views": 1213,
+     "views": 1211,
      "at": "2026-12-12T02:55:16Z"
     }
    ]
@@ -48,8 +48,13 @@
   "epochs": {
    "subs": 34,
    "views": 53680,
-   "videos": 44,
+   "videos": 45,
    "latest": [
+    {
+     "title": "Why Did the Space Shuttle Get Only One Try at Landing?",
+     "views": 1,
+     "at": "2026-12-15T01:05:38Z"
+    },
     {
      "title": "Did Edison Really Invent the Light Bulb?",
      "views": 212,
@@ -59,11 +64,6 @@
      "title": "Did Neil Armstrong Really Fumble His Moon Line?",
      "views": 233,
      "at": "2026-12-11T02:43:11Z"
-    },
-    {
-     "title": "Did Houdini Really Die in His Water Torture Cell?",
-     "views": 330,
-     "at": "2026-12-10T04:49:59Z"
     }
    ]
   }
@@ -94,18 +94,5 @@
   "traidat": 5,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Mực nang gần như mù màu, sao vẫn chọn được áo? | Siêu năng lực động vật - Tập 6",
-   "state": "wait",
-   "at": "2026-12-14T18:15:32Z"
-  },
-  {
-   "ch": "epochs",
-   "title": "Why Did the Space Shuttle Get Only One Try at Landing?",
-   "state": "wait",
-   "at": "2026-12-14T22:16:05Z"
-  }
- ]
+ "inbox": []
 }
