@@ -1,5 +1,5 @@
 {
- "updated": "15/12/2026 09:07",
+ "updated": "15/12/2026 10:11",
  "youtube": {
   "traidat": {
    "subs": 51,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Mực nang gần như mù màu, sao vẫn chọn được áo? | Siêu năng lực động vật - Tập 6",
-     "views": 16,
+     "views": 288,
      "at": "2026-12-15T01:05:32Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did the Space Shuttle Get Only One Try at Landing?",
-     "views": 111,
+     "views": 609,
      "at": "2026-12-15T01:05:38Z"
     },
     {
@@ -82,17 +82,49 @@
    {
     "ch": "epochs",
     "at": "2026-12-14T22:09:22Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T02:41:04Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-15T02:43:36Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T02:52:01Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T02:55:30Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T02:59:49Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T03:04:18Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-15T03:08:06Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-15T03:10:46Z"
    }
   ],
-  "renders_ok": 2,
-  "renders_blocked": 1,
-  "last_run": "2026-12-14T23:00:33Z"
+  "renders_ok": 3,
+  "renders_blocked": 5,
+  "last_run": "2026-12-15T03:11:12Z"
  },
  "queue": {
-  "military": 3,
+  "military": 4,
   "epochs": 2,
-  "traidat": 5,
-  "phim": 2
+  "traidat": 7,
+  "phim": 6
  },
  "inbox": []
 }
