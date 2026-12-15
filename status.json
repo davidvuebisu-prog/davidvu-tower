@@ -1,9 +1,9 @@
 {
- "updated": "16/12/2026 04:07",
+ "updated": "16/12/2026 05:07",
  "youtube": {
   "traidat": {
    "subs": 54,
-   "views": 81082,
+   "views": 80267,
    "videos": 50,
    "latest": [
     {
@@ -30,12 +30,12 @@
    "latest": [
     {
      "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-     "views": 1349,
+     "views": 1350,
      "at": "2026-12-14T01:07:33Z"
     },
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1299,
+     "views": 1300,
      "at": "2026-12-13T04:03:03Z"
     },
     {
@@ -70,15 +70,20 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
+  "wrote": [
+   {
+    "ch": "traidat",
+    "at": "2026-12-15T22:05:15Z"
+   }
+  ],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-15T22:07:10Z"
  },
  "queue": {
   "military": 4,
   "epochs": 3,
-  "traidat": 7,
+  "traidat": 6,
   "phim": 5
  },
  "inbox": []
