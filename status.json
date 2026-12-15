@@ -1,5 +1,5 @@
 {
- "updated": "15/12/2026 19:07",
+ "updated": "15/12/2026 20:07",
  "youtube": {
   "traidat": {
    "subs": 54,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Mực nang gần như mù màu, sao vẫn chọn được áo? | Siêu năng lực động vật - Tập 6",
-     "views": 759,
+     "views": 774,
      "at": "2026-12-15T01:05:32Z"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
      "title": "Không có dây thanh, vẹt học tiếng người bằng cách nào? | Siêu năng lực động vật - Tập 4",
-     "views": 1315,
+     "views": 1318,
      "at": "2026-12-13T04:02:29Z"
     }
    ]
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-     "views": 1352,
+     "views": 1351,
      "at": "2026-12-14T01:07:33Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did the Space Shuttle Get Only One Try at Landing?",
-     "views": 1110,
+     "views": 1121,
      "at": "2026-12-15T01:05:38Z"
     },
     {
@@ -138,17 +138,21 @@
    {
     "ch": "epochs",
     "at": "2026-12-15T04:21:32Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-15T12:12:05Z"
    }
   ],
-  "renders_ok": 12,
+  "renders_ok": 13,
   "renders_blocked": 5,
-  "last_run": "2026-12-15T12:07:09Z"
+  "last_run": "2026-12-15T12:12:00Z"
  },
  "queue": {
   "military": 4,
   "epochs": 3,
   "traidat": 7,
-  "phim": 6
+  "phim": 5
  },
  "inbox": []
 }
