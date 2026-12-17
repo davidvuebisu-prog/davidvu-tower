@@ -1,5 +1,5 @@
 {
- "updated": "18/12/2026 05:07",
+ "updated": "18/12/2026 06:07",
  "youtube": {
   "traidat": {
    "subs": 56,
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1008,
+     "views": 1009,
      "at": "2026-12-16T03:27:49Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Was Tesla Really Reading Inside the Lightning?",
-     "views": 840,
+     "views": 843,
      "at": "2026-12-17T01:42:31Z"
     },
     {
@@ -70,16 +70,28 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
+  "wrote": [
+   {
+    "ch": "military",
+    "at": "2026-12-17T22:08:43Z"
+   }
+  ],
+  "renders_ok": 1,
   "renders_blocked": 0,
-  "last_run": "2026-12-17T22:07:16Z"
+  "last_run": "2026-12-17T22:08:35Z"
  },
  "queue": {
-  "military": 4,
+  "military": 3,
   "epochs": 3,
   "traidat": 5,
   "phim": 8
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "military",
+   "title": "The WC-130J Cargo Plane Flies Into Hurricanes",
+   "state": "wait",
+   "at": "2026-12-17T22:15:32Z"
+  }
+ ]
 }
