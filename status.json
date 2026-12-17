@@ -1,5 +1,5 @@
 {
- "updated": "17/12/2026 15:07",
+ "updated": "17/12/2026 16:07",
  "youtube": {
   "traidat": {
    "subs": 56,
@@ -8,29 +8,29 @@
    "latest": [
     {
      "title": "Cá nóc lấy đâu ra chiếc mỏ như kìm? | Siêu năng lực động vật - Tập 8",
-     "views": 703,
+     "views": 873,
      "at": "2026-12-17T03:19:44Z"
     },
     {
      "title": "Bọ ngựa đã vượt qua bài thử với kính tí hon thế nào? | Siêu năng lực động vật - Tập 7",
-     "views": 962,
+     "views": 965,
      "at": "2026-12-16T04:09:28Z"
     },
     {
      "title": "Mực nang gần như mù màu, sao vẫn chọn được áo? | Siêu năng lực động vật - Tập 6",
-     "views": 780,
+     "views": 781,
      "at": "2026-12-15T01:05:32Z"
     }
    ]
   },
   "military": {
    "subs": 35,
-   "views": 51260,
+   "views": 51297,
    "videos": 48,
    "latest": [
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1005,
+     "views": 1006,
      "at": "2026-12-16T03:27:49Z"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
      "title": "Why Does the Navy Practice Catching a Fake Space Capsule? | Machine Secrets, Ep. 2",
-     "views": 1311,
+     "views": 1312,
      "at": "2026-12-13T04:03:03Z"
     }
    ]
@@ -118,7 +118,7 @@
   ],
   "renders_ok": 7,
   "renders_blocked": 4,
-  "last_run": "2026-12-17T06:41:48Z"
+  "last_run": "2026-12-17T08:46:52Z"
  },
  "queue": {
   "military": 4,
