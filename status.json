@@ -1,5 +1,5 @@
 {
- "updated": "17/12/2026 18:07",
+ "updated": "17/12/2026 19:07",
  "youtube": {
   "traidat": {
    "subs": 56,
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1006,
+     "views": 1008,
      "at": "2026-12-16T03:27:49Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Was Tesla Really Reading Inside the Lightning?",
-     "views": 771,
+     "views": 833,
      "at": "2026-12-17T01:42:31Z"
     },
     {
@@ -118,7 +118,7 @@
   ],
   "renders_ok": 7,
   "renders_blocked": 4,
-  "last_run": "2026-12-17T10:55:26Z"
+  "last_run": "2026-12-17T12:07:10Z"
  },
  "queue": {
   "military": 4,
