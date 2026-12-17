@@ -1,19 +1,19 @@
 {
- "updated": "18/12/2026 00:07",
+ "updated": "18/12/2026 01:07",
  "youtube": {
   "traidat": {
    "subs": 56,
-   "views": 82073,
+   "views": 82997,
    "videos": 52,
    "latest": [
     {
      "title": "Cá nóc lấy đâu ra chiếc mỏ như kìm? | Siêu năng lực động vật - Tập 8",
-     "views": 887,
+     "views": 884,
      "at": "2026-12-17T03:19:44Z"
     },
     {
      "title": "Bọ ngựa đã vượt qua bài thử với kính tí hon thế nào? | Siêu năng lực động vật - Tập 7",
-     "views": 997,
+     "views": 995,
      "at": "2026-12-16T04:09:28Z"
     },
     {
@@ -25,7 +25,7 @@
   },
   "military": {
    "subs": 35,
-   "views": 51297,
+   "views": 51310,
    "videos": 48,
    "latest": [
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-17T17:20:19Z"
  },
  "queue": {
   "military": 4,
