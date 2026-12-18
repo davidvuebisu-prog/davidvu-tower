@@ -1,5 +1,5 @@
 {
- "updated": "18/12/2026 17:07",
+ "updated": "18/12/2026 18:07",
  "youtube": {
   "traidat": {
    "subs": 57,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Nhộng to đùng, sao cổ kiến không đứt? | Siêu năng lực động vật - Tập 9",
-     "views": 451,
+     "views": 570,
      "at": "2026-12-18T03:40:55Z"
     },
     {
      "title": "Cá nóc lấy đâu ra chiếc mỏ như kìm? | Siêu năng lực động vật - Tập 8",
-     "views": 891,
+     "views": 893,
      "at": "2026-12-17T03:19:44Z"
     },
     {
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "The WC-130J Cargo Plane Flies Into Hurricanes",
-     "views": 271,
+     "views": 272,
      "at": "2026-12-18T01:04:01Z"
     },
     {
@@ -86,11 +86,15 @@
    {
     "ch": "phim",
     "at": "2026-12-18T05:09:50Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-18T10:27:02Z"
    }
   ],
-  "renders_ok": 3,
+  "renders_ok": 4,
   "renders_blocked": 1,
-  "last_run": "2026-12-18T10:05:54Z"
+  "last_run": "2026-12-18T10:40:35Z"
  },
  "queue": {
   "military": 3,
