@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026 10:07",
+ "updated": "19/12/2026 11:07",
  "youtube": {
   "traidat": {
    "subs": 57,
@@ -35,7 +35,7 @@
     },
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1042,
+     "views": 1043,
      "at": "2026-12-16T03:27:49Z"
     },
     {
@@ -48,22 +48,22 @@
   "epochs": {
    "subs": 36,
    "views": 55677,
-   "videos": 46,
+   "videos": 47,
    "latest": [
     {
+     "title": "Why Did a Newspaper Mock Goddard’s Moon Idea?",
+     "views": 139,
+     "at": "2026-12-19T03:09:10Z"
+    },
+    {
      "title": "Was Tesla Really Reading Inside the Lightning?",
-     "views": 865,
+     "views": 867,
      "at": "2026-12-17T01:42:31Z"
     },
     {
      "title": "Why Did the Space Shuttle Get Only One Try at Landing?",
      "views": 1128,
      "at": "2026-12-15T01:05:38Z"
-    },
-    {
-     "title": "Did Edison Really Invent the Light Bulb?",
-     "views": 211,
-     "at": "2026-12-12T02:55:50Z"
     }
    ]
   }
@@ -78,24 +78,28 @@
    {
     "ch": "epochs",
     "at": "2026-12-18T22:17:19Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-19T03:09:34Z"
    }
   ],
-  "renders_ok": 1,
+  "renders_ok": 2,
   "renders_blocked": 1,
-  "last_run": "2026-12-19T03:07:15Z"
+  "last_run": "2026-12-19T04:07:12Z"
  },
  "queue": {
   "military": 3,
   "epochs": 1,
-  "traidat": 3,
+  "traidat": 2,
   "phim": 6
  },
  "inbox": [
   {
-   "ch": "epochs",
-   "title": "Why Did a Newspaper Mock Goddard’s Moon Idea?",
+   "ch": "traidat",
+   "title": "Rắn thè lưỡi chẻ đôi để tìm gì? | Siêu năng lực động vật - Tập 10",
    "state": "wait",
-   "at": "2026-12-18T22:22:47Z"
+   "at": "2026-12-19T03:15:45Z"
   }
  ]
 }
