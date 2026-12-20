@@ -1,5 +1,5 @@
 {
- "updated": "20/12/2026 14:07",
+ "updated": "20/12/2026 15:07",
  "youtube": {
   "traidat": {
    "subs": 65,
@@ -13,7 +13,7 @@
     },
     {
      "title": "Rắn thè lưỡi chẻ đôi để tìm gì? | Siêu năng lực động vật - Tập 10",
-     "views": 995,
+     "views": 992,
      "at": "2026-12-19T05:40:00Z"
     },
     {
@@ -25,17 +25,17 @@
   },
   "military": {
    "subs": 35,
-   "views": 51661,
+   "views": 51676,
    "videos": 49,
    "latest": [
     {
      "title": "The WC-130J Cargo Plane Flies Into Hurricanes",
-     "views": 290,
+     "views": 291,
      "at": "2026-12-18T01:04:01Z"
     },
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1054,
+     "views": 1055,
      "at": "2026-12-16T03:27:49Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did a Newspaper Mock Goddard’s Moon Idea?",
-     "views": 549,
+     "views": 557,
      "at": "2026-12-19T03:09:10Z"
     },
     {
@@ -110,17 +110,29 @@
    {
     "ch": "epochs",
     "at": "2026-12-20T07:02:05Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-20T07:44:52Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-20T07:48:14Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-20T07:53:25Z"
    }
   ],
-  "renders_ok": 9,
-  "renders_blocked": 5,
-  "last_run": "2026-12-20T07:01:59Z"
+  "renders_ok": 12,
+  "renders_blocked": 6,
+  "last_run": "2026-12-20T07:53:21Z"
  },
  "queue": {
   "military": 4,
   "epochs": 5,
   "traidat": 7,
-  "phim": 2
+  "phim": 3
  },
  "inbox": []
 }
