@@ -1,5 +1,5 @@
 {
- "updated": "20/12/2026 19:07",
+ "updated": "20/12/2026 20:07",
  "youtube": {
   "traidat": {
    "subs": 65,
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did a Newspaper Mock Goddard’s Moon Idea?",
-     "views": 561,
+     "views": 562,
      "at": "2026-12-19T03:09:10Z"
     },
     {
@@ -122,17 +122,21 @@
    {
     "ch": "phim",
     "at": "2026-12-20T07:53:25Z"
+   },
+   {
+    "ch": "phim",
+    "at": "2026-12-20T12:09:55Z"
    }
   ],
-  "renders_ok": 12,
+  "renders_ok": 13,
   "renders_blocked": 6,
-  "last_run": "2026-12-20T12:07:13Z"
+  "last_run": "2026-12-20T12:09:48Z"
  },
  "queue": {
   "military": 4,
   "epochs": 5,
   "traidat": 7,
-  "phim": 3
+  "phim": 2
  },
  "inbox": []
 }
