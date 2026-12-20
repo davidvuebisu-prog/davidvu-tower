@@ -1,5 +1,5 @@
 {
- "updated": "20/12/2026 18:07",
+ "updated": "20/12/2026 19:07",
  "youtube": {
   "traidat": {
    "subs": 65,
@@ -13,7 +13,7 @@
     },
     {
      "title": "Rắn thè lưỡi chẻ đôi để tìm gì? | Siêu năng lực động vật - Tập 10",
-     "views": 1021,
+     "views": 1042,
      "at": "2026-12-19T05:40:00Z"
     },
     {
@@ -47,12 +47,12 @@
   },
   "epochs": {
    "subs": 36,
-   "views": 56191,
+   "views": 56221,
    "videos": 47,
    "latest": [
     {
      "title": "Why Did a Newspaper Mock Goddard’s Moon Idea?",
-     "views": 559,
+     "views": 561,
      "at": "2026-12-19T03:09:10Z"
     },
     {
@@ -126,7 +126,7 @@
   ],
   "renders_ok": 12,
   "renders_blocked": 6,
-  "last_run": "2026-12-20T10:57:31Z"
+  "last_run": "2026-12-20T12:07:13Z"
  },
  "queue": {
   "military": 4,
