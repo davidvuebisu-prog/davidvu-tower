@@ -1,5 +1,5 @@
 {
- "updated": "21/12/2026 10:07",
+ "updated": "21/12/2026 11:20",
  "youtube": {
   "traidat": {
    "subs": 65,
@@ -74,16 +74,28 @@
    {
     "ch": "military",
     "at": "2026-12-20T22:44:33Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-21T03:09:38Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-21T03:42:31Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-21T03:43:22Z"
    }
   ],
-  "renders_ok": 1,
-  "renders_blocked": 0,
-  "last_run": "2026-12-21T03:07:15Z"
+  "renders_ok": 3,
+  "renders_blocked": 3,
+  "last_run": "2026-12-21T04:20:16Z"
  },
  "queue": {
-  "military": 3,
+  "military": 0,
   "epochs": 5,
-  "traidat": 7,
+  "traidat": 6,
   "phim": 4
  },
  "inbox": [
@@ -92,6 +104,12 @@
    "title": "The U-2 Lands With a Sports Car Behind It",
    "state": "wait",
    "at": "2026-12-20T22:51:03Z"
+  },
+  {
+   "ch": "traidat",
+   "title": "Sao bọ rùa phải qua tuổi “cá sấu tí hon”? | Siêu năng lực động vật - Tập 12",
+   "state": "held",
+   "at": "2026-12-21T03:18:07Z"
   }
  ]
 }
