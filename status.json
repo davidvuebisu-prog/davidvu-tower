@@ -1,11 +1,16 @@
 {
- "updated": "21/12/2026 16:07",
+ "updated": "21/12/2026 17:07",
  "youtube": {
   "traidat": {
    "subs": 65,
    "views": 86917,
-   "videos": 55,
+   "videos": 56,
    "latest": [
+    {
+     "title": "Sao bọ rùa phải qua tuổi “cá sấu tí hon”? | Siêu năng lực động vật - Tập 12",
+     "views": 9,
+     "at": "2026-12-21T09:25:56Z"
+    },
     {
      "title": "Voi hút đầy vòi rồi, sao vẫn chưa uống? | Siêu năng lực động vật - Tập 11",
      "views": 1701,
@@ -15,19 +20,19 @@
      "title": "Rắn thè lưỡi chẻ đôi để tìm gì? | Siêu năng lực động vật - Tập 10",
      "views": 1086,
      "at": "2026-12-19T05:40:00Z"
-    },
-    {
-     "title": "Nhộng to đùng, sao cổ kiến không đứt? | Siêu năng lực động vật - Tập 9",
-     "views": 954,
-     "at": "2026-12-18T03:40:55Z"
     }
    ]
   },
   "military": {
    "subs": 35,
    "views": 51692,
-   "videos": 49,
+   "videos": 50,
    "latest": [
+    {
+     "title": "Why USS Monterey Fires at Its Supply Ship",
+     "views": 452,
+     "at": "2026-12-21T09:26:00Z"
+    },
     {
      "title": "The WC-130J Cargo Plane Flies Into Hurricanes",
      "views": 292,
@@ -37,11 +42,6 @@
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
      "views": 1055,
      "at": "2026-12-16T03:27:49Z"
-    },
-    {
-     "title": "Why Does USS Nimitz Turn Before a Jet Launches? | Machine Secrets, Ep. 3",
-     "views": 1382,
-     "at": "2026-12-14T01:07:33Z"
     }
    ]
   },
@@ -88,9 +88,9 @@
     "at": "2026-12-21T03:43:22Z"
    }
   ],
-  "renders_ok": 3,
+  "renders_ok": 5,
   "renders_blocked": 3,
-  "last_run": "2026-12-21T09:03:17Z"
+  "last_run": "2026-12-21T09:31:22Z"
  },
  "queue": {
   "military": 0,
@@ -104,12 +104,6 @@
    "title": "The U-2 Lands With a Sports Car Behind It",
    "state": "wait",
    "at": "2026-12-20T22:51:03Z"
-  },
-  {
-   "ch": "traidat",
-   "title": "Sao bọ rùa phải qua tuổi “cá sấu tí hon”? | Siêu năng lực động vật - Tập 12",
-   "state": "held",
-   "at": "2026-12-21T03:18:07Z"
   }
  ]
 }
