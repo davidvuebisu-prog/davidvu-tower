@@ -1,9 +1,9 @@
 {
- "updated": "21/12/2026 23:07",
+ "updated": "22/12/2026 00:07",
  "youtube": {
   "traidat": {
    "subs": 66,
-   "views": 86917,
+   "views": 87012,
    "videos": 56,
    "latest": [
     {
@@ -25,12 +25,12 @@
   },
   "military": {
    "subs": 35,
-   "views": 51692,
+   "views": 51697,
    "videos": 50,
    "latest": [
     {
      "title": "Why USS Monterey Fires at Its Supply Ship",
-     "views": 1297,
+     "views": 1300,
      "at": "2026-12-21T09:26:00Z"
     },
     {
@@ -40,14 +40,14 @@
     },
     {
      "title": "How Can a B-52 Land With Its Nose Pointed Sideways? | Machine Secrets, Ep. 4",
-     "views": 1055,
+     "views": 1056,
      "at": "2026-12-16T03:27:49Z"
     }
    ]
   },
   "epochs": {
    "subs": 36,
-   "views": 56274,
+   "views": 56275,
    "videos": 47,
    "latest": [
     {
@@ -70,31 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "military",
-    "at": "2026-12-20T22:44:33Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-21T03:09:38Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-21T03:42:31Z"
-   },
-   {
-    "ch": "military",
-    "at": "2026-12-21T03:43:22Z"
-   },
-   {
-    "ch": "phim",
-    "at": "2026-12-21T12:10:08Z"
-   }
-  ],
-  "renders_ok": 6,
-  "renders_blocked": 3,
-  "last_run": "2026-12-21T13:20:30Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 0,
