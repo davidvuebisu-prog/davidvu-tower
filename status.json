@@ -1,5 +1,5 @@
 {
- "updated": "22/12/2026 11:07",
+ "updated": "22/12/2026 12:08",
  "youtube": {
   "traidat": {
    "subs": 66,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Chim cánh cụt tống muối ra ngoài bằng đường nào? | Siêu năng lực động vật - Tập 13",
-     "views": 10,
+     "views": 401,
      "at": "2026-12-22T03:19:58Z"
     },
     {
@@ -25,12 +25,12 @@
   },
   "military": {
    "subs": 35,
-   "views": 51697,
+   "views": 53174,
    "videos": 50,
    "latest": [
     {
      "title": "Why USS Monterey Fires at Its Supply Ship",
-     "views": 1478,
+     "views": 1498,
      "at": "2026-12-21T09:26:00Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Saturn V’s Biggest Stage Work for Only Minutes?",
-     "views": 99,
+     "views": 112,
      "at": "2026-12-22T03:01:34Z"
     },
     {
@@ -114,7 +114,7 @@
   ],
   "renders_ok": 8,
   "renders_blocked": 1,
-  "last_run": "2026-12-22T04:07:17Z"
+  "last_run": "2026-12-22T05:08:06Z"
  },
  "queue": {
   "military": 1,
