@@ -1,25 +1,25 @@
 {
- "updated": "22/12/2026 10:07",
+ "updated": "22/12/2026 11:07",
  "youtube": {
   "traidat": {
    "subs": 66,
    "views": 87012,
-   "videos": 56,
+   "videos": 57,
    "latest": [
     {
+     "title": "Chim cánh cụt tống muối ra ngoài bằng đường nào? | Siêu năng lực động vật - Tập 13",
+     "views": 10,
+     "at": "2026-12-22T03:19:58Z"
+    },
+    {
      "title": "Sao bọ rùa phải qua tuổi “cá sấu tí hon”? | Siêu năng lực động vật - Tập 12",
-     "views": 965,
+     "views": 966,
      "at": "2026-12-21T09:25:56Z"
     },
     {
      "title": "Voi hút đầy vòi rồi, sao vẫn chưa uống? | Siêu năng lực động vật - Tập 11",
-     "views": 1772,
+     "views": 1773,
      "at": "2026-12-20T03:44:00Z"
-    },
-    {
-     "title": "Rắn thè lưỡi chẻ đôi để tìm gì? | Siêu năng lực động vật - Tập 10",
-     "views": 1119,
-     "at": "2026-12-19T05:40:00Z"
     }
    ]
   },
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why USS Monterey Fires at Its Supply Ship",
-     "views": 1490,
+     "views": 1478,
      "at": "2026-12-21T09:26:00Z"
     },
     {
@@ -52,7 +52,7 @@
    "latest": [
     {
      "title": "Why Did Saturn V’s Biggest Stage Work for Only Minutes?",
-     "views": 12,
+     "views": 99,
      "at": "2026-12-22T03:01:34Z"
     },
     {
@@ -94,16 +94,32 @@
    {
     "ch": "phim",
     "at": "2026-12-22T02:50:51Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-22T03:09:45Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-22T03:34:45Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-22T03:36:09Z"
+   },
+   {
+    "ch": "military",
+    "at": "2026-12-22T03:47:22Z"
    }
   ],
-  "renders_ok": 5,
+  "renders_ok": 8,
   "renders_blocked": 1,
-  "last_run": "2026-12-22T03:07:15Z"
+  "last_run": "2026-12-22T04:07:17Z"
  },
  "queue": {
-  "military": 0,
+  "military": 1,
   "epochs": 3,
-  "traidat": 6,
+  "traidat": 5,
   "phim": 3
  },
  "inbox": []
