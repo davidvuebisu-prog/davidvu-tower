@@ -1,25 +1,25 @@
 {
- "updated": "24/12/2026 10:07",
+ "updated": "24/12/2026 11:07",
  "youtube": {
   "traidat": {
    "subs": 68,
    "views": 90550,
-   "videos": 58,
+   "videos": 59,
    "latest": [
     {
+     "title": "Chiếc mũi ướt của gấu giấu lợi thế gì? | Siêu năng lực động vật - Tập 15",
+     "views": 8,
+     "at": "2026-12-24T03:48:51Z"
+    },
+    {
      "title": "Bồ nông có cất cá trong chiếc túi dưới mỏ? | Siêu năng lực động vật - Tập 14",
-     "views": 1028,
+     "views": 1036,
      "at": "2026-12-23T04:12:52Z"
     },
     {
      "title": "Chim cánh cụt tống muối ra ngoài bằng đường nào? | Siêu năng lực động vật - Tập 13",
      "views": 1164,
      "at": "2026-12-22T03:19:58Z"
-    },
-    {
-     "title": "Sao bọ rùa phải qua tuổi “cá sấu tí hon”? | Siêu năng lực động vật - Tập 12",
-     "views": 1198,
-     "at": "2026-12-21T09:25:56Z"
     }
    ]
   },
@@ -30,7 +30,7 @@
    "latest": [
     {
      "title": "Why USS Monterey Fires at Its Supply Ship",
-     "views": 1606,
+     "views": 1609,
      "at": "2026-12-21T09:26:00Z"
     },
     {
@@ -70,10 +70,15 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
+  "wrote": [
+   {
+    "ch": "traidat",
+    "at": "2026-12-24T03:09:43Z"
+   }
+  ],
+  "renders_ok": 1,
   "renders_blocked": 0,
-  "last_run": "2026-12-24T03:07:16Z"
+  "last_run": "2026-12-24T04:07:16Z"
  },
  "queue": {
   "military": 1,
