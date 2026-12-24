@@ -1,9 +1,9 @@
 {
- "updated": "24/12/2026 23:07",
+ "updated": "25/12/2026 00:07",
  "youtube": {
   "traidat": {
    "subs": 68,
-   "views": 91460,
+   "views": 90696,
    "videos": 59,
    "latest": [
     {
@@ -25,7 +25,7 @@
   },
   "military": {
    "subs": 36,
-   "views": 53328,
+   "views": 53346,
    "videos": 50,
    "latest": [
     {
@@ -70,23 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "traidat",
-    "at": "2026-12-24T03:09:43Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-24T05:10:14Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-24T05:24:21Z"
-   }
-  ],
-  "renders_ok": 2,
-  "renders_blocked": 1,
-  "last_run": "2026-12-24T12:39:49Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 1,
