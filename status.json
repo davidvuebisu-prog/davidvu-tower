@@ -1,19 +1,19 @@
 {
- "updated": "26/12/2026 18:07",
+ "updated": "26/12/2026 19:07",
  "youtube": {
   "traidat": {
-   "subs": 70,
+   "subs": 71,
    "views": 92751,
    "videos": 62,
    "latest": [
     {
      "title": "Sao ngựa đứng ngủ mà vẫn phải nằm? | Siêu năng lực động vật - Tập 18",
-     "views": 4,
+     "views": 384,
      "at": "2026-12-26T10:49:45Z"
     },
     {
      "title": "Mũi chó giấu dấu nhận dạng ở đâu? | Siêu năng lực động vật - Tập 17",
-     "views": 774,
+     "views": 772,
      "at": "2026-12-26T03:23:12Z"
     },
     {
@@ -82,7 +82,7 @@
   ],
   "renders_ok": 2,
   "renders_blocked": 0,
-  "last_run": "2026-12-26T10:56:06Z"
+  "last_run": "2026-12-26T12:07:14Z"
  },
  "queue": {
   "military": 1,
