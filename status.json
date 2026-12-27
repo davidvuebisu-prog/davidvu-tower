@@ -1,11 +1,16 @@
 {
- "updated": "27/12/2026 20:07",
+ "updated": "27/12/2026 21:07",
  "youtube": {
   "traidat": {
    "subs": 72,
-   "views": 94425,
-   "videos": 63,
+   "views": 94452,
+   "videos": 64,
    "latest": [
+    {
+     "title": "Gáy như cưa máy, gà trống chịu sao nổi? | Siêu năng lực động vật - Tập 20",
+     "views": 12,
+     "at": "2026-12-27T13:11:29Z"
+    },
     {
      "title": "Đà điểu cúi đầu xuống đất để làm gì? | Siêu năng lực động vật - Tập 19",
      "views": 882,
@@ -15,11 +20,6 @@
      "title": "Sao ngựa đứng ngủ mà vẫn phải nằm? | Siêu năng lực động vật - Tập 18",
      "views": 848,
      "at": "2026-12-26T10:49:45Z"
-    },
-    {
-     "title": "Mũi chó giấu dấu nhận dạng ở đâu? | Siêu năng lực động vật - Tập 17",
-     "views": 771,
-     "at": "2026-12-26T03:23:12Z"
     }
    ]
   },
@@ -90,12 +90,5 @@
   "traidat": 7,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Gáy như cưa máy, gà trống chịu sao nổi? | Siêu năng lực động vật - Tập 20",
-   "state": "wait",
-   "at": "2026-12-27T10:13:53Z"
-  }
- ]
+ "inbox": []
 }
