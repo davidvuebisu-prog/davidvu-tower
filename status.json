@@ -1,11 +1,16 @@
 {
- "updated": "27/12/2026 10:07",
+ "updated": "27/12/2026 11:07",
  "youtube": {
   "traidat": {
    "subs": 72,
-   "views": 92780,
-   "videos": 62,
+   "views": 94425,
+   "videos": 63,
    "latest": [
+    {
+     "title": "Đà điểu cúi đầu xuống đất để làm gì? | Siêu năng lực động vật - Tập 19",
+     "views": 24,
+     "at": "2026-12-27T03:15:27Z"
+    },
     {
      "title": "Sao ngựa đứng ngủ mà vẫn phải nằm? | Siêu năng lực động vật - Tập 18",
      "views": 845,
@@ -15,11 +20,6 @@
      "title": "Mũi chó giấu dấu nhận dạng ở đâu? | Siêu năng lực động vật - Tập 17",
      "views": 771,
      "at": "2026-12-26T03:23:12Z"
-    },
-    {
-     "title": "Mèo đưa nước qua lớp lông dày bằng cách nào? | Siêu năng lực động vật - Tập 16",
-     "views": 745,
-     "at": "2026-12-25T05:19:27Z"
     }
    ]
   },
@@ -70,15 +70,20 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [],
-  "renders_ok": 0,
+  "wrote": [
+   {
+    "ch": "traidat",
+    "at": "2026-12-27T03:09:02Z"
+   }
+  ],
+  "renders_ok": 1,
   "renders_blocked": 0,
-  "last_run": "2026-12-27T03:07:12Z"
+  "last_run": "2026-12-27T04:07:12Z"
  },
  "queue": {
   "military": 1,
   "epochs": 3,
-  "traidat": 9,
+  "traidat": 8,
   "phim": 2
  },
  "inbox": []
