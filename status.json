@@ -1,5 +1,5 @@
 {
- "updated": "28/12/2026 23:07",
+ "updated": "29/12/2026 00:07",
  "youtube": {
   "traidat": {
    "subs": 72,
@@ -8,12 +8,12 @@
    "latest": [
     {
      "title": "Vì sao bướu lạc đà có thể xẹp đi? | Siêu năng lực động vật - Tập 21",
-     "views": 767,
+     "views": 768,
      "at": "2026-12-28T03:28:16Z"
     },
     {
      "title": "Gáy như cưa máy, gà trống chịu sao nổi? | Siêu năng lực động vật - Tập 20",
-     "views": 873,
+     "views": 871,
      "at": "2026-12-27T13:11:29Z"
     },
     {
@@ -70,19 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "traidat",
-    "at": "2026-12-28T03:08:56Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-28T08:21:17Z"
-   }
-  ],
-  "renders_ok": 2,
-  "renders_blocked": 2,
-  "last_run": "2026-12-28T14:38:30Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 1,
