@@ -1,5 +1,5 @@
 {
- "updated": "29/12/2026 23:07",
+ "updated": "30/12/2026 00:07",
  "youtube": {
   "traidat": {
    "subs": 75,
@@ -8,7 +8,7 @@
    "latest": [
     {
      "title": "Sói dẫn bầy có thật sự phải đánh nhau giành ngôi? | Siêu năng lực động vật - Tập 22",
-     "views": 433,
+     "views": 520,
      "at": "2026-12-29T03:24:54Z"
     },
     {
@@ -25,7 +25,7 @@
   },
   "military": {
    "subs": 36,
-   "views": 53394,
+   "views": 53395,
    "videos": 50,
    "latest": [
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 36,
-   "views": 56465,
+   "views": 56467,
    "videos": 48,
    "latest": [
     {
@@ -70,23 +70,10 @@
  },
  "youtube_error": null,
  "robot": {
-  "wrote": [
-   {
-    "ch": "traidat",
-    "at": "2026-12-29T03:09:39Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-29T03:18:05Z"
-   },
-   {
-    "ch": "traidat",
-    "at": "2026-12-29T10:09:56Z"
-   }
-  ],
-  "renders_ok": 2,
-  "renders_blocked": 1,
-  "last_run": "2026-12-29T13:29:34Z"
+  "wrote": [],
+  "renders_ok": 0,
+  "renders_blocked": 0,
+  "last_run": null
  },
  "queue": {
   "military": 1,
