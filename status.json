@@ -1,5 +1,5 @@
 {
- "updated": "30/12/2026 13:07",
+ "updated": "30/12/2026 14:07",
  "youtube": {
   "traidat": {
    "subs": 75,
@@ -8,17 +8,17 @@
    "latest": [
     {
      "title": "Tai thỏ làm mát mà không cần mồ hôi thế nào? | Siêu năng lực động vật - Tập 24",
-     "views": 8,
+     "views": 123,
      "at": "2026-12-30T05:42:39Z"
     },
     {
      "title": "Sói dẫn bầy có thật sự phải đánh nhau giành ngôi? | Siêu năng lực động vật - Tập 22",
-     "views": 760,
+     "views": 778,
      "at": "2026-12-29T03:24:54Z"
     },
     {
      "title": "Vì sao bướu lạc đà có thể xẹp đi? | Siêu năng lực động vật - Tập 21",
-     "views": 970,
+     "views": 1049,
      "at": "2026-12-28T03:28:16Z"
     }
    ]
@@ -86,12 +86,5 @@
   "traidat": 7,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Đứng cạnh ai mà tim bò đập khác? | Siêu năng lực động vật - Tập 23",
-   "state": "held",
-   "at": "2026-12-29T10:16:20Z"
-  }
- ]
+ "inbox": []
 }
