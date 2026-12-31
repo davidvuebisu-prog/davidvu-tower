@@ -1,11 +1,16 @@
 {
- "updated": "31/12/2026 17:07",
+ "updated": "31/12/2026 18:07",
  "youtube": {
   "traidat": {
    "subs": 76,
    "views": 99600,
-   "videos": 68,
+   "videos": 69,
    "latest": [
+    {
+     "title": "Đứng cạnh ai mà tim bò đập khác? | Siêu năng lực động vật - Tập 23",
+     "views": 14,
+     "at": "2026-12-31T10:19:20Z"
+    },
     {
      "title": "Vịt chổng đuôi lên trời làm gì? | Siêu năng lực động vật - Tập 25",
      "views": 1180,
@@ -15,17 +20,12 @@
      "title": "Tai thỏ làm mát mà không cần mồ hôi thế nào? | Siêu năng lực động vật - Tập 24",
      "views": 803,
      "at": "2026-12-30T05:42:39Z"
-    },
-    {
-     "title": "Sói dẫn bầy có thật sự phải đánh nhau giành ngôi? | Siêu năng lực động vật - Tập 22",
-     "views": 943,
-     "at": "2026-12-29T03:24:54Z"
     }
    ]
   },
   "military": {
    "subs": 36,
-   "views": 53399,
+   "views": 53404,
    "videos": 50,
    "latest": [
     {
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 36,
-   "views": 56468,
+   "views": 56469,
    "videos": 48,
    "latest": [
     {
@@ -82,17 +82,28 @@
    {
     "ch": "traidat",
     "at": "2026-12-31T07:00:43Z"
+   },
+   {
+    "ch": "traidat",
+    "at": "2026-12-31T10:09:36Z"
    }
   ],
-  "renders_ok": 4,
+  "renders_ok": 5,
   "renders_blocked": 2,
-  "last_run": "2026-12-31T10:07:11Z"
+  "last_run": "2026-12-31T10:09:31Z"
  },
  "queue": {
   "military": 1,
   "epochs": 3,
-  "traidat": 15,
+  "traidat": 14,
   "phim": 2
  },
- "inbox": []
+ "inbox": [
+  {
+   "ch": "traidat",
+   "title": "Khỉ đột lưng bạc ăn khỏe đến mức nào? | Siêu năng lực động vật - Tập 26",
+   "state": "wait",
+   "at": "2026-12-31T10:18:27Z"
+  }
+ ]
 }
