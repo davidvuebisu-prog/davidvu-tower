@@ -1,25 +1,25 @@
 {
- "updated": "01/01/2027 00:07",
+ "updated": "01/01/2027 01:07",
  "youtube": {
   "traidat": {
-   "subs": 76,
-   "views": 99600,
-   "videos": 69,
+   "subs": 77,
+   "views": 101019,
+   "videos": 70,
    "latest": [
     {
+     "title": "Khỉ đột lưng bạc ăn khỏe đến mức nào? | Siêu năng lực động vật - Tập 26",
+     "views": 6,
+     "at": "2026-12-31T17:40:36Z"
+    },
+    {
      "title": "Đứng cạnh ai mà tim bò đập khác? | Siêu năng lực động vật - Tập 23",
-     "views": 829,
+     "views": 670,
      "at": "2026-12-31T10:19:20Z"
     },
     {
      "title": "Vịt chổng đuôi lên trời làm gì? | Siêu năng lực động vật - Tập 25",
-     "views": 1302,
+     "views": 1293,
      "at": "2026-12-31T03:15:40Z"
-    },
-    {
-     "title": "Tai thỏ làm mát mà không cần mồ hôi thế nào? | Siêu năng lực động vật - Tập 24",
-     "views": 945,
-     "at": "2026-12-30T05:42:39Z"
     }
    ]
   },
@@ -47,7 +47,7 @@
   },
   "epochs": {
    "subs": 36,
-   "views": 56469,
+   "views": 56470,
    "videos": 48,
    "latest": [
     {
@@ -73,7 +73,7 @@
   "wrote": [],
   "renders_ok": 0,
   "renders_blocked": 0,
-  "last_run": null
+  "last_run": "2026-12-31T17:36:41Z"
  },
  "queue": {
   "military": 1,
@@ -81,12 +81,5 @@
   "traidat": 14,
   "phim": 2
  },
- "inbox": [
-  {
-   "ch": "traidat",
-   "title": "Khỉ đột lưng bạc ăn khỏe đến mức nào? | Siêu năng lực động vật - Tập 26",
-   "state": "wait",
-   "at": "2026-12-31T10:18:27Z"
-  }
- ]
+ "inbox": []
 }
